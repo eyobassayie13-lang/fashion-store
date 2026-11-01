@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="900" height="1200" role="img" aria-label="Placeholder shirt illustration">
+<rect width="300" height="400" fill="#e9e4dc"/>
+<ellipse cx="150" cy="372" rx="90" ry="6" fill="rgba(0,0,0,.05)"/>
+<g transform="translate(-75 -60) scale(1.5)" fill="#f1ebdf" stroke="rgba(0,0,0,.12)" stroke-width="1.5" stroke-linejoin="round"><path d="M98 76 L130 62 L150 84 L170 62 L202 76 L238 190 L256 300 L228 306 L206 200 L206 336 L94 336 L94 200 L72 306 L44 300 L62 190 Z"/><path d="M130 62 L150 96 L170 62" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M150 96 V336" stroke="rgba(0,0,0,.14)" stroke-width="2"/><circle cx="150" cy="120" r="3" fill="rgba(0,0,0,.22)"/><circle cx="150" cy="160" r="3" fill="rgba(0,0,0,.22)"/><circle cx="150" cy="200" r="3" fill="rgba(0,0,0,.22)"/><circle cx="150" cy="240" r="3" fill="rgba(0,0,0,.22)"/><circle cx="150" cy="280" r="3" fill="rgba(0,0,0,.22)"/><circle cx="150" cy="320" r="3" fill="rgba(0,0,0,.22)"/></g>
+<text x="150" y="390" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2" fill="rgba(22,21,20,.45)">DEVELOPMENT PLACEHOLDER</text>
+</svg>
