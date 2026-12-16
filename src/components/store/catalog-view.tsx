@@ -1,0 +1,156 @@
+import Link from "next/link";
+import { facetsFor, listProducts, parseFilters, type CatalogFilters } from "@/server/catalog";
+import { wishlistIds } from "@/server/wishlist";
+import { FilterPanel } from "./filter-panel";
+import { ProductGrid } from "./product-card";
+import { Breadcrumbs, EmptyState, Pagination } from "@/components/ui/misc";
+import { ButtonLink } from "@/components/ui/button";
+import { CloseIcon } from "@/components/ui/icons";
+
+type SP = Record<string, string | string[] | undefined>;
+
+/** Shared product listing used by Men, Women, New in, Shop, Search, category and collection pages. */
+export async function CatalogView({
+  basePath,
+  searchParams,
+  fixed,
+  title,
+  intro,
+  crumbs,
+}: {
+  basePath: string;
+  searchParams: SP;
+  /** Filters implied by the page itself (e.g. gender on /men, category on /men/shirts). */
+  fixed: Pick<CatalogFilters, "gender" | "category" | "collection" | "newArrivals">;
+  title: string;
+  intro?: string | null;
+  crumbs: { label: string; href?: string }[];
+}) {
+  const parsed = parseFilters(searchParams);
+  const filters: CatalogFilters = { ...parsed, ...stripUndefined(fixed) };
+  const showCategories = !fixed.category;
+
+  const [{ products, total, page, pageCount }, facets, wish] = await Promise.all([
+    listProducts(filters),
+    facetsFor({ gender: filters.gender, collection: filters.collection, newArrivals: filters.newArrivals, q: filters.q, category: fixed.category }),
+    wishlistIds(),
+  ]);
+
+  const qs = (overrides: Record<string, string | string[] | null>) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(searchParams)) {
+      if (v == null || k === "page") continue;
+      for (const item of Array.isArray(v) ? v : [v]) params.append(k, item);
+    }
+    for (const [k, v] of Object.entries(overrides)) {
+      params.delete(k);
+      if (v == null) continue;
+      for (const item of Array.isArray(v) ? v : [v]) params.append(k, item);
+    }
+    const s = params.toString();
+    return s ? `${basePath}?${s}` : basePath;
+  };
+
+  const chips: { label: string; href: string }[] = [];
+  if (showCategories && filters.category) {
+    const cat = facets.categories.find((c) => c.slug === filters.category);
+    chips.push({ label: cat?.name ?? filters.category, href: qs({ category: null }) });
+  }
+  for (const s of filters.sizes ?? []) chips.push({ label: `Size ${s}`, href: qs({ size: (filters.sizes ?? []).filter((x) => x !== s) }) });
+  for (const c of filters.colors ?? []) chips.push({ label: c, href: qs({ color: (filters.colors ?? []).filter((x) => x !== c) }) });
+  if (filters.minCents != null || filters.maxCents != null) {
+    const lo = filters.minCents != null ? `ETB ${filters.minCents / 100}` : "Any";
+    const hi = filters.maxCents != null ? `ETB ${filters.maxCents / 100}` : "any";
+    chips.push({ label: `${lo} – ${hi}`, href: qs({ min: null, max: null }) });
+  }
+  if (filters.inStock) chips.push({ label: "In stock", href: qs({ availability: null }) });
+
+  const panelKey = JSON.stringify(searchParams);
+  const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+  return (
+    <div className="mx-auto max-w-screen-2xl px-4 pb-8 pt-6 lg:px-8 lg:pt-8">
+      <Breadcrumbs items={crumbs} />
+      <header className="mb-6 mt-4 lg:mb-10">
+        <h1 className="display text-4xl lg:text-5xl">{title}</h1>
+        {intro && <p className="mt-3 max-w-2xl text-sm text-muted">{intro}</p>}
+        <p className="mt-2 text-sm text-muted lg:hidden">
+          {total} {total === 1 ? "item" : "items"}
+        </p>
+      </header>
+
+      <FilterPanel
+        key={panelKey}
+        action={basePath}
+        facets={facets}
+        showCategories={showCategories}
+        total={total}
+        active={{
+          q: filters.q,
+          category: filters.category,
+          sizes: filters.sizes ?? [],
+          colors: filters.colors ?? [],
+          min: first(searchParams.min),
+          max: first(searchParams.max),
+          inStock: !!filters.inStock,
+          newArrivals: !!parsed.newArrivals,
+          sort: filters.sort ?? "newest",
+        }}
+      >
+        {chips.length > 0 && (
+          <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Active filters">
+            {chips.map((c) => (
+              <li key={c.label}>
+                <Link
+                  href={c.href}
+                  scroll={false}
+                  className="inline-flex h-8 items-center gap-1.5 bg-stone px-3 text-xs hover:bg-line"
+                  aria-label={`Remove filter ${c.label}`}
+                >
+                  {c.label} <CloseIcon width={12} height={12} />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={filters.q ? `${basePath}?q=${encodeURIComponent(filters.q)}` : basePath} scroll={false} className="ml-1 text-xs underline underline-offset-4">
+                Clear all
+              </Link>
+            </li>
+          </ul>
+        )}
+
+        <div className="mt-6">
+          {products.length > 0 ? (
+            <ProductGrid products={products} wishlist={wish} back={qs({})} />
+          ) : (
+            <EmptyState
+              title={chips.length ? "No matches" : filters.q ? `Nothing found for “${filters.q}”` : "Coming soon"}
+              action={
+                chips.length ? (
+                  <ButtonLink href={filters.q ? `${basePath}?q=${encodeURIComponent(filters.q)}` : basePath} variant="outline">
+                    Clear filters
+                  </ButtonLink>
+                ) : (
+                  <ButtonLink href="/new" variant="outline">
+                    See what&apos;s new
+                  </ButtonLink>
+                )
+              }
+            >
+              {chips.length
+                ? "Try removing a filter or two to see more pieces."
+                : filters.q
+                  ? "Check the spelling or try a broader word such as “shirt” or “dress”."
+                  : "We are adding new pieces to this edit. Please check back soon."}
+            </EmptyState>
+          )}
+          <Pagination page={page} pageCount={pageCount} hrefFor={(p) => qs({ page: p > 1 ? String(p) : null })} />
+        </div>
+      </FilterPanel>
+    </div>
+  );
+}
+
+function stripUndefined<T extends object>(o: T): Partial<T> {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
