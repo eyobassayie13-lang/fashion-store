@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fashion store MVP
 
-## Getting Started
+A single-brand fashion e-commerce site for Addis Ababa: one storefront for customers and one admin area for the team. Products come from the brand's own label and from partner suppliers (consignment, commission or wholesale), but customers only ever see one brand.
 
-First, run the development server:
+> The brand name, logo, imagery, delivery fees, sample products, sample suppliers and policy texts are **placeholders**. See [Before launch](#before-launch).
+
+## Stack
+
+Next.js 16 (App Router, server actions) · TypeScript (strict) · Tailwind CSS 4 · PostgreSQL 16 · Prisma 7 · Zod · Vitest · Playwright. Modular monolith: business rules live in `src/server`, pages in `src/app`.
+
+## Getting started
+
+Requirements: Node 20+, pnpm, Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env         # then edit values (never commit .env)
+pnpm install                 # also generates the Prisma client
+pnpm db:up                   # Postgres 16 in Docker on port 5434
+pnpm db:migrate              # create tables
+pnpm db:seed                 # admin account + SAMPLE catalogue
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sign in at `/login` with `ADMIN_PHONE` / `ADMIN_PASSWORD` from `.env` to reach `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` / `pnpm build` / `pnpm start` | Develop / production build / serve the build |
+| `pnpm lint` · `pnpm typecheck` | ESLint · TypeScript |
+| `pnpm test` | Unit tests + database integration tests (uses `fashion_store_test`, never your dev data) |
+| `pnpm test:e2e:prepare` then `pnpm test:e2e` | Browser tests on desktop and mobile against a production build and `fashion_store_e2e` |
+| `pnpm db:seed` | Idempotent seed (sample data) |
+| `pnpm placeholders` | Regenerate the placeholder illustrations in `public/placeholders` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Integration tests need the database container running and `fashion_store_test` created and migrated once:
 
-## Learn More
+```bash
+docker exec fashion_store_db psql -U fashion -d fashion_store -c "CREATE DATABASE fashion_store_test"
+DATABASE_URL="postgresql://fashion:fashion_dev_password@localhost:5434/fashion_store_test?schema=public" pnpm prisma migrate deploy
+```
 
-To learn more about Next.js, take a look at the following resources:
+## What is included
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Storefront.** Editorial homepage driven by real data (new arrivals, featured collections, statement pieces, a styled outfit, most wanted). Listings for Women, Men, New in, Shop all, categories, collections and search, with filters for category, size, colour, price and stock, plus sorting and pagination; the filters run on the server. The product page has a gallery, colour and size selection per variant (sold-out sizes cannot be chosen), a size guide that shows real garment measurements or says honestly that the item has not been measured, material, care, fit, delivery and exchange information, "Complete the look", related products and verified-purchase reviews. Also included: bag, one-page checkout, guest and account orders, wishlist, addresses, returns and exchanges, and the information pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Admin.** Dashboard with sales by source (own label, consignment/commission, wholesale), partner payouts, commissions and business revenue. Also: products (images, variants, stock, measurements, collections, outfits, publish checks), inventory with history, orders (status workflow, courier and tracking, notes, refunds), returns, categories, collections, suppliers and agreements, discount codes, delivery zones, review moderation, pages and settings.
 
-## Deploy on Vercel
+Read more: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/PAYMENTS.md](docs/PAYMENTS.md) · [docs/DESIGN.md](docs/DESIGN.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Brand: set `NEXT_PUBLIC_BRAND_NAME`, add a logo (`brand.logoUrl` in `src/config/brand.ts`), contact details and social links.
+- [ ] Replace the campaign placeholders in `public/placeholders/campaign-*.svg` (paths in `src/config/brand.ts`) with real photography you have the rights to use.
+- [ ] Remove the sample products and the sample suppliers (they are named "Sample …"). Add the real catalogue with real photos and garment measurements.
+- [ ] Set the real delivery fees and estimates (Admin → Delivery zones). The seeded values are placeholders.
+- [ ] Rewrite every page in Admin → Pages. The seeded texts are placeholders and are **not legal advice**; have the privacy policy and terms reviewed.
+- [ ] Set `PAYMENTS_MOCK_ENABLED=false`. Configure a real payment provider only after following [docs/PAYMENTS.md](docs/PAYMENTS.md).
+- [ ] Use a strong `ADMIN_PASSWORD`, run over HTTPS (session cookies are `Secure` in production), back up the database and `UPLOAD_DIR`.
+- [ ] Set `CRON_SECRET` and schedule `POST /api/cron/expire-orders` with `Authorization: Bearer $CRON_SECRET` every 5–10 minutes. It cancels unpaid online orders and releases their stock. It also runs whenever the admin dashboard loads, which is not enough on its own.
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain **before building** (it is inlined at build time; it drives canonical URLs, `sitemap.xml` and `robots.txt`).
+- [ ] Run behind a reverse proxy that sets `X-Forwarded-For`, and set `TRUST_PROXY=true` so the per-IP limits on checkout and sign-up apply.
+- [ ] Read [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md) (remaining risks) and [MVP_STATUS.md](MVP_STATUS.md).
