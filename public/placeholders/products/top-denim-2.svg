@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="900" height="1200" role="img" aria-label="Placeholder top illustration">
+<rect width="300" height="400" fill="#e9e4dc"/>
+<ellipse cx="150" cy="372" rx="90" ry="6" fill="rgba(0,0,0,.05)"/>
+<g transform="translate(-75 -60) scale(1.5)" fill="#4a6383" stroke="rgba(0,0,0,.12)" stroke-width="1.5" stroke-linejoin="round"><path d="M112 70 Q150 92 188 70 L196 84 Q190 120 204 150 L210 320 L90 320 L96 150 Q110 120 104 84 Z"/></g>
+<text x="150" y="390" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2" fill="rgba(22,21,20,.45)">DEVELOPMENT PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100" role="img" aria-label="Campaign image placeholder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4d8"/><stop offset="1" stop-color="#cbbca4"/></linearGradient></defs>
+<rect width="1400" height="1100" fill="url(#g)"/>
+<path d="M326 968 V462 A374 374 0 0 1 1074 462 V968 Z" fill="#d8cbb6"/>
+<circle cx="1148" cy="220" r="77.00000000000001" fill="#5d6239" opacity=".55"/>
+<rect y="946" width="1400" height="154.00000000000003" fill="#cbbca4"/>
+<g transform="translate(210.91666666666669 332.19999999999993) scale(1.705)" fill="#2f4a3a" stroke="rgba(0,0,0,.10)" stroke-width="1.5"><path d="M100 74 L130 62 Q150 76 170 62 L200 74 L236 186 L254 306 L228 312 L206 206 L206 318 Q150 330 94 318 L94 206 L72 312 L46 306 L64 186 Z"/><path d="M96 300 H204 M96 308 H204 M96 316 H204" stroke="rgba(0,0,0,.12)" stroke-width="2"/></g><g transform="translate(677.5833333333334 332.19999999999993) scale(1.705)" fill="#c99a2e" stroke="rgba(0,0,0,.10)" stroke-width="1.5"><path d="M124 56 Q150 72 176 56 L186 70 Q178 110 192 134 L246 340 H54 L108 134 Q122 110 114 70 Z"/><path d="M108 134 Q150 146 192 134" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="3"/></g>
+<text x="1376" y="1078" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="17.6" letter-spacing="3" fill="rgba(22,21,20,.5)">CAMPAIGN IMAGE PLACEHOLDER: REPLACE WITH BRAND PHOTOGRAPHY</text>
+</svg>
