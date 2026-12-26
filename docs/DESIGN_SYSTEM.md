@@ -1,6 +1,6 @@
 # Design system
 
-_Creative direction and design system, Milestone 2 (17 December 2026). Implementation: tokens in `src/app/globals.css`, fonts in `src/app/layout.tsx`, primitives in `src/components/ui/*`, store components in `src/components/store/*`._
+_Creative direction and design system. "The woven edge", 26 December 2026; it replaces the ivory-and-serif look of Milestone 2 (17 December 2026). Implementation: tokens in `src/app/globals.css`, fonts in `src/app/layout.tsx`, primitives in `src/components/ui/*`, store components in `src/components/store/*`._
 
 ## 1. Audit summary (Phase A)
 
@@ -23,23 +23,14 @@ _Creative direction and design system, Milestone 2 (17 December 2026). Implement
 8. Almost no African identity beyond product names.
 9. A thin About page and a generic sign-in form.
 
-## 2. Creative direction
+## 2. Creative direction: the woven edge
 
-**Brand personality.** Calm, precise, warm and unhurried. The store is confident enough to say little: it describes cloth, cut and care honestly and lets the photographs carry the mood. It is a considered wardrobe from Addis Ababa, not a "luxury" costume.
-
-**The mix.**
-- **70% quiet luxury.** Generous space, a restrained palette, small sentence-case interface text, hairline rules and no visual noise.
-- **20% editorial.** Large photography, asymmetric compositions, an elegant light serif used at display sizes only, and the occasional italic.
-- **10% contemporary African identity.**
-  - A woven border motif drawn for this brand, inspired by the *tibeb* bands of Ethiopian hand-woven cloth. It is a simple stepped-diamond line used in exactly three places.
-  - Product lines named after Ethiopian landscapes.
-  - A deep oxide accent drawn from highland earth and spice.
-  - Amharic place names alongside English (አዲስ አበባ, Addis Ababa).
+On a habesha dress, plain white cotton carries one rich woven border. The store works the same way: everything is quiet except one band.
 
 **Principles.**
-1. **Photography first.** Interface elements frame the image; they never compete with it. No gradients over photos.
-2. **Say less.** One small caption beats a headline, a sub-headline and two buttons.
-3. **Vary the rhythm.** No two consecutive homepage sections share a composition.
+1. **One bold thing.** The woven band is the only decoration. It closes the homepage hero and opens the footer, and appears nowhere else.
+2. **Photography stays clean.** No text or gradients over photos.
+3. **Products early.** New arrivals, with prices, come straight after the hero.
 4. **Honest by default.** Concept pieces are labelled. There is no urgency, no fake reviews and no invented partners.
 5. **Usability is not negotiable.** Touch targets are at least 44 px, visible focus states, real buttons and labels, AA contrast.
 
@@ -47,37 +38,38 @@ _Creative direction and design system, Milestone 2 (17 December 2026). Implement
 
 | Token | Hex | Role |
 |---|---|---|
-| `--paper` (ivory) | `#F4F0E9` | Page background |
-| `--surface` (bone) | `#FAF8F3` | Raised panels, forms, the bag summary |
-| `--stone` | `#E7E0D5` | Image wells, the footer, quiet bands |
-| `--line` | `#DAD1C4` | Hairline rules and borders |
-| `--taupe` | `#9A8B7D` | Secondary marks, inactive states and the motif on stone (decorative, never body text) |
-| `--ink` (charcoal) | `#23211E` | Text and primary buttons |
-| `--ink-soft` | `#46413B` | Body text |
-| `--muted` | `#6F675E` | Captions and secondary text (5.1:1 on ivory) |
-| `--accent` (oxide) | `#7A3A27` | The single accent: active states, links in running text, motif highlights, concept labels (7.6:1 on ivory) |
-| `--accent-soft` | `#EFE3DA` | Tinted notice backgrounds |
+| `--paper` (cotton) | `#FCFCFA` | Page background |
+| `--surface` | `#FFFFFF` | Raised panels, forms, the bag summary |
+| `--stone` | `#EDF0EB` | Image wells, quiet bands |
+| `--line` | `#D6DCD5` | Hairline rules and borders |
+| `--ink` (juniper) | `#17382E` | Text and primary buttons (12.5:1 on cotton) |
+| `--ink-soft` | `#35534A` | Body text |
+| `--muted` | `#586860` | Captions and secondary text (5.7:1 on cotton) |
+| `--accent` (leaf) | `#2B7350` | Hover and active states, concept labels (5.6:1 on cotton) |
+| `--accent-soft` | `#E2EEE6` | Tinted notice backgrounds |
+| `--meskel` (daisy yellow) | `#F0B429` | The woven band, and accents on juniper. Never text on cotton: contrast is too low |
 
-Status colours (success, danger, warning) are kept muted, for forms and admin only. There is no gold, no black-and-gold and no gradients.
+**Juniper surfaces.** Add `.on-juniper` to a section and the same tokens invert inside it, so buttons, links and captions need no special cases. Used by the tailoring block and the footer.
+
+Status colours (success, danger, warning) are kept muted, for forms and admin only.
 
 ## 4. Typography
 
-- **Display: Newsreader** (light 300 and regular 400, plus light italic). A contemporary editorial serif with optical sizing, used only at 28 px and above.
-- **Text and interface: Hanken Grotesk** (400 and 500). Crisp and warm at small sizes.
-- Both are self-hosted through `next/font`, preloaded and served with `font-display: swap`. There are no runtime requests to Google.
-- The Ethiopic script uses the visitor's system font, so no extra download.
+- **Display: Archivo**, semibold and slightly expanded (`font-stretch: 112%`). Never italic.
+- **Text and interface: Hanken Grotesk** (400 and 500).
+- **Amharic: Noto Sans Ethiopic**, applied to anything marked `lang="am"`. Not preloaded.
+- All are self-hosted through `next/font` with `font-display: swap`. There are no runtime requests to Google.
 
-| Style | Size (mobile → desktop) | Weight / leading | Use |
-|---|---|---|---|
-| `display-xl` | 3.25rem → 7rem | Newsreader 300, 0.95 | Hero only |
-| `display-l` | 2.5rem → 4.5rem | 300, 1.0 | Section statements |
-| `display-m` | 2rem → 3rem | 300, 1.05 | Page titles, section titles |
-| `display-s` | 1.5rem → 1.875rem | 400, 1.15 | Card titles in editorial blocks, product title |
-| body | 15px | Hanken 400, 1.65 | Running text |
-| UI | 13–14px | Hanken 400/500, 1.4, sentence case | Navigation, buttons, labels, captions |
-| micro | 11–12px | Hanken 500, +0.04em | Badges, legal text |
-
-Letter-spaced capitals are used only for the wordmark.
+| Style | Size (mobile → desktop) | Use |
+|---|---|---|
+| `display-xl` | 2.75rem → 5.75rem | Homepage hero only |
+| `display-l` | 2.125rem → 3.75rem | Section statements |
+| `display-m` | 1.625rem → 2.375rem | Page and section titles |
+| `display-s` | 1.1875rem → 1.4375rem | Small titles in lists |
+| `wordmark` | set where used | The brand name, until there is a logo |
+| body | 15px | Running text |
+| UI | 13–14px | Navigation, buttons, labels, captions |
+| micro | 11–12px | Badges, legal text |
 
 ## 5. Space, grid and ratios
 
@@ -91,10 +83,10 @@ Letter-spaced capitals are used only for the wordmark.
 ## 6. Components
 
 - **Buttons.** Sentence case, Hanken 500, 14px, 48px tall, square corners.
-  - Primary: charcoal fill.
-  - Secondary: 1px charcoal outline.
+  - Primary: juniper fill.
+  - Secondary: 1px juniper outline.
   - Tertiary: a text link with a 1px underline at 4px offset.
-  - Hover darkens or fills. Focus shows a 2px charcoal outline at 2px offset.
+  - Hover darkens or fills. Focus shows a 2px juniper outline at 2px offset.
 - **Borders and dividers.** 1px `--line` hairlines only. No shadows except the mega menu and dialogs, which use a very soft, wide shadow.
 - **Navigation.**
   - Header: sentence-case links (Women, Men, Accessories, New in) on the left, the wordmark centred, and Search, Account, Saved and Bag (n) on the right as words on desktop, icons on mobile.
@@ -106,7 +98,7 @@ Letter-spaced capitals are used only for the wordmark.
   - Below the image: the name, then the price in muted text, then a quiet line such as "2 colours".
   - The heart is always visible on touch devices and appears on hover or focus on desktop.
   - A "Sold out" note shows only when true. There are no "New" boxes on cards.
-- **Tibeb motif.** An original 8px stepped-diamond line, taupe with oxide accents, used only in the footer, the brand-philosophy divider and the "About this demo" page.
+- **Woven band (`.tibeb`).** An original pattern drawn cell by cell in `scripts/tibeb.mjs`, which writes `public/patterns/tibeb.svg`. Edit the script, not the SVG. Cells are 4 px, 5 px from `lg`; keep them whole pixels so the weave stays crisp.
 
 ## 7. Motion
 
@@ -114,7 +106,7 @@ Letter-spaced capitals are used only for the wordmark.
 - **Uses:**
   - image cross-fade;
   - menu fade;
-  - section reveal (12px rise plus fade, once, via IntersectionObserver);
+  - one short rise-in of the hero text on load (sections do not animate on scroll);
   - the add-to-bag confirmation panel;
   - the gallery viewer.
 - No parallax, no scroll-jacking, no autoplaying carousels.
@@ -124,9 +116,18 @@ Letter-spaced capitals are used only for the wordmark.
 
 Designed at 1440, 768 and 393 px.
 - **Mobile layouts are composed, not shrunk:**
-  - the hero switches to its portrait crop with type over the sky;
+  - the hero photograph sits above the title, with a full-width button;
   - two-image pairs stack;
   - horizontal product rails scroll with snap;
   - the product gallery becomes a swipeable strip with a counter;
   - a sticky add-to-bag bar appears.
 - No horizontal page overflow at any width.
+
+## 9. Homepage order
+
+1. Hero: title and button on plain cotton, photograph beside it, woven band beneath.
+2. New arrivals, with prices.
+3. Women and men.
+4. Considered tailoring, on juniper.
+5. Accessories by category.
+6. Footer: woven band, service promises, newsletter, links.

@@ -16,8 +16,7 @@ export const brand = {
   // Replace with the brand's own photography when available.
   campaign: {
     heroImage: "/demo/campaign/hero.webp",
-    heroPortraitImage: "/demo/campaign/hero-portrait.webp",
-    menImage: "/demo/campaign/men.webp",
+    menImage: "/demo/products/danakil-double-breasted-coat-1.webp",
     womenImage: "/demo/campaign/women.webp",
     accessoriesImage: "/demo/campaign/accessories.webp",
     editorialImage: "/demo/campaign/editorial.webp",

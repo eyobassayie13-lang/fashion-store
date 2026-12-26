@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Archivo, Hanken_Grotesk, Noto_Sans_Ethiopic } from "next/font/google";
 import { brand } from "@/config/brand";
 import "./globals.css";
 
 // Self-hosted by next/font (no runtime requests to Google). See docs/DESIGN_SYSTEM.md §4.
-// Display: Newsreader, a light editorial serif with optical sizing. Text and UI: Hanken Grotesk.
-const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"], display: "swap", style: ["normal", "italic"], axes: ["opsz"] });
+// Display: Archivo with its width axis. Text and UI: Hanken Grotesk. Amharic: Noto Sans Ethiopic.
+const heading = Archivo({ variable: "--font-heading", subsets: ["latin"], display: "swap", axes: ["wdth"] });
+// Only a few words are in Amharic, so this one is not preloaded.
+const ethiopic = Noto_Sans_Ethiopic({ variable: "--font-ethiopic", subsets: ["ethiopic"], display: "swap", preload: false });
 const ui = Hanken_Grotesk({ variable: "--font-ui", subsets: ["latin"], display: "swap", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
@@ -17,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f0e9",
+  themeColor: "#fcfcfa",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${ui.variable} antialiased`}>
+    <html lang="en" className={`${heading.variable} ${ui.variable} ${ethiopic.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

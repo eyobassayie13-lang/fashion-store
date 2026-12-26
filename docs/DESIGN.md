@@ -1,5 +1,7 @@
 # Design direction and design system
 
+> Sections 4 and 5 describe Milestone 1 and are kept as history. The current look is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+
 ## 1. Research method and its limits
 
 The brief named three references: **ASOS** (primary), **Myntra** (secondary) and **Namshi** (regional). I tried to inspect all three live sites, but every automated request from this environment failed:

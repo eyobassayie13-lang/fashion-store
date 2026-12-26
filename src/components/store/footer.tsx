@@ -6,7 +6,7 @@ import { getSettings } from "@/server/settings";
 import { NewsletterForm } from "./newsletter-form";
 
 /**
- * Footer (DESIGN_SYSTEM §6): a light stone band, the woven tibeb line, service promises driven
+ * Footer (DESIGN_SYSTEM §6): the woven band as the hem of the page, then juniper: service promises driven
  * by real settings, the newsletter presentation, links and contact. Amharic place name alongside English.
  */
 export async function Footer() {
@@ -24,8 +24,8 @@ export async function Footer() {
   ].filter(Boolean) as [string, string, string][];
 
   return (
-    <footer className="mt-28 bg-stone text-ink lg:mt-40">
-      <div className="tibeb opacity-80" aria-hidden="true" />
+    <footer className="on-juniper mt-24 lg:mt-32">
+      <div className="tibeb" aria-hidden="true" />
 
       <div className="mx-auto max-w-[100rem] px-5 lg:px-10">
         <ul className="grid gap-x-8 gap-y-6 border-b border-line py-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,9 +73,6 @@ export async function Footer() {
             <ul className="space-y-2.5 text-[0.875rem]">
               <li>
                 {brand.contact.address.replace(/,?\s*Ethiopia$/i, "")}
-                <span lang="am" className="block text-muted">
-                  አዲስ አበባ
-                </span>
               </li>
               {phone && (
                 <li>
@@ -103,7 +100,13 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col gap-6 border-t border-line py-8 sm:flex-row sm:items-end sm:justify-between">
-          <p className="font-[family-name:var(--font-display)] text-[clamp(2rem,1.2rem+3vw,3.5rem)] uppercase leading-none tracking-[0.22em]">{brand.name}</p>
+          <div>
+            <p lang="am" className="text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] font-semibold leading-tight text-meskel">
+              አዲስ አበባ
+            </p>
+            <p className="wordmark mt-2 text-[clamp(2rem,1.2rem+3vw,3.75rem)]">{brand.name}</p>
+            <p className="mt-4 text-[0.9375rem] text-ink-soft">{brand.promise}</p>
+          </div>
           <div className="text-[0.75rem] text-muted sm:text-right">
             <ul className="mb-2 flex flex-wrap gap-5 sm:justify-end">
               <li>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { isDemoMode } from "@/config/demo";
 import { Header } from "@/components/store/header";
-import { RevealObserver } from "@/components/ui/reveal-observer";
 import { Footer } from "@/components/store/footer";
 
 // A demonstration store must not be indexed: its products are fictional.
@@ -20,7 +19,6 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
         {children}
       </main>
       <Footer />
-      <RevealObserver />
     </>
   );
 }

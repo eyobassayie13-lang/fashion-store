@@ -125,7 +125,7 @@ function MegaMenu({ label, href, categories, image }: { label: string; href: str
       <Link href={href} className="block px-3 py-3 hover:text-accent group-focus-within:text-accent">
         {label}
       </Link>
-      <div className="invisible absolute inset-x-0 top-full border-y border-line bg-paper opacity-0 shadow-[0_40px_60px_-40px_rgb(35_33_30/0.25)] transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+      <div className="invisible absolute inset-x-0 top-full border-y border-line bg-paper opacity-0 shadow-[0_40px_60px_-40px_rgb(23_56_46/0.25)] transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
         <div className="mx-auto grid max-w-[100rem] grid-cols-12 gap-10 px-10 py-12">
           <ul className="col-span-3 space-y-3.5">
             <li>

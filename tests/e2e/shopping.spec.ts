@@ -5,9 +5,9 @@ test("home page shows the campaign, the brand promise and real catalogue section
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Highland Edit");
   await expect(page.getByText("Contemporary fashion. Thoughtfully selected. Made accessible.").first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Selected pieces" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Considered tailoring" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "New arrivals" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "The finishing pieces" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Accessories", exact: true })).toBeVisible();
   await expect(page.locator("main article").first()).toBeVisible();
   // Every product image on the page loads (no broken images).
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); } });
