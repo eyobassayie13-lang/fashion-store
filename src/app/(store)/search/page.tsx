@@ -9,7 +9,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.trim() ?? "";
   return (
     <>
-      <div className="mx-auto max-w-screen-2xl px-4 pt-8 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-5 pt-8 lg:px-10">
         <form action="/search" role="search" className="relative mx-auto max-w-2xl">
           <label htmlFor="search-q" className="sr-only">
             Search products

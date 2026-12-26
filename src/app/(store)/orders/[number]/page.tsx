@@ -30,7 +30,7 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
   const canRetry = order.status === "PENDING_PAYMENT" && order.paymentMethod !== "CASH_ON_DELIVERY";
 
   return (
-    <div className="mx-auto max-w-screen-xl px-4 pt-8 lg:px-8">
+    <div className="mx-auto max-w-screen-xl px-5 pt-8 lg:px-10">
       {(placed || paid) && (
         <div className="mb-10 text-center">
           <p className="eyebrow text-accent">Thank you</p>

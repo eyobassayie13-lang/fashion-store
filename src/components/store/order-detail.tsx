@@ -28,6 +28,11 @@ export function OrderDetail({ order, actions }: { order: CustomerOrder; actions?
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="space-y-10 lg:col-span-8">
+        {order.isDemo && (
+          <p role="note" className="border-l-2 border-accent bg-accent-soft/60 px-4 py-3 text-sm text-ink-soft">
+            Sandbox order from the demonstration store. No payment was taken and nothing will be delivered.
+          </p>
+        )}
         <section aria-label="Order progress" className="bg-surface p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-lg font-semibold">{customerLabel(status)}</p>

@@ -15,7 +15,7 @@ export default async function WishlistPage() {
   const products = ids.length ? await featuredProducts({ id: { in: ids } }, 200) : [];
   products.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 pt-8 lg:px-8">
+    <div className="mx-auto max-w-screen-2xl px-5 pt-8 lg:px-10">
       <h1 className="display text-4xl">Saved items</h1>
       <p className="mt-2 text-sm text-muted">
         {products.length} {products.length === 1 ? "item" : "items"}

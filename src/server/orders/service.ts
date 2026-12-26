@@ -8,10 +8,11 @@ import { computeLineAccounting, AccountingError } from "@/server/accounting";
 import { computeTotals, deliveryFeeFor, evaluateDiscount } from "@/server/pricing";
 import { addStock, commitSoldStock, releaseStock, reserveStock, OutOfStockError } from "@/server/inventory";
 import { checkTransition, commitsStock, releasesReservation, type Actor } from "@/server/orders/state-machine";
-import { getProvider, paymentOptions } from "@/server/payments";
+import { getProvider, isProviderUsable, paymentOptions } from "@/server/payments";
 import { getSettings } from "@/server/settings";
 import type { CheckoutInput } from "@/lib/validation";
 import { isSellable } from "@/server/visibility";
+import { isDemoMode } from "@/config/demo";
 
 export class CheckoutError extends Error {}
 export const MAX_OPEN_ORDERS_PER_PHONE = 3;
@@ -68,6 +69,7 @@ export async function placeOrder(input: CheckoutInput, cartId: string, userId: s
                         slug: true,
                         name: true,
                         status: true,
+                        isSample: true,
                         priceCents: true,
                         source: true,
                         unitCostCents: true,
@@ -132,6 +134,7 @@ export async function placeOrder(input: CheckoutInput, cartId: string, userId: s
             idempotencyKey: input.idempotencyKey,
             userId,
             status: "PENDING_PAYMENT",
+            isDemo: isDemoMode(),
             paymentMethod: input.paymentMethod,
             paymentStatus: "UNPAID",
             customerName: input.customerName,
@@ -252,7 +255,7 @@ export async function startOnlinePayment(orderId: string): Promise<string> {
   const order = await prisma.order.findUniqueOrThrow({ where: { id: orderId } });
   if (order.status !== "PENDING_PAYMENT") throw new CheckoutError("This order is not awaiting payment.");
   const provider = getProvider(order.paymentMethod);
-  if (!provider || !provider.isEnabled()) throw new CheckoutError("Online payment is not available right now.");
+  if (!provider || !isProviderUsable(provider)) throw new CheckoutError("Online payment is not available right now.");
 
   const reference = `${order.orderNumber}-${humanCode(8)}`;
   const payment = await prisma.payment.create({

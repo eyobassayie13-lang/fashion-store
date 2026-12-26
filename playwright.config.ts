@@ -38,6 +38,8 @@ export default defineConfig({
       PAYMENTS_MOCK_ENABLED: "true",
       // The mock provider is otherwise disabled in production builds.
       PAYMENTS_MOCK_ALLOW_IN_PRODUCTION: "true",
+      // The seeded catalogue is the demonstration catalogue, visible only in demo mode.
+      DEMO_MODE: "true",
     },
   },
 });

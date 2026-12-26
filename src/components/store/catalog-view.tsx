@@ -21,7 +21,7 @@ export async function CatalogView({
   basePath: string;
   searchParams: SP;
   /** Filters implied by the page itself (e.g. gender on /men, category on /men/shirts). */
-  fixed: Pick<CatalogFilters, "gender" | "category" | "collection" | "newArrivals">;
+  fixed: Pick<CatalogFilters, "gender" | "category" | "categoryIn" | "categoryNotIn" | "collection" | "newArrivals">;
   title: string;
   intro?: string | null;
   crumbs: { label: string; href?: string }[];
@@ -32,7 +32,7 @@ export async function CatalogView({
 
   const [{ products, total, page, pageCount }, facets, wish] = await Promise.all([
     listProducts(filters),
-    facetsFor({ gender: filters.gender, collection: filters.collection, newArrivals: filters.newArrivals, q: filters.q, category: fixed.category }),
+    facetsFor({ gender: filters.gender, collection: filters.collection, newArrivals: filters.newArrivals, q: filters.q, category: fixed.category, categoryIn: fixed.categoryIn, categoryNotIn: fixed.categoryNotIn }),
     wishlistIds(),
   ]);
 
@@ -69,7 +69,7 @@ export async function CatalogView({
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 pb-8 pt-6 lg:px-8 lg:pt-8">
+    <div className="mx-auto max-w-screen-2xl px-5 pb-8 pt-6 lg:px-10 lg:pt-8">
       <Breadcrumbs items={crumbs} />
       <header className="mb-6 mt-4 lg:mb-10">
         <h1 className="display text-4xl lg:text-5xl">{title}</h1>

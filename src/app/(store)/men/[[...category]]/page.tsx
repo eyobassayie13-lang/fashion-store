@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { CatalogView } from "@/components/store/catalog-view";
+import { ACCESSORY_CATEGORIES } from "@/server/catalog";
 
 type Props = PageProps<"/men/[[...category]]">;
 
@@ -9,7 +10,7 @@ async function category(slugs: string[] | undefined) {
   if (!slugs?.length) return null;
   if (slugs.length > 1) notFound();
   const c = await prisma.category.findUnique({ where: { slug: slugs[0] }, select: { name: true, slug: true, description: true } });
-  if (!c) notFound();
+  if (!c || ACCESSORY_CATEGORIES.includes(c.slug)) notFound();
   return c;
 }
 
@@ -27,7 +28,7 @@ export default async function MenPage({ params, searchParams }: Props) {
     <CatalogView
       basePath={c ? `/men/${c.slug}` : "/men"}
       searchParams={await searchParams}
-      fixed={{ gender: "MEN", category: c?.slug }}
+      fixed={{ gender: "MEN", category: c?.slug, categoryNotIn: ACCESSORY_CATEGORIES }}
       title={c ? `Men's ${c.name.toLowerCase()}` : "Men"}
       intro={c?.description ?? "Everyday essentials, smart-casual pieces and a few statement items, chosen for how they wear."}
       crumbs={c ? [{ label: "Home", href: "/" }, { label: "Men", href: "/men" }, { label: c.name }] : [{ label: "Home", href: "/" }, { label: "Men" }]}

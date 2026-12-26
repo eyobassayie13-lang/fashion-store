@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { randomToken } from "@/lib/tokens";
 import { formatPhone } from "@/lib/phone";
 import { CheckoutForm } from "@/components/store/checkout-form";
+import { DEMO_COPY, isDemoMode } from "@/config/demo";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
@@ -27,8 +28,13 @@ export default async function CheckoutPage() {
   const defaultZone = address ? zones.find((z) => z.city === address.city && z.name === address.subcity) : undefined;
 
   return (
-    <div className="mx-auto max-w-screen-xl px-4 pt-8 lg:px-8">
-      <h1 className="display text-4xl">Checkout</h1>
+    <div className="mx-auto max-w-screen-xl px-5 pt-10 lg:px-10 lg:pt-14">
+      <h1 className="display text-5xl">{isDemoMode() ? "Sandbox checkout" : "Checkout"}</h1>
+      {isDemoMode() && (
+        <p role="note" className="mt-4 max-w-2xl border-l-2 border-accent bg-accent-soft/60 px-4 py-3 text-sm text-ink-soft">
+          {DEMO_COPY.checkout}
+        </p>
+      )}
       <CheckoutForm
         idempotencyKey={randomToken(24)}
         signedIn={!!user}

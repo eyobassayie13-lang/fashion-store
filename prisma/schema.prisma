@@ -144,6 +144,8 @@ model Product {
   isFeatured       Boolean       @default(false)
   isNewArrival     Boolean       @default(false)
   isStatement      Boolean       @default(false)
+  /// Concept/sample product for demonstrations. Only visible or purchasable while DEMO_MODE is on.
+  isSample         Boolean       @default(false)
   salesCount       Int           @default(0) // units delivered; used for "popular" sort
   seoTitle         String?
   seoDescription   String?
@@ -470,6 +472,8 @@ model Order {
   updatedAt   DateTime  @updatedAt
   cancelledAt DateTime?
   deliveredAt DateTime?
+  /// Placed while DEMO_MODE was on (sandbox). Never counted as a real sale, payout or revenue.
+  isDemo      Boolean   @default(false)
 
   items          OrderItem[]
   statusHistory  OrderStatusHistory[]
@@ -481,6 +485,7 @@ model Order {
 
   @@index([status, createdAt])
   @@index([userId, createdAt])
+  @@index([isDemo, status, createdAt])
 }
 
 model OrderItem {

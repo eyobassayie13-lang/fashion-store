@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { dateInput } from "@/server/admin/form";
-import { SALE_STATUSES } from "@/server/admin/reports";
+import { saleOrderWhere } from "@/server/admin/reports";
 import { formatDate, formatETB } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
 import { saveAgreement, saveSupplier } from "../../actions/sourcing";
@@ -27,11 +27,11 @@ export default async function SupplierPage({ params, searchParams }: PageProps<"
   });
   if (!s) notFound();
   const sales = await prisma.orderItem.aggregate({
-    where: { supplierId: id, order: { status: { in: SALE_STATUSES } } },
+    where: { supplierId: id, order: saleOrderWhere() },
     _sum: { lineTotalCents: true, supplierPayoutCents: true, businessRevenueCents: true, quantity: true },
   });
   const delivered = await prisma.orderItem.aggregate({
-    where: { supplierId: id, order: { status: "DELIVERED" } },
+    where: { supplierId: id, order: saleOrderWhere({ status: "DELIVERED" }) },
     _sum: { supplierPayoutCents: true },
   });
 

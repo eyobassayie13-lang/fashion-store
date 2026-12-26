@@ -102,7 +102,7 @@ export function FilterPanel({
           </button>
         </div>
 
-        <div className="flex-1 space-y-1 overflow-y-auto px-4 lg:px-0">
+        <div className="flex-1 space-y-1 overflow-y-auto px-5 lg:px-0">
           {showCategories && facets.categories.length > 0 && (
             <Group title="Category" defaultOpen>
               <ul className="space-y-2">

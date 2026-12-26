@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import { brand } from "@/config/brand";
 import "./globals.css";
 
-// Display serif for editorial headings, neutral sans for interface text.
-const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], display: "swap", axes: ["opsz"] });
-const ui = Inter({ variable: "--font-ui", subsets: ["latin"], display: "swap" });
+// Self-hosted by next/font (no runtime requests to Google). See docs/DESIGN_SYSTEM.md §4.
+// Display: Newsreader, a light editorial serif with optical sizing. Text and UI: Hanken Grotesk.
+const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"], display: "swap", style: ["normal", "italic"], axes: ["opsz"] });
+const ui = Hanken_Grotesk({ variable: "--font-ui", subsets: ["latin"], display: "swap", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f5",
+  themeColor: "#f4f0e9",
   width: "device-width",
   initialScale: 1,
 };

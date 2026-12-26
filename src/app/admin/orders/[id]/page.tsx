@@ -60,6 +60,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
             <Pill tone={orderStatusTone(status)}>{label(status)}</Pill>
+            {o.isDemo && <Pill tone="neutral">Sandbox order · not a sale</Pill>}
             <span>Placed {formatDateTime(o.createdAt)}</span>
             <span>· {isCod ? "Cash on delivery" : o.paymentMethod.toLowerCase()} · payment {o.paymentStatus.toLowerCase().replace(/_/g, " ")}</span>
           </span>

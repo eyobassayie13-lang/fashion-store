@@ -1,3 +1,4 @@
+import { DEMO_COPY, isDemoMode } from "@/config/demo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
@@ -30,7 +31,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </aside>
-      <main className="min-w-0 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
+      <main className="min-w-0 px-4 py-6 lg:px-8 lg:py-8">
+        {isDemoMode() && (
+          <p role="note" className="mb-6 border-l-2 border-accent bg-accent-soft/60 px-4 py-2.5 text-sm text-ink-soft">
+            {DEMO_COPY.admin}
+          </p>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

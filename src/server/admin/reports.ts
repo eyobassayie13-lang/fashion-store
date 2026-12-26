@@ -1,12 +1,21 @@
 import "server-only";
 import { prisma } from "@/lib/db";
 import type { OrderStatus, Prisma } from "@/generated/prisma/client";
+import { isDemoMode } from "@/config/demo";
 
 /**
  * Orders that count as sales: confirmed or paid and not cancelled/returned/refunded.
  * Pending-payment orders are not sales yet.
  */
 export const SALE_STATUSES: OrderStatus[] = ["PAID", "CONFIRMED", "PROCESSING", "READY_FOR_DISPATCH", "SHIPPED", "DELIVERED", "RETURN_REQUESTED"];
+
+/**
+ * Orders that count as sales in the current mode. Sandbox (demo) orders and real orders are
+ * never mixed: with demo mode off only real orders count; with it on only sandbox orders do.
+ */
+export function saleOrderWhere(extra: Prisma.OrderWhereInput = {}): Prisma.OrderWhereInput {
+  return { status: { in: SALE_STATUSES }, isDemo: isDemoMode(), ...extra };
+}
 
 export type Range = "7" | "30" | "90" | "all";
 
@@ -17,7 +26,7 @@ export function rangeStart(range: Range): Date | null {
 
 export async function salesReport(range: Range) {
   const since = rangeStart(range);
-  const orderWhere: Prisma.OrderWhereInput = { status: { in: SALE_STATUSES }, ...(since ? { createdAt: { gte: since } } : {}) };
+  const orderWhere = saleOrderWhere(since ? { createdAt: { gte: since } } : {});
 
   const [orders, bySource, byAgreement, bySupplier, refunds, deliveryCosts, linesWithoutCost] = await Promise.all([
     prisma.order.aggregate({ where: orderWhere, _sum: { subtotalCents: true, discountCents: true, deliveryFeeCents: true, totalCents: true }, _count: true }),

@@ -3,11 +3,14 @@ import { connection } from "next/server";
 import { prisma } from "@/lib/db";
 import { brand } from "@/config/brand";
 import { onSale } from "@/server/visibility";
+import { isDemoMode } from "@/config/demo";
 
 /** Built per request so it always matches what is actually on sale. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const base = brand.siteUrl.replace(/\/$/, "");
+  // Demonstration stores are not indexed (see robots.ts).
+  if (isDemoMode()) return [];
   const [products, collections, pages] = await Promise.all([
     prisma.product.findMany({ where: onSale(), select: { slug: true, updatedAt: true } }),
     prisma.collection.findMany({ where: { isActive: true, products: { some: { product: onSale() } } }, select: { slug: true } }),

@@ -1,225 +1,291 @@
-import { onSale } from "@/server/visibility";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { prisma } from "@/lib/db";
 import { brand } from "@/config/brand";
-import { featuredProducts } from "@/server/catalog";
-import { getSettings } from "@/server/settings";
+import { isDemoMode } from "@/config/demo";
+import { prisma } from "@/lib/db";
+import { ACCESSORY_CATEGORIES, featuredProducts, type ProductCard as Card } from "@/server/catalog";
+import { onSale } from "@/server/visibility";
 import { wishlistIds } from "@/server/wishlist";
-import { ProductRail, ProductGrid, ProductCard } from "@/components/store/product-card";
-import { ButtonLink } from "@/components/ui/button";
-import { ArrowIcon, CashIcon, ExchangeIcon, RulerIcon, TruckIcon } from "@/components/ui/icons";
+import { ProductCard } from "@/components/store/product-card";
+import { ArrowIcon } from "@/components/ui/icons";
 
+const NEW_SEASON = "highland-edit";
+
+/**
+ * Homepage (DESIGN_SYSTEM §2, §6). Each section has its own composition so the page reads as an
+ * editorial sequence, not a stack of identical product grids. Sections with no data are omitted.
+ */
 export default async function HomePage() {
-  const [newArrivals, statement, featured, collections, wish, settings, lookSource] = await Promise.all([
+  const demo = isDemoMode();
+  const [newArrivals, featured, accessoryCats, wish] = await Promise.all([
     featuredProducts({ isNewArrival: true }, 8),
-    featuredProducts({ isStatement: true }, 3),
-    featuredProducts({ isFeatured: true }, 8, "popular"),
-    prisma.collection.findMany({
-      where: { isActive: true, isFeatured: true, products: { some: { product: { ...onSale() } } } },
-      select: { name: true, slug: true, description: true, imageUrl: true },
+    featuredProducts({ isFeatured: true }, 5, "popular"),
+    prisma.category.findMany({
+      where: { slug: { in: ACCESSORY_CATEGORIES }, products: { some: onSale() } },
+      select: {
+        name: true,
+        slug: true,
+        _count: { select: { products: { where: onSale() } } },
+        products: {
+          where: onSale(),
+          take: 1,
+          orderBy: { publishedAt: "desc" },
+          select: { images: { take: 1, orderBy: { position: "asc" }, select: { url: true, alt: true } } },
+        },
+      },
       orderBy: { sortOrder: "asc" },
-      take: 3,
     }),
     wishlistIds(),
-    getSettings(),
-    // "Complete the look": the newest featured product that has an outfit configured by the team.
-    prisma.product.findFirst({
-      where: { ...onSale(), isFeatured: true, relations: { some: { kind: "OUTFIT", related: { ...onSale() } } } },
-      select: { id: true, name: true, slug: true },
-      orderBy: { publishedAt: "desc" },
-    }),
   ]);
-
-  const look = lookSource
-    ? await featuredProducts(
-        {
-          OR: [
-            { id: lookSource.id },
-            { relatedTo: { some: { productId: lookSource.id, kind: "OUTFIT" } } },
-          ],
-        },
-        4,
-      )
-    : [];
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative">
-        <div className="relative h-[78svh] min-h-[30rem] w-full overflow-hidden bg-stone lg:h-[86vh]">
-          <Image src={brand.campaign.heroImage} alt="" fill priority unoptimized className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-screen-2xl px-4 pb-12 text-paper lg:px-8 lg:pb-20">
-            <p className="eyebrow mb-4 text-paper/85">The new season</p>
-            <h1 className="display max-w-3xl text-[2.6rem] sm:text-6xl lg:text-7xl">{brand.promise}</h1>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/women" variant="secondary" size="lg">
-                Shop women
-              </ButtonLink>
-              <ButtonLink href="/men" variant="secondary" size="lg">
-                Shop men
-              </ButtonLink>
-            </div>
+      <Hero demo={demo} />
+
+      {/* Introduction: an asymmetric statement */}
+      <section className="mx-auto mt-24 max-w-[100rem] px-5 lg:mt-36 lg:px-10" data-reveal>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <p className="text-[0.8125rem] leading-relaxed text-muted lg:col-span-3">
+            Addis Ababa <span lang="am">· አዲስ አበባ</span>
+            <br />
+            Season one
+          </p>
+          <div className="lg:col-span-8 lg:col-start-5">
+            <h2 className="display display-l">
+              Contemporary fashion. <span className="display-italic">Thoughtfully selected.</span> Made accessible.
+            </h2>
+            <p className="mt-8 max-w-xl text-[1rem] leading-relaxed text-ink-soft">
+              A considered wardrobe of tailoring, knitwear and leather goods, chosen for the cloth, the cut and the way each piece wears long
+              after the first day.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Women / Men split */}
-      <section className="mx-auto grid max-w-screen-2xl grid-cols-2 gap-2 px-4 pt-2 lg:gap-4 lg:px-8 lg:pt-4" aria-label="Shop by department">
-        {[
-          { label: "Women", href: "/women", image: brand.campaign.womenImage },
-          { label: "Men", href: "/men", image: brand.campaign.menImage },
-        ].map((d) => (
-          <Link key={d.href} href={d.href} className="group relative block aspect-[4/5] overflow-hidden bg-stone sm:aspect-[5/4]">
-            <Image src={d.image} alt="" fill unoptimized className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
-            <div className="absolute inset-0 bg-ink/10" />
-            <span className="absolute bottom-4 left-4 bg-paper px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] lg:bottom-8 lg:left-8">
-              {d.label}
-            </span>
-          </Link>
-        ))}
+      {/* Women and men: a large pair */}
+      <section className="mx-auto mt-24 max-w-[100rem] px-5 lg:mt-36 lg:px-10" aria-label="Women and men" data-reveal>
+        <ul className="grid gap-x-3 gap-y-12 md:grid-cols-2 lg:gap-x-6">
+          {[
+            { label: "Women", sub: "Coats, soft tailoring and evening", href: "/women", image: brand.campaign.womenImage, alt: "Two women in sand trench coats in afternoon light" },
+            { label: "Men", sub: "Suits, overcoats and fine knits", href: "/men", image: brand.campaign.menImage, alt: "Man in a camel overcoat over a brown roll-neck" },
+          ].map((d) => (
+            <li key={d.href}>
+              <Link href={d.href} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden bg-stone">
+                  <Image src={d.image} alt={d.alt} fill sizes="(min-width:768px) 50vw, 100vw" quality={85} className="zoom-media editorial-zoom object-cover" />
+                </div>
+                <div className="mt-5 flex items-baseline justify-between gap-6">
+                  <div>
+                    <h2 className="display display-m">{d.label}</h2>
+                    <p className="mt-1.5 text-[0.875rem] text-muted">{d.sub}</p>
+                  </div>
+                  <span className="link-quiet shrink-0 text-[0.875rem]">Shop {d.label.toLowerCase()}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
+      {/* New arrivals: a horizontal scroller that bleeds off the right edge */}
       {newArrivals.length > 0 && (
-        <Section title="New arrivals" eyebrow="Just in" href="/new" linkLabel="Shop new in">
-          <ProductRail products={newArrivals} wishlist={wish} back="/" />
-        </Section>
+        <section className="mt-24 lg:mt-36" aria-labelledby="new-title" data-reveal>
+          <div className="mx-auto flex max-w-[100rem] items-end justify-between gap-6 px-5 lg:px-10">
+            <h2 id="new-title" className="display display-m">
+              New arrivals
+            </h2>
+            <Link href="/new" className="link-quiet shrink-0 text-[0.875rem]">
+              View all
+            </Link>
+          </div>
+          <Scroller products={newArrivals} wishlist={wish} label="New arrivals" />
+        </section>
       )}
 
-      {collections.length > 0 && (
-        <Section title="Featured collections" eyebrow="Curated" href="/collections" linkLabel="All collections">
-          <ul className="grid gap-4 md:grid-cols-3">
-            {collections.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/collections/${c.slug}`} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-stone">
-                    {c.imageUrl && <Image src={c.imageUrl} alt="" fill unoptimized className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />}
-                  </div>
-                  <h3 className="display mt-4 text-2xl">{c.name}</h3>
-                  {c.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{c.description}</p>}
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
-                    Explore <ArrowIcon width={14} height={14} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {statement.length > 0 && (
-        <section className="mx-auto mt-24 max-w-screen-2xl px-4 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4 lg:sticky lg:top-32">
-              <p className="eyebrow text-accent">Statement pieces</p>
-              <h2 className="display mt-3 text-4xl lg:text-5xl">One piece. The whole outfit changes.</h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                A small edit of standout pieces, chosen to sit on top of the essentials you already wear.
-              </p>
+      {/* Editorial campaign: large image, offset detail and text */}
+      <section className="mx-auto mt-24 max-w-[100rem] px-5 lg:mt-36 lg:px-10" aria-labelledby="campaign-title" data-reveal>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+          <Link href="/collections/considered-tailoring" className="group relative block aspect-[4/5] overflow-hidden bg-stone sm:aspect-[16/10] lg:col-span-7">
+            <Image
+              src={brand.campaign.editorialImage}
+              alt="Woman in a sand-coloured oversized top, sitting in sunlight"
+              fill
+              sizes="(min-width:1024px) 58vw, 100vw"
+              quality={85}
+              className="zoom-media editorial-zoom object-cover object-[68%_center]"
+            />
+          </Link>
+          <div className="flex flex-col lg:col-span-4 lg:col-start-9 lg:justify-end">
+            <div className="relative mb-12 hidden aspect-[4/5] w-3/5 overflow-hidden bg-stone lg:block">
+              <Image src={brand.campaign.clothImage} alt="Close view of navy wool twill" fill sizes="16vw" className="object-cover" />
             </div>
-            <ul className="grid grid-cols-2 gap-3 lg:col-span-8 lg:grid-cols-3 lg:gap-5">
-              {statement.map((p) => (
-                <li key={p.id}>
-                  <ProductCard product={p} wishlisted={wish.has(p.id)} back="/" />
-                </li>
-              ))}
-            </ul>
+            <p className="text-[0.8125rem] text-muted">Campaign</p>
+            <h2 id="campaign-title" className="display display-l mt-3">
+              Considered <span className="display-italic">tailoring</span>
+            </h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-ink-soft">
+              Soft shoulders, fluid cloth and proportions that move with you, from the first meeting of the day to dinner.
+            </p>
+            <Link href="/collections/considered-tailoring" className="link-quiet mt-7 self-start text-[0.875rem]">
+              Explore tailoring
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Selected pieces: one large feature, four smaller */}
+      {featured.length > 0 && (
+        <section className="mx-auto mt-24 max-w-[100rem] px-5 lg:mt-36 lg:px-10" aria-labelledby="featured-title" data-reveal>
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <h2 id="featured-title" className="display display-m">
+              Selected pieces
+            </h2>
+            <Link href="/shop?sort=popular" className="link-quiet shrink-0 text-[0.875rem]">
+              Shop all
+            </Link>
+          </div>
+          <div className="grid gap-x-3 gap-y-10 lg:grid-cols-12 lg:gap-x-6">
+            <div className="lg:col-span-6">
+              <ProductCard product={featured[0]} wishlisted={wish.has(featured[0].id)} back="/" />
+            </div>
+            {featured.length > 1 && (
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-10 lg:col-span-6 lg:gap-x-6">
+                {featured.slice(1, 5).map((p) => (
+                  <li key={p.id}>
+                    <ProductCard product={p} wishlisted={wish.has(p.id)} back="/" />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       )}
 
-      {lookSource && look.length > 1 && (
-        <Section title="Complete the look" eyebrow="Styled by our team" href={`/products/${lookSource.slug}`} linkLabel="See the full look">
-          <ProductRail products={look} wishlist={wish} back="/" />
-        </Section>
+      {/* Accessories: portrait image and an editorial category index */}
+      {accessoryCats.length > 0 && (
+        <section className="mx-auto mt-24 max-w-[100rem] px-5 lg:mt-36 lg:px-10" aria-labelledby="acc-title" data-reveal>
+          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-6">
+            <Link href="/accessories" className="group relative block aspect-[4/5] overflow-hidden bg-stone lg:col-span-5">
+              <Image
+                src={brand.campaign.accessoriesImage}
+                alt="Cognac leather penny loafers on a dark stool"
+                fill
+                sizes="(min-width:1024px) 42vw, 100vw"
+                quality={85}
+                className="zoom-media editorial-zoom object-cover"
+              />
+            </Link>
+            <div className="lg:col-span-6 lg:col-start-7 lg:pb-4">
+              <p className="text-[0.8125rem] text-muted">Accessories</p>
+              <h2 id="acc-title" className="display display-l mt-3">
+                The finishing <span className="display-italic">pieces</span>
+              </h2>
+              <p className="mt-5 max-w-md leading-relaxed text-ink-soft">
+                Structured leather, burnished loafers and a quiet watch: the details that make an outfit feel complete.
+              </p>
+              <ul className="mt-10 border-t border-line">
+                {accessoryCats.map((c) => {
+                  const img = c.products[0]?.images[0];
+                  return (
+                    <li key={c.slug} className="border-b border-line">
+                      <Link href={`/accessories/${c.slug}`} className="group flex items-center gap-5 py-4">
+                        <span className="relative block aspect-[3/4] w-12 shrink-0 overflow-hidden bg-stone">
+                          {img && <Image src={img.url} alt="" fill sizes="48px" className="object-cover" />}
+                        </span>
+                        <span className="display display-s flex-1 group-hover:text-accent">{c.name}</span>
+                        <span className="text-[0.8125rem] tabular-nums text-muted">{c._count.products}</span>
+                        <ArrowIcon width={16} height={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
       )}
 
-      {featured.length > 0 && (
-        <Section title="Most wanted" eyebrow="Featured" href="/shop?sort=popular" linkLabel="Shop all">
-          <ProductGrid products={featured} wishlist={wish} back="/" priorityCount={0} />
-        </Section>
-      )}
-
-      {/* Brand introduction */}
-      <section className="mx-auto mt-28 max-w-screen-2xl px-4 lg:px-8">
-        <div className="grid items-center gap-10 bg-stone lg:grid-cols-2">
-          <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[32rem]">
-            <Image src={brand.campaign.storyImage} alt="" fill unoptimized className="object-cover" />
-          </div>
-          <div className="px-6 pb-12 lg:px-16 lg:py-16">
-            <p className="eyebrow text-accent">About us</p>
-            <h2 className="display mt-3 text-4xl lg:text-5xl">Fewer, better choices.</h2>
-            <p className="mt-5 max-w-lg leading-relaxed text-ink-soft">{brand.description}</p>
-            <p className="mt-3 max-w-lg leading-relaxed text-ink-soft">
-              We combine our own label with pieces from carefully selected Ethiopian and international makers. Everything is checked,
-              photographed and measured by our team before it reaches the shop.
-            </p>
-            <ButtonLink href="/pages/about" variant="outline" className="mt-8">
-              Our story
-            </ButtonLink>
-          </div>
+      {/* Brand philosophy */}
+      <section className="mx-auto mt-28 max-w-[100rem] px-5 lg:mt-40 lg:px-10" aria-labelledby="philosophy-title" data-reveal>
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="tibeb mx-auto w-40" aria-hidden="true" />
+          <h2 id="philosophy-title" className="display display-l mt-10">
+            We would rather offer fewer pieces, and stand behind <span className="display-italic">every one.</span>
+          </h2>
         </div>
-      </section>
-
-      {/* Service promises: driven by the store's real settings */}
-      <section className="mx-auto mt-20 max-w-screen-2xl px-4 lg:px-8" aria-label="Our service">
-        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          <Service icon={<TruckIcon />} title="Delivery in Addis Ababa" text="Delivery fee and timing are shown for your area before you pay." href="/pages/shipping" />
-          {settings.cashOnDeliveryEnabled && (
-            <Service icon={<CashIcon />} title="Pay on delivery" text="Pay in cash or by mobile money when your order arrives." href="/pages/shipping" />
-          )}
-          {settings.exchangesEnabled && (
-            <Service icon={<ExchangeIcon />} title={`${settings.returnWindowDays}-day exchanges`} text="Wrong size? Request an exchange from your account." href="/pages/returns" />
-          )}
-          <Service icon={<RulerIcon />} title="Real measurements" text="Garment measurements in centimetres on every product we have measured." href="/shop" />
+        <ul className="mx-auto mt-16 grid max-w-5xl gap-10 border-t border-line pt-10 sm:grid-cols-3">
+          {[
+            ["Cloth", "Wool, linen, cashmere blends and leather, chosen for how they feel and how they age."],
+            ["Cut", "Proportions that flatter without trying: soft shoulders, honest lengths, room to move."],
+            ["Care", "Every piece is described with its material, care and garment measurements, before you buy."],
+          ].map(([t, d]) => (
+            <li key={t}>
+              <p className="display display-s">{t}</p>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">{d}</p>
+            </li>
+          ))}
         </ul>
+        <p className="mt-12 text-center">
+          <Link href="/pages/about" className="link-quiet text-[0.875rem]">
+            Read our story
+          </Link>
+        </p>
       </section>
     </>
   );
 }
 
-function Section({
-  title,
-  eyebrow,
-  href,
-  linkLabel,
-  children,
-}: {
-  title: string;
-  eyebrow?: string;
-  href?: string;
-  linkLabel?: string;
-  children: React.ReactNode;
-}) {
+/** Full-bleed campaign hero. Art-directed: landscape crop on desktop, portrait crop on phones; type sits in the sky. */
+function Hero({ demo }: { demo: boolean }) {
+  const common = { alt: "Two models in ivory and sand linen sitting on warm rock at dusk", sizes: "100vw", quality: 85 };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: brand.campaign.heroImage, width: 2400, height: 1350 });
+  const {
+    props: { srcSet: tall, ...img },
+  } = getImageProps({ ...common, src: brand.campaign.heroPortraitImage, width: 1080, height: 1440 });
+
   return (
-    <section className="mx-auto mt-20 max-w-screen-2xl px-4 lg:mt-24 lg:px-8">
-      <div className="mb-7 flex items-end justify-between gap-4">
-        <div>
-          {eyebrow && <p className="eyebrow mb-2 text-muted">{eyebrow}</p>}
-          <h2 className="display text-3xl lg:text-4xl">{title}</h2>
-        </div>
-        {href && (
-          <Link href={href} className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider hover:text-accent">
-            {linkLabel} <ArrowIcon width={14} height={14} />
-          </Link>
-        )}
+    <section className="relative" aria-labelledby="hero-title">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-stone sm:aspect-[16/10] lg:aspect-auto lg:h-[calc(100svh-7.5rem)] lg:min-h-[38rem]">
+        <picture>
+          <source media="(min-width: 640px)" srcSet={wide} />
+          <source srcSet={tall} />
+          <img {...img} alt={common.alt} loading="eager" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[50%_40%] lg:object-[50%_55%]" />
+        </picture>
       </div>
-      {children}
+      {/* Phones and tablets: the title sits beneath the photograph. Desktop: in the open sky, upper right. */}
+      <div className="mx-auto max-w-[100rem] px-5 pt-9 lg:absolute lg:inset-x-0 lg:top-0 lg:px-10 lg:pt-[10vh]">
+        <div className="lg:ml-auto lg:w-[27rem] xl:w-[30rem]">
+          <p className="rise-in text-[0.8125rem] text-ink-soft">{demo ? "Concept collection · " : ""}New season</p>
+          <h1 id="hero-title" className="rise-in display display-xl mt-4 [animation-delay:80ms] lg:text-[4.75rem] xl:text-[5.25rem]">
+            The Highland <span className="display-italic">Edit</span>
+          </h1>
+          <p className="rise-in mt-5 max-w-sm text-[0.95rem] leading-relaxed text-ink-soft [animation-delay:160ms] lg:hidden">
+            Soft tailoring, fine knits and washed linen in the colours of the highlands at dusk.
+          </p>
+          <Link href={`/collections/${NEW_SEASON}`} className="rise-in link-quiet mt-6 inline-block text-[0.9rem] text-ink [animation-delay:240ms]">
+            Discover the collection
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
 
-function Service({ icon, title, text, href }: { icon: React.ReactNode; title: string; text: string; href: string }) {
+/** A keyboard-scrollable horizontal row of products, aligned to the page margin and bleeding off the right edge. */
+function Scroller({ products, wishlist, label }: { products: Card[]; wishlist: Set<string>; label: string }) {
   return (
-    <li className="bg-paper">
-      <Link href={href} className="flex h-full gap-4 p-6 hover:bg-surface">
-        <span className="text-ink-soft">{icon}</span>
-        <span>
-          <span className="block text-sm font-semibold">{title}</span>
-          <span className="mt-1 block text-sm text-muted">{text}</span>
-        </span>
-      </Link>
-    </li>
+    <ul
+      className="rail mt-10 flex gap-3 overflow-x-auto pb-2 pl-5 pr-5 [scroll-padding-left:1.25rem] lg:gap-6 lg:pl-[max(2.5rem,calc((100vw-100rem)/2+2.5rem))] lg:[scroll-padding-left:max(2.5rem,calc((100vw-100rem)/2+2.5rem))]"
+      aria-label={label}
+      tabIndex={0}
+    >
+      {products.map((p, i) => (
+        <li key={p.id} className="w-[68%] shrink-0 sm:w-[40%] lg:w-[22.5%]">
+          <ProductCard product={p} wishlisted={wishlist.has(p.id)} back="/" priority={i < 2} />
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -11,6 +11,7 @@ const customerOrderSelect = {
   accessToken: true,
   userId: true,
   status: true,
+  isDemo: true,
   paymentMethod: true,
   paymentStatus: true,
   customerName: true,

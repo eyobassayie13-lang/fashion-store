@@ -2,7 +2,9 @@
 
 A single-brand fashion e-commerce site for Addis Ababa: one storefront for customers and one admin area for the team. Products come from the brand's own label and from partner suppliers (consignment, commission or wholesale), but customers only ever see one brand.
 
-> The brand name, logo, imagery, delivery fees, sample products, sample suppliers and policy texts are **placeholders**. See [Before launch](#before-launch).
+> The brand name, logo, imagery, delivery fees, demo products, demo suppliers and policy texts are **placeholders**. See [Before launch](#before-launch).
+>
+> **Demo mode:** set `DEMO_MODE="true"` to present the store with a fictional, clearly labelled concept catalogue (24 products, licensed photography) and sandbox-only checkout. Demo activity never counts as real sales. See [docs/DEMO_MODE.md](docs/DEMO_MODE.md) and [docs/ASSETS.md](docs/ASSETS.md).
 
 ## Stack
 
@@ -50,7 +52,8 @@ Read more: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/PAYMENTS.md](do
 ## Before launch
 
 - [ ] Brand: set `NEXT_PUBLIC_BRAND_NAME`, add a logo (`brand.logoUrl` in `src/config/brand.ts`), contact details and social links.
-- [ ] Replace the campaign placeholders in `public/placeholders/campaign-*.svg` (paths in `src/config/brand.ts`) with real photography you have the rights to use.
+- [ ] Set `DEMO_MODE="false"`. Concept products then disappear automatically, and demo orders stay out of all reports.
+- [ ] Replace the demo campaign and product photography in `public/demo/` (paths in `src/config/brand.ts` and `prisma/demo-catalogue.ts`) with the brand's own photography. The demo images are licensed stock photography and show identifiable people; see [docs/ASSETS.md](docs/ASSETS.md).
 - [ ] Remove the sample products and the sample suppliers (they are named "Sample …"). Add the real catalogue with real photos and garment measurements.
 - [ ] Set the real delivery fees and estimates (Admin → Delivery zones). The seeded values are placeholders.
 - [ ] Rewrite every page in Admin → Pages. The seeded texts are placeholders and are **not legal advice**; have the privacy policy and terms reviewed.

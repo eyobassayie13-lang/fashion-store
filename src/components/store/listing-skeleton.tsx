@@ -1,6 +1,6 @@
 export function ListingSkeleton() {
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 pt-8 lg:px-8" aria-busy="true" aria-label="Loading">
+    <div className="mx-auto max-w-screen-2xl px-5 pt-8 lg:px-10" aria-busy="true" aria-label="Loading">
       <div className="h-10 w-56 animate-pulse bg-stone" />
       <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 xl:grid-cols-4 lg:gap-x-5">
         {Array.from({ length: 8 }, (_, i) => (

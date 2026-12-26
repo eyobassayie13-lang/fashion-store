@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { brand } from "@/config/brand";
-import { getOutfit, getProductPage } from "@/server/catalog";
+import { ACCESSORY_CATEGORIES, getOutfit, getProductPage } from "@/server/catalog";
+import { DEMO_COPY, isDemoMode } from "@/config/demo";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getSettings } from "@/server/settings";
 import { wishlistIds } from "@/server/wishlist";
@@ -27,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.seoTitle || p.name,
     description,
     alternates: { canonical: `/products/${p.slug}` },
+    // Concept products are fictional: never offer them to search engines.
+    ...(p.isSample ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: p.seoTitle || p.name,
       description,
@@ -53,8 +56,10 @@ export default async function ProductPage({ params }: Props) {
     canReview = !!bought && !reviewed;
   }
 
-  const genderPath = p.gender === "MEN" ? "/men" : "/women";
-  const genderLabel = p.gender === "MEN" ? "Men" : p.gender === "WOMEN" ? "Women" : "Women";
+  const demo = isDemoMode();
+  const isAccessory = ACCESSORY_CATEGORIES.includes(p.category.slug);
+  const deptPath = isAccessory ? "/accessories" : p.gender === "MEN" ? "/men" : "/women";
+  const deptLabel = isAccessory ? "Accessories" : p.gender === "MEN" ? "Men" : "Women";
   const inStock = p.variants.some((v) => v.available > 0);
 
   const jsonLd = {
@@ -65,43 +70,45 @@ export default async function ProductPage({ params }: Props) {
     image: p.images.map((i) => new URL(i.url, brand.siteUrl).toString()),
     category: p.category.name,
     brand: { "@type": "Brand", name: brand.name },
-    offers: {
+    // No offer for concept products: they cannot be bought.
+    ...(p.isSample ? {} : { offers: {
       "@type": "Offer",
       priceCurrency: "ETB",
       price: (p.priceCents / 100).toFixed(2),
       availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       url: new URL(`/products/${p.slug}`, brand.siteUrl).toString(),
-    },
+    } }),
     ...(p.rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating.average.toFixed(1), reviewCount: p.rating.count } } : {}),
   };
 
   return (
-    <div className="mx-auto max-w-screen-2xl px-0 pb-28 pt-0 lg:px-8 lg:pb-8 lg:pt-6">
+    <div className="mx-auto max-w-screen-2xl px-0 pb-28 pt-0 lg:px-10 lg:pb-8 lg:pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="hidden lg:block">
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: genderLabel, href: genderPath },
-            { label: p.category.name, href: `${genderPath}/${p.category.slug}` },
+            { label: deptLabel, href: deptPath },
+            { label: p.category.name, href: `${deptPath}/${p.category.slug}` },
             { label: p.name },
           ]}
         />
       </div>
 
-      <div className="grid gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-12">
+      <div className="grid gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-16">
         {/* Gallery: swipe on mobile, two-column grid on desktop */}
         <section aria-label="Product images" className="lg:col-span-7">
           {p.images.length > 0 ? (
-            <ul className="rail flex overflow-x-auto lg:grid lg:grid-cols-2 lg:gap-2 lg:overflow-visible">
+            <ul className="rail flex overflow-x-auto lg:grid lg:grid-cols-2 lg:gap-3 lg:overflow-visible">
               {p.images.map((img, i) => (
                 <li key={img.url} className="relative aspect-[3/4] w-full shrink-0 bg-stone lg:w-auto">
                   <Image
                     src={img.url}
                     alt={img.alt || `${p.name}, image ${i + 1} of ${p.images.length}`}
                     fill
-                    priority={i === 0}
-                    unoptimized
+                    preload={i === 0}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    unoptimized={img.url.endsWith(".svg")}
                     sizes="(min-width:1024px) 30vw, 100vw"
                     className="object-cover"
                   />
@@ -112,19 +119,24 @@ export default async function ProductPage({ params }: Props) {
               ))}
             </ul>
           ) : (
-            <div className="grid aspect-[3/4] place-items-center bg-stone text-sm text-muted">No images yet</div>
+            <div className="grid aspect-[3/4] place-items-center bg-stone">
+              <span className="caps text-[0.62rem] text-muted">Image coming soon</span>
+            </div>
           )}
         </section>
 
         {/* Purchase column */}
         <section id="purchase" aria-labelledby="product-title" className="px-4 lg:col-span-5 lg:px-0">
           <div className="lg:sticky lg:top-32">
-            <p className="eyebrow text-muted">{p.category.name}</p>
-            <h1 id="product-title" className="display mt-2 text-3xl lg:text-4xl">
+            <p className="eyebrow text-accent">
+              {p.isSample ? `${DEMO_COPY.productLabel} · ` : ""}
+              {p.category.name}
+            </p>
+            <h1 id="product-title" className="display mt-3 text-[2.4rem] leading-[1.05] lg:text-5xl">
               {p.name}
             </h1>
-            <div className="mt-3 flex items-center gap-4">
-              <Price cents={p.priceCents} className="text-xl" />
+            <div className="mt-4 flex items-center gap-4">
+              <Price cents={p.priceCents} className="text-lg text-ink-soft" />
               {p.rating && (
                 <a href="#reviews" className="flex items-center gap-1.5 text-xs text-muted hover:underline">
                   <Stars rating={p.rating.average} /> {p.rating.count} {p.rating.count === 1 ? "review" : "reviews"}
@@ -138,6 +150,9 @@ export default async function ProductPage({ params }: Props) {
               variants={p.variants}
               measurements={p.measurementTable}
               fitDescription={p.fitDescription}
+              sizeGuide={!isAccessory}
+              demo={demo}
+              conceptNote={p.isSample ? DEMO_COPY.productNote : undefined}
             />
 
             <div className="mt-3">
@@ -145,6 +160,12 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             <ul className="mt-8 space-y-3 border-y border-line py-5 text-sm">
+              {demo && (
+                <li className="flex gap-3 text-ink-soft">
+                  <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" />
+                  <span>{DEMO_COPY.checkout}</span>
+                </li>
+              )}
               <li className="flex gap-3">
                 <TruckIcon width={20} height={20} className="shrink-0 text-ink-soft" />
                 <span>Delivery across Addis Ababa. The fee and timing for your area are shown at checkout before you pay.</span>
@@ -171,11 +192,17 @@ export default async function ProductPage({ params }: Props) {
             <div className="divide-y divide-line border-b border-line">
               <Accordion title="Description" open>
                 <p className="whitespace-pre-line">{p.description}</p>
+                {p.isSample && <p className="mt-3 text-xs text-muted">Concept piece. The photograph is illustrative stock photography; the item pictured is not for sale.</p>}
               </Accordion>
-              <Accordion title="Size & fit">
-                {p.fitDescription && <p className="mb-4">{p.fitDescription}</p>}
-                <SizeTable table={p.measurementTable} />
-              </Accordion>
+              {isAccessory ? (
+                <Accordion title="Details & dimensions">{p.fitDescription && <p>{p.fitDescription}</p>}</Accordion>
+              ) : (
+                <Accordion title="Size & fit">
+                  {p.fitDescription && <p className="mb-4">{p.fitDescription}</p>}
+                  <SizeTable table={p.measurementTable} />
+                  {demo && p.measurementTable && <p className="mt-3 text-xs text-muted">Sample measurements for demonstration.</p>}
+                </Accordion>
+              )}
               <Accordion title="Material & care">
                 {p.material && (
                   <p>
@@ -211,7 +238,7 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {outfit.length > 0 && (
-        <section className="mt-20 px-4 lg:px-0" aria-labelledby="look-title">
+        <section className="mt-20 px-5 lg:px-0" aria-labelledby="look-title">
           <p className="eyebrow text-muted">Styled by our team</p>
           <h2 id="look-title" className="display mt-2 text-3xl">
             Complete the look
@@ -226,7 +253,7 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
 
-      <section id="reviews" className="mt-20 px-4 lg:px-0" aria-labelledby="reviews-title">
+      <section id="reviews" className="mt-20 px-5 lg:px-0" aria-labelledby="reviews-title">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="reviews-title" className="display text-3xl">
@@ -272,7 +299,7 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {p.related.length > 0 && (
-        <section className="mt-20 px-4 lg:px-0" aria-labelledby="related-title">
+        <section className="mt-20 px-5 lg:px-0" aria-labelledby="related-title">
           <h2 id="related-title" className="display mb-7 text-3xl">
             You may also like
           </h2>
@@ -286,7 +313,7 @@ export default async function ProductPage({ params }: Props) {
 function Accordion({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
   return (
     <details open={open} className="group py-4">
-      <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+      <summary className="caps flex items-center justify-between text-[0.68rem]">
         {title}
         <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">
           +

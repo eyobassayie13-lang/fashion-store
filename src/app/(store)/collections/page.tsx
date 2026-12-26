@@ -14,7 +14,7 @@ export default async function CollectionsPage() {
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
   });
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 pt-8 lg:px-8">
+    <div className="mx-auto max-w-screen-2xl px-5 pt-8 lg:px-10">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Collections" }]} />
       <h1 className="display mb-10 mt-4 text-4xl lg:text-5xl">Collections</h1>
       {collections.length === 0 ? (
@@ -25,7 +25,7 @@ export default async function CollectionsPage() {
             <li key={c.slug}>
               <Link href={`/collections/${c.slug}`} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden bg-stone">
-                  {c.imageUrl && <Image src={c.imageUrl} alt="" fill unoptimized className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />}
+                  {c.imageUrl && <Image src={c.imageUrl} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" unoptimized={c.imageUrl.endsWith(".svg")} className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />}
                 </div>
                 <h2 className="display mt-4 text-2xl">{c.name}</h2>
                 {c.description && <p className="mt-1 text-sm text-muted">{c.description}</p>}

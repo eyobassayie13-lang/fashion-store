@@ -29,26 +29,30 @@ All of the following are business rules for this MVP, not just style choices:
 - No marketplace look. A single brand voice matters more than density, so there are fewer badges than Myntra and fewer promotional banners than ASOS.
 - No copied logos, imagery, iconography, colours or layouts. All illustrations are original SVG placeholders, clearly labelled as such, and the icons are simple hand-drawn strokes.
 
-## 4. Our direction: "warm editorial"
+## 4. Our direction: "quiet luxury" (Milestone 1, revised from "warm editorial")
 
-The aim is a premium, calm, magazine-like presentation. It should feel more considered than a mass-market marketplace while staying fast and practical on a mid-range Android phone over mobile data.
+The aim is an original premium label: calm, editorial and understated. It should feel more considered than a mass-market marketplace while staying fast and practical on a mid-range Android phone over mobile data. Large photography and whitespace carry the brand; the interface stays quiet. There are no countdowns, no urgency badges and no invented reviews.
 
 ### Tokens (`src/app/globals.css`)
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#faf8f5` | page background (warm off-white) |
-| `--surface` | `#ffffff` | cards, forms, summaries |
-| `--stone` | `#efebe5` | image wells, chips, quiet fills |
-| `--line` | `#e2ddd5` | hairline borders |
-| `--ink` / `--ink-soft` / `--muted` | `#161514` / … / `#6e6862` | text hierarchy; ink is also the primary button colour |
-| `--accent` | `#9c3d24` (terracotta) | the only accent: eyebrows, "only N left" (real stock only), active hearts |
+| `--paper` | `#f6f2ea` | page background (warm ivory) |
+| `--surface` | `#fbf9f4` | summaries, the promise band |
+| `--stone` | `#ebe4d8` | image wells, quiet fills |
+| `--line` | `#ddd4c6` | hairline rules |
+| `--ink` / `--ink-soft` / `--muted` | `#1b1a18` / `#3c3833` / `#736b62` | text hierarchy; ink is also the primary button colour |
+| `--accent` | `#8a6a46` (bronze) | eyebrows, "New", concept/demo notes |
+| `--wine` | `#6b2b33` (muted burgundy) | reserved for small details |
 | success / danger / warning | muted green / red / ochre with soft backgrounds | form states, admin status pills |
 
-- **Type:** Fraunces (an editorial serif) for display headings, Inter for the interface. Uppercase tracked labels (`.eyebrow`) mark sections.
+- **Type:**
+  - Cormorant Garamond (high-contrast serif, 500) for display headings, with an italic for the footer statement.
+  - Inter for the interface.
+  - Wide-tracked capitals (`.caps`, `.eyebrow`) for navigation and labels. The wordmark is set in spaced capitals.
 - **Imagery:** a 3:4 portrait ratio everywhere (grid, product page, bag, orders), so that catalogue photography lines up. A second image appears on hover on desktop.
 - **Shape:** square corners and hairline borders. Buttons are solid ink, ink outline or text links, with no gradients and no shadows.
-- **Spacing:** generous vertical rhythm between homepage sections (80–96 px). Grids are two columns on mobile and three to four on desktop.
+- **Spacing:** one gutter everywhere: 20 px on mobile and 40 px on desktop. Homepage sections are 96–128 px apart. Grids are two columns on mobile and three to four on desktop.
 - **Motion:** only subtle image zoom and fades, all disabled when the visitor prefers reduced motion.
 - **Accessibility:**
   - a skip link and visible focus outlines;
@@ -66,3 +70,20 @@ The aim is a premium, calm, magazine-like presentation. It should feel more cons
 ### Changing the look
 
 The brand name, logo and campaign images live in `src/config/brand.ts`. Colours and fonts live in `globals.css` and `app/layout.tsx`. Replacing those changes the entire site.
+
+## 5. Homepage structure (Milestone 1)
+
+1. Full-bleed hero ("The Highland Edit").
+2. Brand statement.
+3. New-season collection.
+4. Women, men and accessories edits.
+5. Featured pieces.
+6. Editorial campaign (tailoring).
+7. Accessories.
+8. Brand philosophy.
+9. Quality and service promises, driven by the store settings.
+10. Newsletter. This is presentation only: nothing is collected until a mailing provider is connected.
+
+Every product section hides itself when empty.
+
+Imagery for the demo is licensed stock photography; see [ASSETS.md](ASSETS.md). The product naming system takes Ethiopian landscapes (lakes, mountains, rivers, forests) as the first word of each piece's name. It deliberately avoids religious and heritage sites.

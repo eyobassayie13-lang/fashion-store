@@ -22,12 +22,21 @@ export function PurchasePanel({
   variants,
   measurements,
   fitDescription,
+  sizeGuide = true,
+  demo = false,
+  conceptNote,
 }: {
   name: string;
   priceCents: number;
   variants: PanelVariant[];
   measurements: MeasurementTable;
   fitDescription: string | null;
+  /** Garments have a size guide; bags, shoes and small accessories do not. */
+  sizeGuide?: boolean;
+  /** Demo mode: stock is fictional, so no "only N left" messages (no fake urgency). */
+  demo?: boolean;
+  /** Shown above the add-to-bag button for concept/sample products. */
+  conceptNote?: string;
 }) {
   const colors = useMemo(() => {
     const m = new Map<string, { name: string; hex: string | null; available: number }>();
@@ -89,9 +98,11 @@ export function PurchasePanel({
           <legend className="text-xs font-semibold uppercase tracking-wider">
             Size{size && <span className="font-normal normal-case tracking-normal text-ink-soft">: {size}</span>}
           </legend>
-          <button type="button" onClick={() => guideRef.current?.showModal()} className="inline-flex items-center gap-1.5 text-xs underline underline-offset-4">
-            <RulerIcon width={16} height={16} /> Size guide
-          </button>
+          {sizeGuide && (
+            <button type="button" onClick={() => guideRef.current?.showModal()} className="inline-flex items-center gap-1.5 text-xs underline underline-offset-4">
+              <RulerIcon width={16} height={16} /> Size guide
+            </button>
+          )}
         </div>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5">
           {sizesForColor.map((v) => (
@@ -118,7 +129,7 @@ export function PurchasePanel({
         </div>
         <p className="mt-3 min-h-5 text-sm" aria-live="polite">
           {tried && !selected && <span className="text-danger">Please select a size.</span>}
-          {selected?.lowStock && <span className="text-accent">Only {selected.available} left in this size.</span>}
+          {!demo && selected?.lowStock && <span className="text-accent">Only {selected.available} left in this size.</span>}
         </p>
         {fitDescription && <p className="text-sm text-ink-soft">{fitDescription}</p>}
       </fieldset>
@@ -133,14 +144,15 @@ export function PurchasePanel({
         }}
         className="mt-6"
       >
+        {conceptNote && <p className="mb-4 border-l-2 border-accent bg-accent-soft/60 px-4 py-3 text-[0.82rem] leading-relaxed text-ink-soft">{conceptNote}</p>}
         <input type="hidden" name="variantId" value={selected?.id ?? ""} />
         <input type="hidden" name="quantity" value="1" />
         <button
           type="submit"
           disabled={pending || allSoldOut || (selected != null && selected.available === 0)}
-          className="h-13 w-full bg-ink text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-ink-soft disabled:opacity-45"
+          className="h-14 w-full bg-ink text-[0.72rem] font-medium uppercase tracking-[0.2em] text-paper hover:bg-ink-soft disabled:opacity-45"
         >
-          {allSoldOut ? "Sold out" : pending ? "Adding…" : "Add to bag"}
+          {allSoldOut ? "Sold out" : pending ? "Adding…" : demo ? "Add to bag · sandbox" : "Add to bag"}
         </button>
         {state && (
           <p role="status" className={`mt-3 flex items-center justify-between gap-3 px-4 py-3 text-sm ${state.ok ? "bg-success-soft text-success" : "bg-danger-soft text-danger"}`}>
@@ -174,7 +186,7 @@ export function PurchasePanel({
           }}
         >
           <input type="hidden" name="variantId" value={selected?.id ?? ""} />
-          <button type="submit" disabled={pending || allSoldOut} className="h-11 bg-ink px-6 text-xs font-semibold uppercase tracking-wider text-paper disabled:opacity-45">
+          <button type="submit" disabled={pending || allSoldOut} className="h-11 bg-ink px-5 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper disabled:opacity-45">
             {allSoldOut ? "Sold out" : pending ? "Adding…" : "Add to bag"}
           </button>
         </form>
@@ -191,6 +203,7 @@ export function PurchasePanel({
         </div>
         <div className="max-h-[70vh] overflow-y-auto px-5 py-5">
           <SizeTable table={measurements} />
+          {demo && <p className="mt-3 text-xs text-muted">Sample measurements for demonstration.</p>}
           <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider">How we measure</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             Measurements are taken from the garment itself, laid flat, in centimetres. Chest, waist and hip are measured across the

@@ -1,17 +1,23 @@
 # MVP status
 
-_Last updated: 16 December 2026, after the final engineering audit. Full findings: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md)._
+_Last updated: 17 December 2026, after Milestone 1 (premium demo). Audit findings: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md) (16 Dec 2026)._
+
+**Milestone 1, premium demo (17 Dec 2026):**
+- quiet-luxury redesign;
+- 24 fictional concept products with licensed photography ([docs/ASSETS.md](docs/ASSETS.md));
+- a configurable demo mode ([docs/DEMO_MODE.md](docs/DEMO_MODE.md)) with sandbox-only orders that never reach real reports;
+- a new Accessories department.
 
 **Summary:** feature-complete MVP, verified by automated tests and a production build. **Suitable for internal testing now.** Suitable for a **controlled customer beta with pay on delivery only**, once the placeholder content is replaced and the items under "Before a beta" are done. **Not ready to accept real online payments**: no real payment provider is integrated yet.
 
-## Verification (16 Dec 2026)
+## Verification (17 Dec 2026, after Milestone 1)
 
 | Check | Command | Result |
 |---|---|---|
 | Lint | `pnpm lint` | clean, 0 warnings |
 | Type check | `next typegen && tsc --noEmit` | clean |
-| Unit + integration | `pnpm test` | **82 / 82 passed** (9 files; 70 at the audit, plus 12 redirect-safety cases for D17) |
-| End-to-end (desktop 1440×900 + mobile Pixel 7) | `pnpm test:e2e` | **30 passed, 0 failed**, 2 skipped by design (one mobile-only and one desktop-only test, each skipped in the other viewport) |
+| Unit + integration | `pnpm test` | **93 / 93 passed** (11 files: 82 before Milestone 1, plus 5 catalogue-integrity and 6 demo-mode tests) |
+| End-to-end (desktop 1440×900 + mobile Pixel 7, `DEMO_MODE=true`) | `pnpm test:e2e` | **38 passed, 0 failed**, 2 skipped by design (one mobile-only and one desktop-only test, each skipped in the other viewport) |
 | Production build | `pnpm build` | succeeds, 0 warnings |
 
 ## Feature status

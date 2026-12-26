@@ -1,11 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { addFirstAvailableToBag, fillCheckout } from "./helpers";
 
-test("home page shows the brand promise and real catalogue sections", async ({ page }) => {
+test("home page shows the campaign, the brand promise and real catalogue sections", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contemporary fashion. Thoughtfully selected. Made accessible.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Highland Edit");
+  await expect(page.getByText("Contemporary fashion. Thoughtfully selected. Made accessible.").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Selected pieces" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "New arrivals" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The finishing pieces" })).toBeVisible();
   await expect(page.locator("main article").first()).toBeVisible();
+  // Every product image on the page loads (no broken images).
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); } });
+  const broken = await page.locator("main img").evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+  expect(broken).toEqual([]);
 });
 
 test("listing filters change results and show removable chips", async ({ page }) => {
@@ -16,6 +23,7 @@ test("listing filters change results and show removable chips", async ({ page })
   await page.goto("/men/trousers");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/trousers/i);
   const names = await page.locator("main article h3").allTextContents();
+  expect(names.length).toBeGreaterThan(0);
   expect(names.every((n) => /trouser|chino/i.test(n))).toBe(true);
   await page.goto("/shop?sort=price-asc");
   const prices = (await page.locator("main article a[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? "")))
@@ -31,21 +39,21 @@ test("search finds products by name", async ({ page }) => {
 });
 
 test("product page shows measurements or an honest message, and never the supplier", async ({ page }) => {
-  await page.goto("/products/womens-relaxed-linen-shirt");
+  await page.goto("/products/entoto-double-faced-wool-coat");
   const sizeFitTable = page.locator("details", { hasText: "Size & fit" });
   await sizeFitTable.locator("summary").click();
   await expect(sizeFitTable.getByRole("table")).toContainText("Chest");
   const html = await page.content();
-  expect(html).not.toMatch(/Sample Atelier|Sample Imports|Sample Knit|consignment|wholesale|supplier/i);
+  expect(html).not.toMatch(/Demo Partner|Leather Atelier|Knit Studio|Tailoring Imports|consignment|wholesale|commission|supplier/i);
 
-  await page.goto("/products/womens-ribbed-knit-top");
+  await page.goto("/products/abay-ribbed-roll-neck");
   const sizeFit = page.locator("details", { hasText: "Size & fit" });
   await sizeFit.locator("summary").click();
   await expect(sizeFit.getByText("We have not measured this item yet")).toBeVisible();
 });
 
 test("add to bag requires a size", async ({ page }) => {
-  await page.goto("/products/mens-oxford-button-down-shirt");
+  await page.goto("/products/chebera-camel-overcoat");
   await page.locator("#purchase form button:has-text('Add to bag')").first().click();
   await expect(page.getByText("Please select a size.")).toBeVisible();
 });

@@ -8,6 +8,7 @@ import { DiscountForm } from "@/components/store/discount-form";
 import { ProductImageFrame } from "@/components/store/product-card";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState, Price } from "@/components/ui/misc";
+import { DEMO_COPY, isDemoMode } from "@/config/demo";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = { title: "Your bag", robots: { index: false } };
@@ -23,7 +24,7 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="mx-auto max-w-screen-2xl px-4 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-5 lg:px-10">
         <EmptyState
           level={1}
           title="Your bag is empty"
@@ -32,6 +33,9 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
               <ButtonLink href="/women">Shop women</ButtonLink>
               <ButtonLink href="/men" variant="outline">
                 Shop men
+              </ButtonLink>
+              <ButtonLink href="/accessories" variant="outline">
+                Accessories
               </ButtonLink>
             </div>
           }
@@ -45,12 +49,13 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
   const zone = zones.find((z) => z.id === zoneId);
 
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 pt-8 lg:px-8">
-      <h1 className="display text-4xl">
+    <div className="mx-auto max-w-screen-2xl px-5 pt-10 lg:px-10 lg:pt-14">
+      <h1 className="display text-5xl">
         Your bag <span className="text-2xl text-muted">({cart.itemCount})</span>
       </h1>
+      {isDemoMode() && <p className="mt-4 max-w-2xl text-sm text-muted">{DEMO_COPY.checkout}</p>}
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-12">
+      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-16">
         <ul className="divide-y divide-line border-y border-line lg:col-span-8">
           {cart.lines.map((l) => (
             <li key={l.id} className="flex gap-4 py-5 sm:gap-6">
@@ -60,7 +65,7 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex justify-between gap-4">
                   <div>
-                    <Link href={`/products/${l.slug}`} className="text-sm font-medium hover:underline">
+                    <Link href={`/products/${l.slug}`} className="display text-xl leading-tight hover:text-accent">
                       {l.name}
                     </Link>
                     <p className="mt-1 text-xs text-muted">
@@ -116,7 +121,7 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
 
         <aside className="lg:col-span-4" aria-label="Order summary">
           <div className="space-y-5 bg-surface p-6 lg:sticky lg:top-32">
-            <h2 className="text-xs font-semibold uppercase tracking-wider">Order summary</h2>
+            <h2 className="caps text-[0.68rem]">Order summary</h2>
 
             <DiscountForm applied={cart.discountCode} message={cart.discountMessage} onRemove={removeDiscountCode} />
 

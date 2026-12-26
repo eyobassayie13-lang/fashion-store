@@ -21,6 +21,16 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  images: {
+    // Responsive images for the storefront (DESIGN_SYSTEM §5). Only our own folders may be optimised.
+    localPatterns: [
+      { pathname: "/demo/**", search: "" },
+      { pathname: "/media/**", search: "" },
+    ],
+    qualities: [75, 85],
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400, // 31 days: demo assets change only with a new file name
+  },
   async headers() {
     return [
       {

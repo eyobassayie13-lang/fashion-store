@@ -67,10 +67,17 @@ function toCard(p: CardRow): ProductCard {
   };
 }
 
+/** Categories that make up the Accessories department (bags, shoes, small leather goods, watches…). */
+export const ACCESSORY_CATEGORIES = ["bags", "shoes", "accessories"];
+
 export type CatalogFilters = {
   q?: string;
   gender?: "MEN" | "WOMEN";
   category?: string;
+  /** Fixed department scope: only these category slugs. */
+  categoryIn?: string[];
+  /** Fixed department scope: never these category slugs (Women/Men list clothing; accessories have their own department). */
+  categoryNotIn?: string[];
   collection?: string;
   sizes?: string[];
   colors?: string[];
@@ -118,6 +125,8 @@ function buildWhere(f: CatalogFilters): Prisma.ProductWhereInput {
   const and: Prisma.ProductWhereInput[] = [{ ...onSale() }];
   if (f.gender) and.push({ gender: { in: [f.gender, "UNISEX"] } });
   if (f.category) and.push({ category: { slug: f.category } });
+  if (f.categoryIn?.length) and.push({ category: { slug: { in: f.categoryIn } } });
+  if (f.categoryNotIn?.length) and.push({ category: { slug: { notIn: f.categoryNotIn } } });
   if (f.collection) and.push({ collections: { some: { collection: { slug: f.collection, isActive: true } } } });
   if (f.newArrivals) and.push({ isNewArrival: true });
   if (f.minCents != null) and.push({ priceCents: { gte: f.minCents } });
@@ -177,7 +186,7 @@ export async function listProducts(f: CatalogFilters) {
 }
 
 /** Sizes, colours and categories present in a scope, for building the filter UI from real data. */
-export async function facetsFor(scope: Pick<CatalogFilters, "gender" | "category" | "collection" | "newArrivals" | "q">) {
+export async function facetsFor(scope: Pick<CatalogFilters, "gender" | "category" | "categoryIn" | "categoryNotIn" | "collection" | "newArrivals" | "q">) {
   const where = buildWhere(scope);
   const variants = await prisma.productVariant.findMany({
     where: { isActive: true, product: where },
@@ -226,6 +235,7 @@ export async function getProductPage(slug: string) {
       careInstructions: true,
       fitDescription: true,
       isNewArrival: true,
+      isSample: true,
       seoTitle: true,
       seoDescription: true,
       category: { select: { name: true, slug: true, measurementFields: true } },
@@ -360,9 +370,10 @@ export async function getNavigation() {
   ]);
   const forGender = (g: "MEN" | "WOMEN") =>
     categories
-      .filter((c) => c.products.some((p) => p.gender === g || p.gender === "UNISEX"))
+      .filter((c) => !ACCESSORY_CATEGORIES.includes(c.slug) && c.products.some((p) => p.gender === g || p.gender === "UNISEX"))
       .map((c) => ({ name: c.name, slug: c.slug }));
-  return { men: forGender("MEN"), women: forGender("WOMEN"), collections };
+  const accessories = categories.filter((c) => ACCESSORY_CATEGORIES.includes(c.slug)).map((c) => ({ name: c.name, slug: c.slug }));
+  return { men: forGender("MEN"), women: forGender("WOMEN"), accessories, collections };
 }
 export type Navigation = Awaited<ReturnType<typeof getNavigation>>;
 

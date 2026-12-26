@@ -5,7 +5,7 @@ import { AccountNav } from "@/components/store/account-nav";
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser("/account");
   return (
-    <div className="mx-auto max-w-screen-xl px-4 pt-8 lg:px-8">
+    <div className="mx-auto max-w-screen-xl px-5 pt-8 lg:px-10">
       <p className="eyebrow text-muted">My account</p>
       <h1 className="display mt-2 text-4xl">Hello, {user.name.split(" ")[0]}</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-14">

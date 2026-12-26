@@ -43,7 +43,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
       skip: (page - 1) * PER_PAGE,
       take: PER_PAGE,
       select: {
-        id: true, orderNumber: true, customerName: true, phone: true, subcity: true, status: true, paymentMethod: true, paymentStatus: true, totalCents: true, createdAt: true,
+        id: true, orderNumber: true, customerName: true, phone: true, subcity: true, status: true, paymentMethod: true, paymentStatus: true, totalCents: true, createdAt: true, isDemo: true,
         _count: { select: { items: true } },
       },
     }),
@@ -94,7 +94,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 <Link href={`/admin/orders/${o.id}`} className="font-medium hover:underline">
                   {o.orderNumber}
                 </Link>
-                <span className="block text-xs text-muted">{o._count.items} item(s)</span>
+                <span className="block text-xs text-muted">
+                  {o._count.items} item(s){o.isDemo && <span className="ml-1.5 font-semibold text-accent">· Sandbox</span>}
+                </span>
               </td>
               <td>
                 {o.customerName}

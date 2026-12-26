@@ -1,97 +1,117 @@
+import Image from "next/image";
 import Link from "next/link";
+import { brand } from "@/config/brand";
+import { DEMO_COPY, isDemoMode } from "@/config/demo";
 import { getNavigation } from "@/server/catalog";
 import { getCurrentUser } from "@/lib/auth/session";
 import { cartItemCount } from "@/server/cart";
 import { getSettings } from "@/server/settings";
 import { Wordmark } from "./wordmark";
 import { MobileMenu } from "./mobile-menu";
-import { BagIcon, HeartIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
+import { BagIcon, SearchIcon } from "@/components/ui/icons";
 
+/**
+ * Header (DESIGN_SYSTEM §6): a quiet announcement strip, sentence-case navigation on the left,
+ * the wordmark centred, and words (not icons) for utilities on desktop. Mobile keeps 44px icon targets.
+ */
 export async function Header() {
   const [nav, user, count, settings] = await Promise.all([getNavigation(), getCurrentUser(), cartItemCount(), getSettings()]);
+  const demo = isDemoMode();
 
   const service = [
     "Delivery across Addis Ababa",
-    settings.cashOnDeliveryEnabled ? "Pay on delivery available" : null,
+    settings.cashOnDeliveryEnabled ? "Pay on delivery" : null,
     settings.exchangesEnabled ? `Exchanges within ${settings.returnWindowDays} days` : null,
   ].filter(Boolean) as string[];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <div className="bg-ink text-paper">
-        <ul className="mx-auto flex h-8 max-w-screen-2xl items-center justify-center gap-6 overflow-hidden px-4 text-[0.7rem] tracking-wide">
-          {service.map((s, i) => (
-            <li key={s} className={i > 0 ? "hidden sm:block" : ""}>
-              {s}
-            </li>
-          ))}
-        </ul>
+    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/88">
+      <div className="bg-stone text-ink-soft">
+        {demo ? (
+          <p className="mx-auto flex min-h-9 max-w-[100rem] items-center justify-center gap-x-3 px-5 py-2 text-center text-[0.78rem] leading-snug">
+            <span className="hidden sm:inline">{DEMO_COPY.banner}</span>
+            <span className="sm:hidden">Demonstration store · sandbox orders only</span>
+            <Link href="/demo" className="link-quiet shrink-0 text-ink">
+              About this demo
+            </Link>
+          </p>
+        ) : (
+          <ul className="mx-auto flex h-9 max-w-[100rem] items-center justify-center gap-8 overflow-hidden px-5 text-[0.78rem]">
+            {service.map((s, i) => (
+              <li key={s} className={i > 0 ? "hidden sm:block" : ""}>
+                {s}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <div className="mx-auto grid h-16 max-w-screen-2xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:px-4 lg:h-[4.5rem] lg:px-8">
-        <div className="flex items-center gap-1">
-          <MobileMenu nav={nav} signedIn={!!user} />
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center">
-              <MegaMenu label="Women" href="/women" categories={nav.women} newHref="/women?new=1" />
-              <MegaMenu label="Men" href="/men" categories={nav.men} newHref="/men?new=1" />
-              <li>
-                <Link href="/new" className="eyebrow block px-3 py-3 hover:text-accent">
-                  New in
-                </Link>
-              </li>
-              {nav.collections.length > 0 && (
+      <div className="border-b border-line">
+        <div className="mx-auto grid h-16 max-w-[100rem] grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 sm:px-5 lg:h-[4.75rem] lg:px-10">
+          <div className="flex items-center">
+            <MobileMenu nav={nav} signedIn={!!user} demo={demo} />
+            <nav aria-label="Main" className="hidden lg:block">
+              <ul className="-ml-3 flex items-center text-[0.875rem]">
+                <MegaMenu label="Women" href="/women" categories={nav.women} image={brand.campaign.womenImage} />
+                <MegaMenu label="Men" href="/men" categories={nav.men} image={brand.campaign.menImage} />
+                {nav.accessories.length > 0 && (
+                  <MegaMenu label="Accessories" href="/accessories" categories={nav.accessories} image={brand.campaign.accessoriesImage} />
+                )}
                 <li>
-                  <Link href="/collections" className="eyebrow block px-3 py-3 hover:text-accent">
-                    Collections
+                  <Link href="/new" className="block px-3 py-3 hover:text-accent">
+                    New in
                   </Link>
                 </li>
-              )}
+                {nav.collections.length > 0 && (
+                  <li className="hidden xl:block">
+                    <Link href="/collections" className="block px-3 py-3 hover:text-accent">
+                      Collections
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          </div>
+
+          <Wordmark />
+
+          <div className="flex items-center justify-end text-[0.875rem]">
+            {/* Desktop: words */}
+            <ul className="hidden items-center lg:flex">
+              <li>
+                <Link href="/search" className="block px-3 py-3 hover:text-accent">
+                  Search
+                </Link>
+              </li>
+              <li>
+                <Link href={user ? "/account" : "/login"} className="block px-3 py-3 hover:text-accent">
+                  {user ? "Account" : "Sign in"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/wishlist" className="block px-3 py-3 hover:text-accent">
+                  Saved
+                </Link>
+              </li>
+              <li>
+                <Link href="/cart" aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`} className="block py-3 pl-3 hover:text-accent">
+                  Bag <span className="tabular-nums">({count})</span>
+                </Link>
+              </li>
             </ul>
-          </nav>
-        </div>
-
-        <Wordmark />
-
-        <div className="flex items-center justify-end gap-0.5">
-          <form action="/search" role="search" className="relative mr-2 hidden xl:block">
-            <label htmlFor="header-search" className="sr-only">
-              Search products
-            </label>
-            <input
-              id="header-search"
-              name="q"
-              type="search"
-              placeholder="Search shirts, dresses, linen…"
-              className="h-10 w-64 border-b border-line bg-transparent pl-8 pr-2 text-sm placeholder:text-muted focus:border-ink focus:outline-none"
-            />
-            <SearchIcon className="pointer-events-none absolute left-1 top-1/2 size-4.5 -translate-y-1/2 text-muted" />
-          </form>
-          <Link href="/search" aria-label="Search" className="grid size-10 place-items-center hover:bg-stone xl:hidden">
-            <SearchIcon />
-          </Link>
-          <Link
-            href={user ? "/account" : "/login"}
-            aria-label={user ? "Your account" : "Sign in"}
-            className="hidden size-10 place-items-center hover:bg-stone sm:grid"
-          >
-            <UserIcon />
-          </Link>
-          <Link href="/wishlist" aria-label="Saved items" className="grid size-10 place-items-center hover:bg-stone">
-            <HeartIcon />
-          </Link>
-          <Link
-            href="/cart"
-            aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}
-            className="relative grid size-10 place-items-center hover:bg-stone"
-          >
-            <BagIcon />
-            {count > 0 && (
-              <span className="absolute right-0.5 top-0.5 grid min-w-4.5 place-items-center rounded-full bg-ink px-1 text-[0.62rem] font-semibold leading-[1.1rem] text-paper">
-                {count}
-              </span>
-            )}
-          </Link>
+            {/* Mobile: icons with 44px targets */}
+            <Link href="/search" aria-label="Search" className="grid size-11 place-items-center lg:hidden">
+              <SearchIcon />
+            </Link>
+            <Link href="/cart" aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`} className="relative grid size-11 place-items-center lg:hidden">
+              <BagIcon />
+              {count > 0 && (
+                <span className="absolute right-1 top-1.5 grid min-w-4.5 place-items-center rounded-full bg-ink px-1 text-[0.6rem] font-medium leading-[1.1rem] text-paper tabular-nums">
+                  {count}
+                </span>
+              )}
+            </Link>
+          </div>
         </div>
       </div>
     </header>
@@ -99,61 +119,50 @@ export async function Header() {
 }
 
 /** Desktop mega-menu: opens on hover and on keyboard focus (focus-within), no JavaScript needed. */
-function MegaMenu({
-  label,
-  href,
-  categories,
-  newHref,
-}: {
-  label: string;
-  href: string;
-  categories: { name: string; slug: string }[];
-  newHref: string;
-}) {
+function MegaMenu({ label, href, categories, image }: { label: string; href: string; categories: { name: string; slug: string }[]; image: string }) {
   return (
     <li className="group">
-      <Link href={href} className="eyebrow block px-3 py-3 hover:text-accent group-focus-within:text-accent">
+      <Link href={href} className="block px-3 py-3 hover:text-accent group-focus-within:text-accent">
         {label}
       </Link>
-      <div className="invisible absolute inset-x-0 top-full border-y border-line bg-paper opacity-0 shadow-[0_24px_40px_-24px_rgb(0_0_0/0.25)] transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="mx-auto grid max-w-screen-2xl grid-cols-4 gap-10 px-8 py-10">
-          <div>
-            <p className="eyebrow mb-4 text-muted">Shop {label.toLowerCase()}</p>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href={newHref} className="hover:underline">
-                  New arrivals
-                </Link>
-              </li>
-              <li>
-                <Link href={href} className="hover:underline">
-                  View all
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="col-span-2">
-            <p className="eyebrow mb-4 text-muted">Categories</p>
+      <div className="invisible absolute inset-x-0 top-full border-y border-line bg-paper opacity-0 shadow-[0_40px_60px_-40px_rgb(35_33_30/0.25)] transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+        <div className="mx-auto grid max-w-[100rem] grid-cols-12 gap-10 px-10 py-12">
+          <ul className="col-span-3 space-y-3.5">
+            <li>
+              <Link href={`${href}?new=1`} className="hover:text-accent">
+                New arrivals
+              </Link>
+            </li>
+            <li>
+              <Link href={href} className="hover:text-accent">
+                View all {label.toLowerCase()}
+              </Link>
+            </li>
+          </ul>
+          <div className="col-span-5">
             {categories.length ? (
-              <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
+              <ul className="grid grid-cols-2 gap-x-10 gap-y-3.5">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`${href}/${c.slug}`} className="hover:underline">
+                    <Link href={`${href}/${c.slug}`} className="text-ink-soft hover:text-accent">
                       {c.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-muted">New pieces are on their way.</p>
+              <p className="text-muted">New pieces are on their way.</p>
             )}
           </div>
-          <div className="border-l border-line pl-10">
-            <p className="display text-2xl">Measured, not guessed.</p>
-            <p className="mt-2 text-sm text-muted">
-              Every size lists real garment measurements in centimetres, so you can compare with a piece you already own.
-            </p>
-          </div>
+          <Link href={href} className="group/img col-span-4 flex items-end gap-6">
+            <span className="relative block aspect-[4/5] w-36 shrink-0 overflow-hidden bg-stone">
+              <Image src={image} alt="" fill sizes="144px" className="object-cover transition-transform duration-700 group-hover/img:scale-[1.02]" />
+            </span>
+            <span className="pb-1">
+              <span className="display display-s block">{label}</span>
+              <span className="link-quiet mt-2 inline-block text-[0.8125rem] text-ink-soft">Explore the edit</span>
+            </span>
+          </Link>
         </div>
       </div>
     </li>
