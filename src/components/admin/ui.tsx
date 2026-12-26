@@ -3,9 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 
 export const aInput =
   "h-9 w-full border border-line bg-surface px-2.5 text-sm focus:border-ink focus:outline-none disabled:bg-stone";
-export const aBtn = "inline-flex h-9 items-center justify-center gap-1.5 bg-ink px-4 text-xs font-semibold uppercase tracking-wider text-paper hover:bg-ink-soft disabled:opacity-50";
-export const aBtnOutline = "inline-flex h-9 items-center justify-center gap-1.5 border border-ink px-4 text-xs font-semibold uppercase tracking-wider hover:bg-stone";
-export const aBtnDanger = "inline-flex h-9 items-center justify-center gap-1.5 border border-danger px-4 text-xs font-semibold uppercase tracking-wider text-danger hover:bg-danger-soft";
+export const aBtn = "inline-flex h-9 items-center justify-center gap-1.5 bg-ink px-4 text-[0.8125rem] font-medium text-paper hover:bg-ink-soft disabled:opacity-50";
+export const aBtnOutline = "inline-flex h-9 items-center justify-center gap-1.5 border border-ink px-4 text-[0.8125rem] font-medium hover:bg-stone";
+export const aBtnDanger = "inline-flex h-9 items-center justify-center gap-1.5 border border-danger px-4 text-[0.8125rem] font-medium text-danger hover:bg-danger-soft";
 
 export function PageHeader({ title, subtitle, actions, back }: { title: string; subtitle?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
   return (
@@ -40,7 +40,7 @@ export function Card({ title, children, actions, className = "" }: { title?: str
     <section className={`border border-line bg-surface ${className}`}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-          {title && <h2 className="text-xs font-semibold uppercase tracking-wider">{title}</h2>}
+          {title && <h2 className="text-[0.8125rem] font-medium">{title}</h2>}
           {actions}
         </div>
       )}
@@ -80,7 +80,7 @@ export function ACheck({ label, ...props }: ComponentProps<"input"> & { label: s
 export function Table({ children }: { children: ReactNode }) {
   return (
     <div className="overflow-x-auto border border-line bg-surface">
-      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-muted [&_thead_tr]:border-b [&_thead_tr]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0">
+      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted [&_thead_tr]:border-b [&_thead_tr]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0">
         {children}
       </table>
     </div>
@@ -95,7 +95,7 @@ const tones: Record<string, string> = {
   ink: "bg-ink text-paper",
 };
 export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: keyof typeof tones }) {
-  return <span className={`inline-block whitespace-nowrap px-1.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wider ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-block whitespace-nowrap px-1.5 py-0.5 text-[0.75rem] first-letter:uppercase font-medium ${tones[tone]}`}>{children}</span>;
 }
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {

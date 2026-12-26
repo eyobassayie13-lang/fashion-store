@@ -20,9 +20,9 @@ export function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="block text-xs font-semibold uppercase tracking-wider text-ink-soft">
+      <label htmlFor={htmlFor} className="block text-[0.8125rem] font-medium text-ink-soft">
         {label}
-        {optional && <span className="ml-1 font-normal normal-case tracking-normal text-muted">(optional)</span>}
+        {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
       </label>
       {children}
       {hint && !error && <p className="text-xs text-muted">{hint}</p>}

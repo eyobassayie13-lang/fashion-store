@@ -23,7 +23,7 @@ export default async function AddressesPage() {
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold">
                   {a.label ?? "Address"}
-                  {a.isDefault && <span className="ml-2 bg-stone px-1.5 py-0.5 text-[0.65rem] uppercase tracking-wider">Default</span>}
+                  {a.isDefault && <span className="ml-2 bg-stone px-1.5 py-0.5 text-[0.65rem]">Default</span>}
                 </p>
               </div>
               <address className="mt-2 space-y-0.5 not-italic text-ink-soft">

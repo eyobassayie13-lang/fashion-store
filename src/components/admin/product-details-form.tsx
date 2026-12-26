@@ -105,7 +105,7 @@ export function ProductDetailsForm({
       </section>
 
       <section className="space-y-4 border border-dashed border-warning/60 bg-warning-soft/40 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-warning">Internal sourcing: never shown to customers</p>
+        <p className="text-[0.8125rem] font-medium text-warning">Internal sourcing: never shown to customers</p>
         <div className="grid gap-4 md:grid-cols-2">
           <AField label="Source">
             <ASelect name="source" value={source} onChange={(e) => setSource(e.target.value)}>

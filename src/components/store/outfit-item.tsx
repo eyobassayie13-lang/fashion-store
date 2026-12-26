@@ -51,7 +51,7 @@ export function OutfitItem({ product }: { product: OutfitProduct }) {
               </option>
             ))}
           </select>
-          <button type="submit" disabled={!variantId || pending} className="h-10 bg-ink px-4 text-xs font-semibold uppercase tracking-wider text-paper disabled:opacity-40">
+          <button type="submit" disabled={!variantId || pending} className="h-10 bg-ink px-4 text-[0.8125rem] font-medium text-paper disabled:opacity-40">
             {pending ? "…" : "Add"}
           </button>
         </form>

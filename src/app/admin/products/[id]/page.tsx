@@ -157,7 +157,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
                   <li key={img.id} className="space-y-1.5">
                     <div className="relative aspect-[3/4] bg-stone">
                       <Image src={img.url} alt={img.alt} fill unoptimized className="object-cover" />
-                      {i === 0 && <span className="absolute left-1 top-1 bg-ink px-1 text-[0.6rem] uppercase text-paper">Main</span>}
+                      {i === 0 && <span className="absolute left-1 top-1 bg-ink px-1 text-[0.6rem] text-paper">Main</span>}
                     </div>
                     <form action={updateImage} className="flex gap-1">
                       <input type="hidden" name="imageId" value={img.id} />
@@ -313,7 +313,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
 
           {movements.length > 0 && (
             <details className="mt-6">
-              <summary className="text-xs font-semibold uppercase tracking-wider">Recent stock history ({movements.length})</summary>
+              <summary className="text-[0.8125rem] font-medium">Recent stock history ({movements.length})</summary>
               <div className="mt-3">
                 <Table>
                   <thead>

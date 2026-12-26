@@ -13,7 +13,7 @@ export function ReviewForm({ productId, sizes }: { productId: string; sizes: str
       <p className="text-sm font-semibold">Write a review</p>
       <input type="hidden" name="productId" value={productId} />
       <fieldset>
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">Rating</legend>
+        <legend className="mb-2 text-sm font-medium text-ink-soft">Rating</legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer">
@@ -41,7 +41,7 @@ export function ReviewForm({ productId, sizes }: { productId: string; sizes: str
         </Select>
       </Field>
       <FormMessage state={state} />
-      <button type="submit" disabled={pending} className="h-11 w-full bg-ink text-xs font-semibold uppercase tracking-wider text-paper disabled:opacity-50">
+      <button type="submit" disabled={pending} className="h-11 w-full bg-ink text-sm font-medium text-paper disabled:opacity-50">
         {pending ? "Sending…" : "Submit review"}
       </button>
     </form>

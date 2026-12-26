@@ -63,7 +63,7 @@ export function OrderDetail({ order, actions }: { order: CustomerOrder; actions?
         </section>
 
         <section aria-labelledby="items-title">
-          <h2 id="items-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="items-title" className="text-sm font-medium">
             Items
           </h2>
           <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -95,7 +95,7 @@ export function OrderDetail({ order, actions }: { order: CustomerOrder; actions?
 
       <aside className="space-y-6 lg:col-span-4">
         <section className="bg-surface p-6 text-sm">
-          <h2 className="text-xs font-semibold uppercase tracking-wider">Summary</h2>
+          <h2 className="text-sm font-medium">Summary</h2>
           <dl className="mt-4 space-y-2">
             <Row label="Subtotal" cents={order.subtotalCents} />
             {order.discountCents > 0 && <Row label={`Discount${order.discountCodeText ? ` (${order.discountCodeText})` : ""}`} cents={-order.discountCents} />}
@@ -115,7 +115,7 @@ export function OrderDetail({ order, actions }: { order: CustomerOrder; actions?
           </p>
         </section>
         <section className="bg-surface p-6 text-sm">
-          <h2 className="text-xs font-semibold uppercase tracking-wider">Delivery to</h2>
+          <h2 className="text-sm font-medium">Delivery to</h2>
           <address className="mt-3 space-y-0.5 not-italic text-ink-soft">
             <p className="text-ink">{order.customerName}</p>
             <p>{formatPhone(order.phone)}</p>

@@ -6,7 +6,7 @@ import { login, register } from "@/app/(store)/actions/auth";
 import { Field, FormMessage, Input } from "@/components/ui/form";
 import type { FormState } from "@/lib/validation";
 
-const submitClass = "h-12 w-full bg-ink text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-ink-soft disabled:opacity-50";
+const submitClass = "h-12 w-full bg-ink text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-50";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(login, {});

@@ -5,7 +5,7 @@ import { changePassword, requestReturn, saveAddress, updateProfile } from "@/app
 import { Checkbox, Field, FormMessage, Input, Select, Textarea } from "@/components/ui/form";
 import type { FormState } from "@/lib/validation";
 
-const btn = "h-11 bg-ink px-6 text-xs font-semibold uppercase tracking-wider text-paper hover:bg-ink-soft disabled:opacity-50";
+const btn = "h-11 bg-ink px-6 text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-50";
 
 export function ProfileForm({ name, email, phone }: { name: string; email: string; phone: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(updateProfile, {});
@@ -144,7 +144,7 @@ export function ReturnRequestForm({
         </Select>
       </Field>
       <fieldset>
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">I would like</legend>
+        <legend className="mb-2 text-sm font-medium text-ink-soft">I would like</legend>
         <div className="flex gap-2">
           {exchangesEnabled && (
             <label className="flex-1 cursor-pointer">

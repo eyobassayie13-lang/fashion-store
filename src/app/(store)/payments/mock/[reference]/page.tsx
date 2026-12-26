@@ -49,10 +49,10 @@ export default async function MockPaymentPage({ params }: PageProps<"/payments/m
         </dl>
         {session.status === "pending" ? (
           <form action={decide} className="mt-8 grid gap-2">
-            <button name="result" value="success" className="h-12 bg-ink text-xs font-semibold uppercase tracking-wider text-paper">
+            <button name="result" value="success" className="h-12 bg-ink text-sm font-medium text-paper">
               Simulate successful payment
             </button>
-            <button name="result" value="failed" className="h-12 border border-ink text-xs font-semibold uppercase tracking-wider">
+            <button name="result" value="failed" className="h-12 border border-ink text-sm font-medium">
               Simulate failed payment
             </button>
           </form>

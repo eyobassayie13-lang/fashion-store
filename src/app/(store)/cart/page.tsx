@@ -138,7 +138,7 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
                     </option>
                   ))}
                 </select>
-                <button type="submit" className="h-10 border border-ink px-3 text-xs font-semibold uppercase">
+                <button type="submit" className="h-10 border border-ink px-3 text-[0.8125rem] font-medium">
                   Update
                 </button>
               </div>

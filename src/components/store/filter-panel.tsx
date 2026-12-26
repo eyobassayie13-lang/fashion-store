@@ -177,7 +177,7 @@ export function FilterPanel({
                 />
               </label>
             </div>
-            <button type="submit" className="mt-3 hidden text-xs font-semibold uppercase tracking-wider underline underline-offset-4 lg:inline">
+            <button type="submit" className="mt-3 hidden text-sm font-medium underline underline-offset-4 lg:inline">
               Apply price
             </button>
           </Group>
@@ -191,19 +191,19 @@ export function FilterPanel({
         </div>
 
         <div className="grid grid-cols-2 gap-2 border-t border-line p-4 lg:hidden">
-          <a href={action + (active.q ? `?q=${encodeURIComponent(active.q)}` : "")} className="grid h-12 place-items-center border border-ink text-xs font-semibold uppercase tracking-wider">
+          <a href={action + (active.q ? `?q=${encodeURIComponent(active.q)}` : "")} className="grid h-12 place-items-center border border-ink text-sm font-medium">
             Clear all
           </a>
           <button
             type="submit"
             onClick={() => setOpen(false)}
-            className="h-12 bg-ink text-xs font-semibold uppercase tracking-wider text-paper"
+            className="h-12 bg-ink text-sm font-medium text-paper"
           >
             Show results
           </button>
         </div>
         <noscript>
-          <button type="submit" className="mt-4 h-11 w-full bg-ink text-xs font-semibold uppercase text-paper">
+          <button type="submit" className="mt-4 h-11 w-full bg-ink text-sm font-medium text-paper">
             Apply filters
           </button>
         </noscript>
@@ -214,7 +214,7 @@ export function FilterPanel({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-10 items-center gap-2 border border-ink px-4 text-xs font-semibold uppercase tracking-wider lg:hidden"
+          className="inline-flex h-10 items-center gap-2 border border-ink px-4 text-[0.8125rem] font-medium lg:hidden"
         >
           <FilterIcon width={16} height={16} /> Filter & sort{activeCount > 0 && ` (${activeCount})`}
         </button>
@@ -248,7 +248,7 @@ export function FilterPanel({
 function Group({ title, defaultOpen, children }: { title: string; defaultOpen?: boolean; children: ReactNode }) {
   return (
     <details open={defaultOpen} className="group border-b border-line py-4">
-      <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+      <summary className="flex items-center justify-between text-sm font-medium">
         {title}
         <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">
           +

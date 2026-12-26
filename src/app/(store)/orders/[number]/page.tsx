@@ -65,7 +65,7 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
                 <input type="hidden" name="t" value={order.accessToken} />
                 <p className="text-sm">This order is awaiting payment. Unpaid orders are cancelled automatically after a while.</p>
-                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-xs font-semibold uppercase tracking-wider text-paper">
+                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-sm font-medium text-paper">
                   Pay now
                 </button>
               </form>

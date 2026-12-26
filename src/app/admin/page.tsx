@@ -113,7 +113,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
           ]} total={report.grossSales} />
           {report.bySupplier.length > 0 && (
             <div className="mt-6">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">Top partners</p>
+              <p className="mb-2 text-[0.8125rem] font-medium text-muted">Top partners</p>
               <Table>
                 <thead>
                   <tr>

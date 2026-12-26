@@ -28,7 +28,7 @@ export function NewsletterForm() {
           placeholder="Your email address"
           className="h-12 flex-1 border-b border-ink/40 bg-transparent px-1 text-sm placeholder:text-muted focus:border-ink focus:outline-none"
         />
-        <button type="submit" className="caps h-12 bg-ink px-7 text-[0.68rem] text-paper hover:bg-ink-soft">
+        <button type="submit" className="h-12 font-medium bg-ink px-7 text-sm text-paper hover:bg-ink-soft">
           Subscribe
         </button>
       </div>

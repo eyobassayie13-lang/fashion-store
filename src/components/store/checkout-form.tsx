@@ -132,7 +132,7 @@ export function CheckoutForm({
 
       <aside className="lg:col-span-5" aria-label="Order summary">
         <div className="bg-surface p-6 lg:sticky lg:top-32">
-          <h2 className="text-xs font-semibold uppercase tracking-wider">In your bag</h2>
+          <h2 className="text-sm font-medium">In your bag</h2>
           <ul className="mt-4 max-h-80 space-y-4 overflow-y-auto">
             {cart.lines.map((l) => (
               <li key={l.id} className="flex gap-3">
@@ -172,7 +172,7 @@ export function CheckoutForm({
           <button
             type="submit"
             disabled={pending || payments.length === 0}
-            className="mt-6 h-13 w-full bg-ink text-xs font-semibold uppercase tracking-[0.14em] text-paper hover:bg-ink-soft disabled:opacity-50"
+            className="mt-6 h-13 w-full bg-ink text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-50"
           >
             {pending ? "Placing order…" : "Place order"}
           </button>
@@ -196,7 +196,7 @@ export function CheckoutForm({
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-5" aria-labelledby={`step-${n}`}>
-      <h2 id={`step-${n}`} className="flex items-center gap-3 text-sm font-semibold uppercase tracking-wider">
+      <h2 id={`step-${n}`} className="flex items-center gap-3 text-sm font-medium">
         <span className="grid size-7 place-items-center rounded-full bg-ink text-xs text-paper">{n}</span>
         {title}
       </h2>

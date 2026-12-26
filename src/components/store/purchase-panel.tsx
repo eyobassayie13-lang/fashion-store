@@ -61,8 +61,8 @@ export function PurchasePanel({
     <div>
       {colors.length > 0 && (
         <fieldset className="mt-8">
-          <legend className="text-xs font-semibold uppercase tracking-wider">
-            Colour: <span className="font-normal normal-case tracking-normal text-ink-soft">{color}</span>
+          <legend className="text-sm font-medium">
+            Colour: <span className="font-normal text-ink-soft">{color}</span>
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {colors.map((c) => (
@@ -95,8 +95,8 @@ export function PurchasePanel({
 
       <fieldset className="mt-7">
         <div className="flex items-center justify-between">
-          <legend className="text-xs font-semibold uppercase tracking-wider">
-            Size{size && <span className="font-normal normal-case tracking-normal text-ink-soft">: {size}</span>}
+          <legend className="text-sm font-medium">
+            Size{size && <span className="font-normal text-ink-soft">: {size}</span>}
           </legend>
           {sizeGuide && (
             <button type="button" onClick={() => guideRef.current?.showModal()} className="inline-flex items-center gap-1.5 text-xs underline underline-offset-4">
@@ -150,7 +150,7 @@ export function PurchasePanel({
         <button
           type="submit"
           disabled={pending || allSoldOut || (selected != null && selected.available === 0)}
-          className="h-14 w-full bg-ink text-[0.72rem] font-medium uppercase tracking-[0.2em] text-paper hover:bg-ink-soft disabled:opacity-45"
+          className="h-14 w-full bg-ink text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-45"
         >
           {allSoldOut ? "Sold out" : pending ? "Adding…" : demo ? "Add to bag · sandbox" : "Add to bag"}
         </button>
@@ -186,7 +186,7 @@ export function PurchasePanel({
           }}
         >
           <input type="hidden" name="variantId" value={selected?.id ?? ""} />
-          <button type="submit" disabled={pending || allSoldOut} className="h-11 bg-ink px-5 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper disabled:opacity-45">
+          <button type="submit" disabled={pending || allSoldOut} className="h-11 bg-ink px-5 text-sm font-medium text-paper disabled:opacity-45">
             {allSoldOut ? "Sold out" : pending ? "Adding…" : "Add to bag"}
           </button>
         </form>
@@ -204,7 +204,7 @@ export function PurchasePanel({
         <div className="max-h-[70vh] overflow-y-auto px-5 py-5">
           <SizeTable table={measurements} />
           {demo && <p className="mt-3 text-xs text-muted">Sample measurements for demonstration.</p>}
-          <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider">How we measure</h3>
+          <h3 className="mt-6 text-sm font-medium">How we measure</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             Measurements are taken from the garment itself, laid flat, in centimetres. Chest, waist and hip are measured across the
             front and doubled. Length is measured from the highest point of the shoulder (or the waistband) to the hem. Compare

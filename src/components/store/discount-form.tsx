@@ -41,7 +41,7 @@ export function DiscountForm({
           autoComplete="off"
           className="h-10 min-w-0 flex-1 border border-line bg-surface px-3 text-sm uppercase focus:border-ink focus:outline-none"
         />
-        <button type="submit" disabled={pending} className="h-10 border border-ink px-3 text-xs font-semibold uppercase disabled:opacity-50">
+        <button type="submit" disabled={pending} className="h-10 border border-ink px-3 text-[0.8125rem] font-medium disabled:opacity-50">
           Apply
         </button>
       </div>

@@ -62,7 +62,7 @@ export default async function AccountOrderPage({ params }: PageProps<"/account/o
               <form action={retryPayment} className="bg-stone p-6">
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
                 <p className="text-sm">This order is awaiting payment.</p>
-                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-xs font-semibold uppercase tracking-wider text-paper">
+                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-sm font-medium text-paper">
                   Pay now
                 </button>
               </form>
@@ -70,14 +70,14 @@ export default async function AccountOrderPage({ params }: PageProps<"/account/o
             {canCancel && (
               <form action={cancelMyOrder}>
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
-                <button type="submit" className="h-11 border border-danger px-6 text-xs font-semibold uppercase tracking-wider text-danger hover:bg-danger-soft">
+                <button type="submit" className="h-11 border border-danger px-6 text-sm font-medium text-danger hover:bg-danger-soft">
                   Cancel order
                 </button>
               </form>
             )}
             {returnsOpen && returnItems.length > 0 && deadline && (
               <section className="border border-line p-6">
-                <h3 className="text-xs font-semibold uppercase tracking-wider">Return or exchange</h3>
+                <h3 className="text-sm font-medium">Return or exchange</h3>
                 <p className="mb-5 mt-2 text-sm text-muted">
                   Available until {formatDate(deadline)}. See our{" "}
                   <Link href="/pages/returns" className="underline underline-offset-4">

@@ -44,7 +44,7 @@ export function AdminNav() {
       <ul className="flex gap-1 lg:block lg:space-y-4">
         {GROUPS.map((g) => (
           <li key={g.label || "main"} className="lg:space-y-0.5">
-            {g.label && <p className="hidden px-2 pb-1 text-[0.65rem] uppercase tracking-widest text-paper/40 lg:block">{g.label}</p>}
+            {g.label && <p className="hidden px-2 pb-1 text-[0.65rem] text-paper/40 lg:block">{g.label}</p>}
             <ul className="flex gap-1 lg:block lg:space-y-0.5">
               {g.links.map((l) => {
                 const active = l.href === "/admin" ? path === "/admin" : path.startsWith(l.href);
