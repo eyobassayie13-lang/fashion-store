@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function RootNotFound() {
   return (
-    <main className="grid min-h-screen place-items-center px-4 text-center">
+    <main className="min-h-dvh bg-slate px-5 py-24 lg:px-10">
       <div>
-        <h1 className="display text-4xl">Page not found</h1>
-        <Link href="/" className="mt-6 inline-block text-sm underline underline-offset-4">
+        <h1 className="display display-xl">Page not found</h1>
+        <Link href="/" className="mt-6 inline-block link-quiet text-lg font-semibold">
           Back to the shop
         </Link>
       </div>

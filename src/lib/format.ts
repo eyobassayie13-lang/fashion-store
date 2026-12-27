@@ -10,6 +10,16 @@ export function formatETB(cents: number): string {
   })}`;
 }
 
+/** The same amount the way shoppers say it: "16,500 birr". */
+export function formatBirr(cents: number): string {
+  return `${formatETB(cents).slice(4)} birr`;
+}
+
+/** "size M", but just "one size" for pieces that come in one. */
+export function sizeText(size: string): string {
+  return /^one size$/i.test(size) ? "one size" : `size ${size}`;
+}
+
 /** Parses a birr amount typed by an admin ("1,250.50") into santim. Returns null if invalid. */
 export function parseBirrToCents(input: string | null | undefined): number | null {
   if (input == null) return null;

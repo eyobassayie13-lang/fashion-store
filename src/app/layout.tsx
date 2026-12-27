@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 import { brand } from "@/config/brand";
 import "./globals.css";
 
-// Display serif for editorial headings, neutral sans for interface text.
-const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], display: "swap", axes: ["opsz"] });
-const ui = Inter({ variable: "--font-ui", subsets: ["latin"], display: "swap" });
+// Self-hosted by next/font (no runtime requests to Google). One family for everything; see docs/DESIGN_SYSTEM.md.
+const ui = Familjen_Grotesk({ variable: "--font-ui", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
@@ -16,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f5",
+  themeColor: "#cfe3ff",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${ui.variable} antialiased`}>
+    <html lang="en" className={`${ui.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
