@@ -12,11 +12,12 @@ test("mobile: menu drawer, filter sheet and sticky add-to-bag", async ({ page, i
   test.skip(!isMobile, "mobile only");
   await page.goto("/");
   await page.getByRole("button", { name: /menu/i }).click();
-  await expect(page.locator("dialog[open]")).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Women", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   await page.goto("/women");
-  await page.getByRole("button", { name: /Filter & sort/ }).click();
+  await page.getByRole("button", { name: /^Filter/ }).click();
   await expect(page.getByRole("button", { name: "Show results" })).toBeVisible();
   await page.getByRole("button", { name: "Close filters" }).click();
 
@@ -24,10 +25,20 @@ test("mobile: menu drawer, filter sheet and sticky add-to-bag", async ({ page, i
   await expect(page.locator("div.fixed.bottom-0 button:has-text('Add to bag')")).toBeVisible();
 });
 
-test("desktop: mega menu and filter sidebar", async ({ page, isMobile }) => {
+test("desktop: main navigation, category links and filters", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "desktop only");
   await page.goto("/women");
-  await expect(page.getByRole("form", { name: "Filter products" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Categories" }).getByRole("link", { name: "Coats" }).click();
+  await expect(page).toHaveURL(/\/women\/coats$/);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Men", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Men");
+  await page.getByRole("button", { name: /^Filter/ }).click();
+  const filters = page.getByRole("form", { name: "Filter products" });
+  await filters.getByText("Knitwear", { exact: true }).click();
+  await filters.getByRole("button", { name: "Show results" }).click();
+  await expect(page).toHaveURL(/category=knitwear/);
+  await expect(page.getByRole("list", { name: "Active filters" })).toContainText("Knitwear");
+  await page.goto("/women");
   await page.screenshot({ path: "test-results/screens/desktop-women.png", fullPage: false });
   await page.goto("/");
   await page.screenshot({ path: "test-results/screens/desktop-home.png", fullPage: false });

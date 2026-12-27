@@ -4,7 +4,7 @@ A single-brand fashion e-commerce site for Addis Ababa: one storefront for custo
 
 > The brand name, logo, imagery, delivery fees, demo products, demo suppliers and policy texts are **placeholders**. See [Before launch](#before-launch).
 >
-> **Demo mode:** set `DEMO_MODE="true"` to present the store with a fictional, clearly labelled concept catalogue (24 products, licensed photography) and sandbox-only checkout. Demo activity never counts as real sales. See [docs/DEMO_MODE.md](docs/DEMO_MODE.md) and [docs/ASSETS.md](docs/ASSETS.md).
+> **Demo mode:** set `DEMO_MODE="true"` to present the store with a fictional, clearly labelled concept catalogue (44 products, licensed photography) and sandbox-only checkout. Demo activity never counts as real sales. See [docs/DEMO_MODE.md](docs/DEMO_MODE.md) and [docs/ASSETS.md](docs/ASSETS.md).
 
 ## Stack
 

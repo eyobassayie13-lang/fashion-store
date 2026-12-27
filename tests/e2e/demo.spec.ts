@@ -27,10 +27,10 @@ test("accessories department lists only accessories", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Accessories");
   const names = await page.locator("main article h3").allTextContents();
   expect(names.length).toBeGreaterThan(0);
-  expect(names.every((n) => /bag|tote|sneaker|loafer|belt|watch/i.test(n))).toBe(true);
+  expect(names.every((n) => /bag|tote|backpack|sneaker|runner|loafer|heel|belt|watch/i.test(n))).toBe(true);
   await page.goto("/women");
   const women = await page.locator("main article h3").allTextContents();
-  expect(women.some((n) => /bag|tote|sneaker|loafer|belt|watch/i.test(n))).toBe(false);
+  expect(women.some((n) => /bag|tote|backpack|sneaker|runner|loafer|heel|belt|watch/i.test(n))).toBe(false);
 });
 
 test("checkout is a clearly labelled sandbox and the order says so", async ({ page }) => {

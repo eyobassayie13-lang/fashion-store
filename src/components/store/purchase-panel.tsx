@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState, useMemo, useRef, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
 import { addToCart, type CartActionState } from "@/app/(store)/actions/cart";
-import { formatETB } from "@/lib/format";
+import { Sheet, SheetContent, SheetTitle } from "@/components/kit/sheet";
+import { formatBirr } from "@/lib/format";
+import { useShop } from "./shop-provider";
 import { RulerIcon } from "@/components/ui/icons";
 
 export type PanelVariant = { id: string; size: string; color: string; colorHex: string | null; available: number; lowStock: boolean };
@@ -52,16 +53,23 @@ export function PurchasePanel({
   const sizesForColor = variants.filter((v) => v.color === color);
   const [size, setSize] = useState<string | null>(() => (sizesForColor.length === 1 && sizesForColor[0].available > 0 ? sizesForColor[0].size : null));
   const selected = sizesForColor.find((v) => v.size === size) ?? null;
-  const [state, formAction, pending] = useActionState<CartActionState, FormData>(addToCart, null);
+  const { openBag } = useShop();
+  const [state, formAction, pending] = useActionState<CartActionState, FormData>(async (prev, data) => {
+    const result = await addToCart(prev, data);
+    // The bag opens with the confirmation; only problems are shown here.
+    if (!result?.ok) return result;
+    openBag(result.message);
+    return null;
+  }, null);
   const [tried, setTried] = useState(false);
-  const guideRef = useRef<HTMLDialogElement>(null);
+  const [guide, setGuide] = useState(false);
   const allSoldOut = variants.every((v) => v.available === 0);
 
   return (
     <div>
       {colors.length > 0 && (
-        <fieldset className="mt-8">
-          <legend className="text-sm font-medium">
+        <fieldset className="mt-6">
+          <legend className="text-lg font-semibold">
             Colour: <span className="font-normal text-ink-soft">{color}</span>
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -80,11 +88,11 @@ export function PurchasePanel({
                   className="peer sr-only"
                 />
                 <span
-                  className={`flex h-10 items-center gap-2 border px-3 text-sm peer-checked:border-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${
-                    c.available ? "border-line" : "border-line text-muted line-through"
+                  className={`flex h-12 items-center gap-2.5 rounded-xl border-2 px-3.5 font-semibold peer-checked:border-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
+                    c.available ? "border-line" : "border-line text-muted-foreground line-through"
                   }`}
                 >
-                  <span className="size-4 rounded-full border border-line" style={{ background: c.hex ?? "var(--stone)" }} aria-hidden="true" />
+                  <span className="size-5 rounded-full border border-ink/25" style={{ background: c.hex ?? "var(--stone)" }} aria-hidden="true" />
                   {c.name}
                 </span>
               </label>
@@ -95,12 +103,12 @@ export function PurchasePanel({
 
       <fieldset className="mt-7">
         <div className="flex items-center justify-between">
-          <legend className="text-sm font-medium">
+          <legend className="text-lg font-semibold">
             Size{size && <span className="font-normal text-ink-soft">: {size}</span>}
           </legend>
           {sizeGuide && (
-            <button type="button" onClick={() => guideRef.current?.showModal()} className="inline-flex items-center gap-1.5 text-xs underline underline-offset-4">
-              <RulerIcon width={16} height={16} /> Size guide
+            <button type="button" onClick={() => setGuide(true)} className="inline-flex items-center link-quiet gap-1.5 py-2 font-semibold">
+              <RulerIcon size={20} aria-hidden="true" /> Size guide
             </button>
           )}
         </div>
@@ -117,8 +125,8 @@ export function PurchasePanel({
                 className="peer sr-only"
               />
               <span
-                className={`grid h-11 place-items-center border text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${
-                  v.available ? "border-line hover:border-ink" : "border-line bg-stone/60 text-muted line-through"
+                className={`grid h-14 place-items-center rounded-xl border-2 text-lg font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
+                  v.available ? "border-line hover:border-ink" : "border-transparent bg-stone text-muted-foreground line-through"
                 }`}
               >
                 {v.size}
@@ -127,11 +135,11 @@ export function PurchasePanel({
             </label>
           ))}
         </div>
-        <p className="mt-3 min-h-5 text-sm" aria-live="polite">
+        <p className="mt-3 min-h-6 font-semibold" aria-live="polite">
           {tried && !selected && <span className="text-danger">Please select a size.</span>}
-          {!demo && selected?.lowStock && <span className="text-accent">Only {selected.available} left in this size.</span>}
+          {!demo && selected?.lowStock && <span className="text-brand">Only {selected.available} left in this size.</span>}
         </p>
-        {fitDescription && <p className="text-sm text-ink-soft">{fitDescription}</p>}
+        {fitDescription && <p className="text-ink-soft">{fitDescription}</p>}
       </fieldset>
 
       <form
@@ -144,35 +152,29 @@ export function PurchasePanel({
         }}
         className="mt-6"
       >
-        {conceptNote && <p className="mb-4 border-l-2 border-accent bg-accent-soft/60 px-4 py-3 text-[0.82rem] leading-relaxed text-ink-soft">{conceptNote}</p>}
+        {conceptNote && <p className="mb-4 rounded-2xl bg-warning-soft px-4 py-3 text-[0.9375rem] leading-snug text-ink">{conceptNote}</p>}
         <input type="hidden" name="variantId" value={selected?.id ?? ""} />
         <input type="hidden" name="quantity" value="1" />
         <button
           type="submit"
           disabled={pending || allSoldOut || (selected != null && selected.available === 0)}
-          className="h-14 w-full bg-ink text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-45"
+          className="h-15 w-full rounded-2xl bg-ink text-xl font-semibold text-paper transition-[background-color,scale] duration-200 hover:bg-ink-soft active:scale-[0.98] disabled:opacity-45"
         >
-          {allSoldOut ? "Sold out" : pending ? "Adding…" : demo ? "Add to bag · sandbox" : "Add to bag"}
+          {allSoldOut ? "Sold out" : pending ? "Adding…" : demo ? "Add to bag (sandbox)" : "Add to bag"}
         </button>
         {state && (
-          <p role="status" className={`mt-3 flex items-center justify-between gap-3 px-4 py-3 text-sm ${state.ok ? "bg-success-soft text-success" : "bg-danger-soft text-danger"}`}>
-            <span>{state.message}</span>
-            {state.ok && (
-              <Link href="/cart" className="shrink-0 font-semibold underline underline-offset-4">
-                View bag
-              </Link>
-            )}
+          <p role="alert" className="mt-3 rounded-2xl bg-danger-soft px-4 py-3 text-danger">
+            {state.message}
           </p>
         )}
       </form>
 
       {/* Mobile sticky purchase bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="on-ink fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs text-muted">{name}</p>
-          <p className="text-sm font-semibold">
-            {formatETB(priceCents)}
-            {size && <span className="font-normal text-muted"> · {size}</span>}
+          <p className="display text-[1.625rem]">{formatBirr(priceCents)}</p>
+          <p className="mt-0.5 truncate text-[0.9375rem] text-muted-foreground">
+            {size ? `Size ${size}, ${name}` : name}
           </p>
         </div>
         <form
@@ -186,32 +188,29 @@ export function PurchasePanel({
           }}
         >
           <input type="hidden" name="variantId" value={selected?.id ?? ""} />
-          <button type="submit" disabled={pending || allSoldOut} className="h-11 bg-ink px-5 text-sm font-medium text-paper disabled:opacity-45">
+          <button type="submit" disabled={pending || allSoldOut} className="h-14 rounded-2xl bg-ink px-6 text-lg font-semibold text-paper disabled:opacity-45">
             {allSoldOut ? "Sold out" : pending ? "Adding…" : "Add to bag"}
           </button>
         </form>
       </div>
 
-      <dialog ref={guideRef} aria-labelledby="size-guide-title" className="m-auto w-[min(40rem,94vw)] bg-paper p-0 text-ink">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 id="size-guide-title" className="display text-2xl">
-            Size guide
-          </h2>
-          <button type="button" onClick={() => guideRef.current?.close()} className="text-sm underline underline-offset-4">
-            Close
-          </button>
-        </div>
-        <div className="max-h-[70vh] overflow-y-auto px-5 py-5">
-          <SizeTable table={measurements} />
-          {demo && <p className="mt-3 text-xs text-muted">Sample measurements for demonstration.</p>}
-          <h3 className="mt-6 text-sm font-medium">How we measure</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            Measurements are taken from the garment itself, laid flat, in centimetres. Chest, waist and hip are measured across the
-            front and doubled. Length is measured from the highest point of the shoulder (or the waistband) to the hem. Compare
-            them with a similar piece you own that fits you well.
-          </p>
-        </div>
-      </dialog>
+      <Sheet open={guide} onOpenChange={setGuide}>
+        <SheetContent side="bottom">
+          <div className="flex h-[4.25rem] shrink-0 items-center px-5">
+            <SheetTitle>Size guide</SheetTitle>
+          </div>
+          <div className="overflow-y-auto overscroll-contain px-5 pb-8">
+            <SizeTable table={measurements} />
+            {demo && <p className="mt-3 text-[0.9375rem] text-ink-soft">Sample measurements for demonstration.</p>}
+            <h3 className="mt-6 text-lg font-semibold">How we measure</h3>
+            <p className="mt-1.5 text-ink-soft">
+              Measurements are taken from the garment itself, laid flat, in centimetres. Chest, waist and hip are measured across the
+              front and doubled. Length is measured from the highest point of the shoulder (or the waistband) to the hem. Compare
+              them with a similar piece you own that fits you well.
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
@@ -219,15 +218,15 @@ export function PurchasePanel({
 export function SizeTable({ table }: { table: MeasurementTable }) {
   if (!table) {
     return (
-      <p className="bg-stone px-4 py-3 text-sm text-ink-soft">
+      <p className="rounded-2xl bg-stone px-4 py-3 text-ink-soft">
         We have not measured this item yet. Contact us and we will measure it for you before you order.
       </p>
     );
   }
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[22rem] text-left text-sm">
-        <caption className="mb-2 text-left text-xs text-muted">Garment measurements in centimetres</caption>
+      <table className="w-full min-w-[22rem] text-left">
+        <caption className="mb-2 text-left text-[0.9375rem] text-muted-foreground">Garment measurements in centimetres</caption>
         <thead>
           <tr className="border-b border-ink">
             <th scope="col" className="py-2 pr-4 font-semibold">

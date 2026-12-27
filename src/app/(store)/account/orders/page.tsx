@@ -35,10 +35,10 @@ export default async function OrdersPage() {
     <ul className="space-y-4">
       {orders.map((o) => (
         <li key={o.orderNumber}>
-          <Link href={`/account/orders/${o.orderNumber}`} className="block border border-line bg-surface p-5 hover:border-ink">
+          <Link href={`/account/orders/${o.orderNumber}`} className="block rounded-3xl bg-stone p-5 hover:bg-line">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-sm font-semibold">{o.orderNumber}</p>
-              <p className="text-xs text-muted">{formatDate(o.createdAt)}</p>
+              <p className="font-semibold">{o.orderNumber}</p>
+              <p className="text-[0.9375rem] text-muted-foreground">{formatDate(o.createdAt)}</p>
             </div>
             <div className="mt-4 flex items-end justify-between gap-4">
               <ul className="flex gap-2">
@@ -47,11 +47,11 @@ export default async function OrdersPage() {
                     <ProductImageFrame src={i.imageUrl} alt={i.productName} sizes="3.5rem" />
                   </li>
                 ))}
-                {o._count.items > 4 && <li className="self-center text-xs text-muted">+{o._count.items - 4}</li>}
+                {o._count.items > 4 && <li className="self-center text-[0.9375rem] text-muted-foreground">+{o._count.items - 4}</li>}
               </ul>
               <div className="text-right">
-                <p className="text-sm">{customerLabel(o.status as OrderStatusT)}</p>
-                <Price cents={o.totalCents} className="text-sm font-semibold" />
+                <p>{customerLabel(o.status as OrderStatusT)}</p>
+                <Price cents={o.totalCents} className="font-semibold" />
               </div>
             </div>
           </Link>

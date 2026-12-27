@@ -10,13 +10,13 @@ export default async function AccountPage() {
   return (
     <div className="grid gap-12 xl:grid-cols-2">
       <section>
-        <h2 className="text-sm font-medium">Profile</h2>
+        <h2 className="display display-s">Profile</h2>
         <div className="mt-5">
           <ProfileForm name={user.name} email={user.email ?? ""} phone={formatPhone(user.phone)} />
         </div>
       </section>
       <section>
-        <h2 className="text-sm font-medium">Password</h2>
+        <h2 className="display display-s">Password</h2>
         <div className="mt-5">
           <PasswordForm />
         </div>

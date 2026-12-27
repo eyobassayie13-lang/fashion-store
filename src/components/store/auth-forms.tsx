@@ -6,7 +6,7 @@ import { login, register } from "@/app/(store)/actions/auth";
 import { Field, FormMessage, Input } from "@/components/ui/form";
 import type { FormState } from "@/lib/validation";
 
-const submitClass = "h-12 w-full bg-ink text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-50";
+const submitClass = "h-14 w-full rounded-2xl bg-ink text-lg font-semibold text-paper hover:bg-ink-soft disabled:opacity-50";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(login, {});
@@ -24,7 +24,7 @@ export function LoginForm({ next }: { next: string }) {
       <button type="submit" disabled={pending} className={submitClass}>
         {pending ? "Signing in…" : "Sign in"}
       </button>
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-muted-foreground">
         New here?{" "}
         <Link href={`/register?next=${encodeURIComponent(next)}`} className="text-ink underline underline-offset-4">
           Create an account
@@ -60,7 +60,7 @@ export function RegisterForm({ next }: { next: string }) {
       <button type="submit" disabled={pending} className={submitClass}>
         {pending ? "Creating account…" : "Create account"}
       </button>
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-muted-foreground">
         Already have an account?{" "}
         <Link href={`/login?next=${encodeURIComponent(next)}`} className="text-ink underline underline-offset-4">
           Sign in

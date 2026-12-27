@@ -94,13 +94,13 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 <Link href={`/admin/orders/${o.id}`} className="font-medium hover:underline">
                   {o.orderNumber}
                 </Link>
-                <span className="block text-xs text-muted">
-                  {o._count.items} item(s){o.isDemo && <span className="ml-1.5 font-semibold text-accent">· Sandbox</span>}
+                <span className="block text-xs text-muted-foreground">
+                  {o._count.items} item(s){o.isDemo && <span className="ml-1.5 font-semibold text-brand">· Sandbox</span>}
                 </span>
               </td>
               <td>
                 {o.customerName}
-                <span className="block text-xs text-muted">
+                <span className="block text-xs text-muted-foreground">
                   {o.phone} · {o.subcity}
                 </span>
               </td>
@@ -116,7 +116,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
           ))}
           {orders.length === 0 && (
             <tr>
-              <td colSpan={6} className="py-10 text-center text-muted">
+              <td colSpan={6} className="py-10 text-center text-muted-foreground">
                 No orders match.
               </td>
             </tr>

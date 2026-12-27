@@ -28,8 +28,8 @@ export default async function PagesPage({ searchParams }: PageProps<"/admin/page
                     {saved?.title ?? p.title}
                   </Link>
                 </td>
-                <td className="text-xs text-muted">/pages/{p.slug}</td>
-                <td className="text-xs text-muted">{saved ? `Updated ${formatDateTime(saved.updatedAt)}` : "Not written yet"}</td>
+                <td className="text-xs text-muted-foreground">/pages/{p.slug}</td>
+                <td className="text-xs text-muted-foreground">{saved ? `Updated ${formatDateTime(saved.updatedAt)}` : "Not written yet"}</td>
               </tr>
             );
           })}

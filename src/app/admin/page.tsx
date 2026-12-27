@@ -86,20 +86,20 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
               <li key={s.status}>
                 <Link href={`/admin/orders?status=${s.status}`} className="block border border-line p-3 hover:border-ink">
                   <span className="block text-xl font-semibold">{s._count}</span>
-                  <span className="text-xs text-muted">{label(s.status)}</span>
+                  <span className="text-xs text-muted-foreground">{label(s.status)}</span>
                 </Link>
               </li>
             ))}
             <li>
               <Link href="/admin/reviews" className="block border border-line p-3 hover:border-ink">
                 <span className="block text-xl font-semibold">{pendingReviews}</span>
-                <span className="text-xs text-muted">Reviews to moderate</span>
+                <span className="text-xs text-muted-foreground">Reviews to moderate</span>
               </Link>
             </li>
             <li>
               <Link href="/admin/returns" className="block border border-line p-3 hover:border-ink">
                 <span className="block text-xl font-semibold">{openReturns}</span>
-                <span className="text-xs text-muted">Open return requests</span>
+                <span className="text-xs text-muted-foreground">Open return requests</span>
               </Link>
             </li>
           </ul>
@@ -113,7 +113,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
           ]} total={report.grossSales} />
           {report.bySupplier.length > 0 && (
             <div className="mt-6">
-              <p className="mb-2 text-[0.8125rem] font-medium text-muted">Top partners</p>
+              <p className="mb-2 text-[0.8125rem] font-medium text-muted-foreground">Top partners</p>
               <Table>
                 <thead>
                   <tr>
@@ -142,7 +142,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
 
         <Card title="Recent orders" actions={<Link href="/admin/orders" className="text-xs underline">All orders</Link>}>
           {recent.length === 0 ? (
-            <p className="text-sm text-muted">No orders yet.</p>
+            <p className="text-sm text-muted-foreground">No orders yet.</p>
           ) : (
             <Table>
               <tbody>
@@ -152,9 +152,9 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
                       <Link href={`/admin/orders/${o.id}`} className="font-medium hover:underline">
                         {o.orderNumber}
                       </Link>
-                      <span className="block text-xs text-muted">{o.customerName}</span>
+                      <span className="block text-xs text-muted-foreground">{o.customerName}</span>
                     </td>
-                    <td className="text-xs text-muted">{formatDateTime(o.createdAt)}</td>
+                    <td className="text-xs text-muted-foreground">{formatDateTime(o.createdAt)}</td>
                     <td>
                       <Pill tone={orderStatusTone(o.status)}>{label(o.status)}</Pill>
                     </td>
@@ -168,7 +168,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
 
         <Card title="Low stock" actions={<Link href="/admin/inventory?low=1" className="text-xs underline">Inventory</Link>}>
           {low.length === 0 ? (
-            <p className="text-sm text-muted">No variants are at or below their low-stock threshold.</p>
+            <p className="text-sm text-muted-foreground">No variants are at or below their low-stock threshold.</p>
           ) : (
             <Table>
               <thead>
@@ -186,7 +186,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
                         {v.productName}
                       </Link>
                     </td>
-                    <td className="text-xs text-muted">
+                    <td className="text-xs text-muted-foreground">
                       {v.color} · {v.size}
                     </td>
                     <td className="text-right tabular-nums">
@@ -204,7 +204,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
 }
 
 function SourceBars({ rows, total }: { rows: { label: string; value: number }[]; total: number }) {
-  if (total === 0) return <p className="text-sm text-muted">No sales in this period.</p>;
+  if (total === 0) return <p className="text-sm text-muted-foreground">No sales in this period.</p>;
   return (
     <ul className="space-y-3">
       {rows.map((r) => {
@@ -214,7 +214,7 @@ function SourceBars({ rows, total }: { rows: { label: string; value: number }[];
             <div className="flex justify-between text-sm">
               <span>{r.label}</span>
               <span className="tabular-nums">
-                {formatETB(r.value)} <span className="text-xs text-muted">({pct.toFixed(0)}%)</span>
+                {formatETB(r.value)} <span className="text-xs text-muted-foreground">({pct.toFixed(0)}%)</span>
               </span>
             </div>
             <div className="mt-1 h-2 bg-stone" aria-hidden="true">

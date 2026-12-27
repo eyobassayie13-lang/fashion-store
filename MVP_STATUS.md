@@ -4,7 +4,7 @@ _Last updated: 17 December 2026, after Milestone 1 (premium demo). Audit finding
 
 **Milestone 1, premium demo (17 Dec 2026):**
 - quiet-luxury redesign;
-- 24 fictional concept products with licensed photography ([docs/ASSETS.md](docs/ASSETS.md));
+- 44 fictional concept products with licensed photography ([docs/ASSETS.md](docs/ASSETS.md));
 - a configurable demo mode ([docs/DEMO_MODE.md](docs/DEMO_MODE.md)) with sandbox-only orders that never reach real reports;
 - a new Accessories department.
 

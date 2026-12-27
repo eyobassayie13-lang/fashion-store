@@ -16,13 +16,13 @@ export function DiscountForm({
 
   if (applied) {
     return (
-      <div className="flex items-center justify-between gap-3 bg-stone px-3 py-2.5 text-sm">
+      <div className="flex items-center justify-between gap-3 rounded-2xl bg-stone px-4 py-3">
         <span>
           Code <strong>{applied}</strong>
-          {message && <span className="mt-0.5 block text-xs text-danger">{message}</span>}
+          {message && <span className="mt-0.5 block mt-2 font-semibold text-brand">{message}</span>}
         </span>
         <form action={onRemove}>
-          <button type="submit" className="text-xs underline underline-offset-4">
+          <button type="submit" className="link-quiet py-1 font-semibold">
             Remove
           </button>
         </form>
@@ -30,8 +30,8 @@ export function DiscountForm({
     );
   }
   return (
-    <form action={action} className="space-y-1.5">
-      <label htmlFor="discount-code" className="block text-xs text-muted">
+    <form action={action}>
+      <label htmlFor="discount-code" className="mb-1.5 block font-semibold">
         Discount code
       </label>
       <div className="flex gap-2">
@@ -39,14 +39,14 @@ export function DiscountForm({
           id="discount-code"
           name="code"
           autoComplete="off"
-          className="h-10 min-w-0 flex-1 border border-line bg-surface px-3 text-sm uppercase focus:border-ink focus:outline-none"
+          className="h-13 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface px-4 uppercase"
         />
-        <button type="submit" disabled={pending} className="h-10 border border-ink px-3 text-[0.8125rem] font-medium disabled:opacity-50">
+        <button type="submit" disabled={pending} className="h-13 rounded-2xl border-2 border-line px-4 font-semibold hover:border-ink disabled:opacity-50">
           Apply
         </button>
       </div>
       {state && !state.ok && (
-        <p role="alert" className="text-xs text-danger">
+        <p role="alert" className="mt-2 font-semibold text-brand">
           {state.message}
         </p>
       )}

@@ -13,17 +13,15 @@ const LINKS = [
 export function AccountNav() {
   const path = usePathname();
   return (
-    <ul className="flex gap-6 lg:flex-col lg:gap-1">
+    <ul className="rail flex scroll-px-5 gap-2 overflow-x-auto px-5 pb-5 lg:scroll-px-10 lg:px-10 lg:pb-8">
       {LINKS.map((l) => {
         const active = l.href === "/account" ? path === "/account" : path.startsWith(l.href);
         return (
-          <li key={l.href}>
+          <li key={l.href} className="shrink-0">
             <Link
               href={l.href}
               aria-current={active ? "page" : undefined}
-              className={`block whitespace-nowrap border-b-2 py-3 text-sm lg:border-b-0 lg:border-l-2 lg:py-2 lg:pl-4 ${
-                active ? "border-ink font-semibold" : "border-transparent text-ink-soft hover:text-ink"
-              }`}
+              className={`grid h-11 place-items-center rounded-xl px-4 font-semibold ${active ? "bg-ink text-paper" : "bg-surface hover:text-brand"}`}
             >
               {l.label}
             </Link>

@@ -15,12 +15,14 @@ export default async function WishlistPage() {
   const products = ids.length ? await featuredProducts({ id: { in: ids } }, 200) : [];
   products.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   return (
-    <div className="mx-auto max-w-screen-2xl px-5 pt-8 lg:px-10">
-      <h1 className="display text-4xl">Saved items</h1>
-      <p className="mt-2 text-sm text-muted">
-        {products.length} {products.length === 1 ? "item" : "items"}
-      </p>
-      <div className="mt-8">
+    <div>
+      <header className="bg-fog px-5 pb-6 pt-5 lg:px-10 lg:pb-9 lg:pt-8">
+        <h1 className="display display-xl">Saved items</h1>
+        <p className="mt-3">
+          {products.length} {products.length === 1 ? "piece" : "pieces"}
+        </p>
+      </header>
+      <div>
         {products.length === 0 ? (
           <EmptyState title="Nothing saved yet" action={<ButtonLink href="/new">Discover new in</ButtonLink>}>
             Tap the heart on any piece to keep it here.

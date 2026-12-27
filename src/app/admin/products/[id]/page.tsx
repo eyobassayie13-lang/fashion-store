@@ -206,7 +206,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
                 <input type="hidden" name="id" value={p.id} />
                 <p className="mb-2 text-xs font-medium text-ink-soft">Collections</p>
                 {collections.length === 0 ? (
-                  <p className="text-sm text-muted">
+                  <p className="text-sm text-muted-foreground">
                     No collections yet. <Link href="/admin/collections" className="underline">Create one</Link>.
                   </p>
                 ) : (
@@ -340,7 +340,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
                         <td className="text-right tabular-nums">
                           {m.stockAfter} / {m.reservedAfter}
                         </td>
-                        <td className="text-xs text-muted">{m.note}</td>
+                        <td className="text-xs text-muted-foreground">{m.note}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -353,12 +353,12 @@ export default async function EditProductPage({ params, searchParams }: PageProp
 
       <div id="measurements" className="mt-6">
         <Card title="Garment measurements (cm)">
-          <p className="mb-4 text-sm text-muted">
+          <p className="mb-4 text-sm text-muted-foreground">
             Enter only real measurements taken from the garment. Leave a cell empty if it was not measured; the shop shows “not measured yet” rather than a guess.
             {categoryFields.length > 0 && ` Fields shown are those set for the ${p.category.name} category.`}
           </p>
           {sizes.length === 0 ? (
-            <p className="text-sm text-muted">Add variants first.</p>
+            <p className="text-sm text-muted-foreground">Add variants first.</p>
           ) : (
             <form action={saveMeasurements}>
               <input type="hidden" name="id" value={p.id} />
@@ -421,7 +421,7 @@ function RelationList({
   return (
     <div>
       <p className="text-xs font-medium text-ink-soft">{title}</p>
-      <p className="mb-2 text-[0.7rem] text-muted">{hint}</p>
+      <p className="mb-2 text-[0.7rem] text-muted-foreground">{hint}</p>
       {items.length > 0 && (
         <ul className="mb-3 divide-y divide-line border border-line">
           {items.map((r) => (

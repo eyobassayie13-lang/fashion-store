@@ -13,13 +13,15 @@ export default function DemoPage() {
   const photographers = [...new Map(manifest.map((m) => [m.creatorUrl, m])).values()].sort((a, b) => a.creator.localeCompare(b.creator));
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16 lg:py-24">
-      <p className="eyebrow text-accent">Demonstration</p>
-      <h1 className="display mt-4 text-5xl lg:text-6xl">About this demo</h1>
-      <p className="mt-6 text-lg leading-relaxed text-ink-soft">
+    <div>
+      <header className="bg-slate px-5 pb-7 pt-5 lg:px-10 lg:pb-10 lg:pt-8">
+        <h1 className="display display-xl">About this demo</h1>
+        <p className="mt-4 max-w-2xl lg:text-lg">
         This is a working demonstration of the {brand.name} store, shown to prospective customers, suppliers and partners before
         launch. Everything you can click works; nothing you do here results in a real purchase.
       </p>
+      </header>
+      <div className="max-w-3xl px-5 pt-4 lg:px-10">
 
       <Block title="What is illustrative">
         <li>The products are fictional concept pieces. Their names, descriptions, prices (in ETB), sizes and measurements are examples.</li>
@@ -46,8 +48,8 @@ export default function DemoPage() {
       </Block>
 
       <section className="mt-14 border-t border-line pt-10">
-        <h2 className="display text-3xl">Photography credits</h2>
-        <p className="mt-3 text-sm text-muted">
+        <h2 className="display display-m">Photography credits</h2>
+        <p className="mt-3 text-muted-foreground">
           Photographs from{" "}
           <a href="https://unsplash.com" className="underline underline-offset-4" rel="noopener noreferrer" target="_blank">
             Unsplash
@@ -56,12 +58,20 @@ export default function DemoPage() {
           <a href="https://unsplash.com/license" className="underline underline-offset-4" rel="noopener noreferrer" target="_blank">
             Unsplash License
           </a>
-          . Credit is not required by the licence, but we are grateful to:
+          , and from{" "}
+          <a href="https://www.shopify.com/stock-photos" className="underline underline-offset-4" rel="noopener noreferrer" target="_blank">
+            Burst
+          </a>{" "}
+          under the{" "}
+          <a href="https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved" className="underline underline-offset-4" rel="noopener noreferrer" target="_blank">
+            Burst licence
+          </a>{" "}
+          or CC0. Credit is not required by these licences, but we are grateful to:
         </p>
-        <ul className="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+        <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2">
           {photographers.map((p) => (
             <li key={p.creatorUrl}>
-              <a href={p.creatorUrl} rel="noopener noreferrer" target="_blank" className="hover:text-accent">
+              <a href={p.creatorUrl} rel="noopener noreferrer" target="_blank" className="hover:text-brand">
                 {p.creator}
               </a>
             </li>
@@ -70,10 +80,11 @@ export default function DemoPage() {
       </section>
 
       <p className="mt-14">
-        <Link href="/" className="caps border-b border-ink pb-1 hover:text-accent">
+        <Link href="/" className="caps border-b border-ink pb-1 hover:text-brand">
           Back to the store
         </Link>
       </p>
+      </div>
     </div>
   );
 }
@@ -81,8 +92,8 @@ export default function DemoPage() {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="display text-3xl">{title}</h2>
-      <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed text-ink-soft marker:text-accent">{children}</ul>
+      <h2 className="display display-m">{title}</h2>
+      <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed text-ink-soft marker:text-brand">{children}</ul>
     </section>
   );
 }

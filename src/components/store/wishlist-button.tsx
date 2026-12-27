@@ -26,17 +26,17 @@ export function WishlistButton({
           aria-label={active ? `Remove ${name} from saved items` : `Save ${name}`}
           className="group/heart grid size-11 place-items-center text-ink"
         >
-          <span className="grid size-8 place-items-center rounded-full bg-paper/85 transition-colors group-hover/heart:bg-paper">
-            <HeartIcon width={17} height={17} filled={active} className={active ? "text-accent" : ""} />
+          <span className="grid size-9 place-items-center rounded-full bg-surface transition-[scale] duration-200 group-hover/heart:scale-108">
+            <HeartIcon width={17} height={17} filled={active} className={active ? "text-brand" : ""} />
           </span>
         </button>
       ) : (
         <button
           type="submit"
           aria-pressed={active}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 border border-ink text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+          className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ink text-lg font-semibold transition-colors hover:bg-ink hover:text-paper"
         >
-          <HeartIcon width={18} height={18} filled={active} className={active ? "text-accent" : ""} />
+          <HeartIcon width={18} height={18} filled={active} className={active ? "text-brand" : ""} />
           {active ? "Saved" : "Save"}
         </button>
       )}

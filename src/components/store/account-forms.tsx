@@ -5,7 +5,7 @@ import { changePassword, requestReturn, saveAddress, updateProfile } from "@/app
 import { Checkbox, Field, FormMessage, Input, Select, Textarea } from "@/components/ui/form";
 import type { FormState } from "@/lib/validation";
 
-const btn = "h-11 bg-ink px-6 text-sm font-medium text-paper hover:bg-ink-soft disabled:opacity-50";
+const btn = "h-14 rounded-2xl bg-ink px-6 text-lg font-semibold text-paper hover:bg-ink-soft disabled:opacity-50";
 
 export function ProfileForm({ name, email, phone }: { name: string; email: string; phone: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(updateProfile, {});
@@ -144,18 +144,18 @@ export function ReturnRequestForm({
         </Select>
       </Field>
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-ink-soft">I would like</legend>
+        <legend className="mb-2 font-semibold">I would like</legend>
         <div className="flex gap-2">
           {exchangesEnabled && (
             <label className="flex-1 cursor-pointer">
               <input type="radio" name="type" value="EXCHANGE" checked={type === "EXCHANGE"} onChange={() => setType("EXCHANGE")} className="peer sr-only" />
-              <span className="grid h-11 place-items-center border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">An exchange</span>
+              <span className="grid h-11 place-items-center rounded-xl border-2 border-line font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">An exchange</span>
             </label>
           )}
           {refundsEnabled && (
             <label className="flex-1 cursor-pointer">
               <input type="radio" name="type" value="RETURN" checked={type === "RETURN"} onChange={() => setType("RETURN")} className="peer sr-only" />
-              <span className="grid h-11 place-items-center border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">A return</span>
+              <span className="grid h-11 place-items-center rounded-xl border-2 border-line font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">A return</span>
             </label>
           )}
         </div>

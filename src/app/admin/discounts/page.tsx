@@ -24,7 +24,7 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/admin/
             <p className="mb-3 flex items-center gap-2 text-sm">
               <span className="font-mono font-semibold">{d.code}</span>
               <Pill tone={d.isActive ? "green" : "neutral"}>{d.isActive ? "active" : "off"}</Pill>
-              <span className="text-xs text-muted">
+              <span className="text-xs text-muted-foreground">
                 {d.type === "PERCENT" ? `${d.value}% off` : `${formatETB(d.value)} off`} · used {d.usedCount}
                 {d.maxUses != null && ` of ${d.maxUses}`}
               </span>

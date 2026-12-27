@@ -12,12 +12,12 @@ export function PageHeader({ title, subtitle, actions, back }: { title: string; 
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         {back && (
-          <Link href={back.href} className="text-xs text-muted hover:text-ink">
+          <Link href={back.href} className="text-xs text-muted-foreground hover:text-ink">
             ← {back.label}
           </Link>
         )}
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -54,7 +54,7 @@ export function AField({ label, children, hint, className = "" }: { label: strin
     <label className={`block space-y-1 ${className}`}>
       <span className="block text-xs font-medium text-ink-soft">{label}</span>
       {children}
-      {hint && <span className="block text-[0.7rem] text-muted">{hint}</span>}
+      {hint && <span className="block text-[0.7rem] text-muted-foreground">{hint}</span>}
     </label>
   );
 }
@@ -80,7 +80,7 @@ export function ACheck({ label, ...props }: ComponentProps<"input"> & { label: s
 export function Table({ children }: { children: ReactNode }) {
   return (
     <div className="overflow-x-auto border border-line bg-surface">
-      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted [&_thead_tr]:border-b [&_thead_tr]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0">
+      <table className="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted-foreground [&_thead_tr]:border-b [&_thead_tr]:border-line [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0">
         {children}
       </table>
     </div>
@@ -101,9 +101,9 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
     <div className="border border-line bg-surface p-4">
-      <p className="text-xs text-muted">{label}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
-      {hint && <p className="mt-1 text-[0.7rem] text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-[0.7rem] text-muted-foreground">{hint}</p>}
     </div>
   );
 }

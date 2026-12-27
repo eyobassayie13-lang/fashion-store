@@ -30,7 +30,7 @@ export default async function PaymentReturnPage({ searchParams }: PageProps<"/ch
   return (
     <div className="mx-auto max-w-lg px-4 py-24 text-center">
       <h1 className="display text-3xl">We are checking your payment</h1>
-      <p className="mt-4 text-sm text-muted">
+      <p className="mt-4 text-muted-foreground">
         If your payment went through, your order will be confirmed shortly. Sign in or use the link from your order to see its status.
       </p>
       <ButtonLink href="/account/orders" variant="outline" className="mt-8">

@@ -27,14 +27,8 @@ export default async function CheckoutPage() {
     : null;
   const defaultZone = address ? zones.find((z) => z.city === address.city && z.name === address.subcity) : undefined;
 
+  const demo = isDemoMode();
   return (
-    <div className="mx-auto max-w-screen-xl px-5 pt-10 lg:px-10 lg:pt-14">
-      <h1 className="display text-5xl">{isDemoMode() ? "Sandbox checkout" : "Checkout"}</h1>
-      {isDemoMode() && (
-        <p role="note" className="mt-4 max-w-2xl border-l-2 border-accent bg-accent-soft/60 px-4 py-3 text-sm text-ink-soft">
-          {DEMO_COPY.checkout}
-        </p>
-      )}
       <CheckoutForm
         idempotencyKey={randomToken(24)}
         signedIn={!!user}
@@ -54,7 +48,15 @@ export default async function CheckoutPage() {
           discountCents: cart.discountCents,
           discountCode: cart.discountCode,
         }}
-      />
-    </div>
+      >
+        <div>
+          <h1 className="display display-xl">{demo ? "Sandbox checkout" : "Checkout"}</h1>
+          {demo && (
+            <p role="note" className="mt-4 max-w-2xl rounded-2xl bg-warning-soft px-4 py-3">
+              {DEMO_COPY.checkout}
+            </p>
+          )}
+        </div>
+      </CheckoutForm>
   );
 }

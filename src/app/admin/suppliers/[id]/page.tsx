@@ -98,14 +98,14 @@ export default async function SupplierPage({ params, searchParams }: PageProps<"
             <div className="space-y-5">
               {s.agreements.map((a) => (
                 <div key={a.id} className="border-b border-line pb-5 last:border-0">
-                  <p className="mb-2 text-xs text-muted">
+                  <p className="mb-2 text-xs text-muted-foreground">
                     {s.products.filter((p) => p.agreementId === a.id).length} product(s) · from {formatDate(a.effectiveFrom)}
                     {a.effectiveTo && ` to ${formatDate(a.effectiveTo)}`}
                   </p>
                   <AgreementForm supplierId={s.id} a={a} />
                 </div>
               ))}
-              {s.agreements.length === 0 && <p className="text-sm text-muted">No agreements yet. Partner products need one before they can be published.</p>}
+              {s.agreements.length === 0 && <p className="text-sm text-muted-foreground">No agreements yet. Partner products need one before they can be published.</p>}
             </div>
           </Card>
           <Card title="New agreement">
@@ -118,7 +118,7 @@ export default async function SupplierPage({ params, searchParams }: PageProps<"
                   <Link href={`/admin/products/${p.id}`} className="hover:underline">
                     {p.name}
                   </Link>
-                  <span className="text-xs text-muted">{p.status.toLowerCase()}</span>
+                  <span className="text-xs text-muted-foreground">{p.status.toLowerCase()}</span>
                 </li>
               ))}
             </ul>

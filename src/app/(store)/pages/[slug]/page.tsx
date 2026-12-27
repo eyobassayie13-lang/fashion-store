@@ -19,10 +19,12 @@ export default async function ContentPageView({ params }: Props) {
   const page = await load((await params).slug);
   if (!page) notFound();
   return (
-    <article className="mx-auto max-w-2xl px-4 py-12 lg:py-16">
-      <h1 className="display text-4xl lg:text-5xl">{page.title}</h1>
-      <p className="mt-3 text-xs text-muted">Last updated {formatDate(page.updatedAt)}</p>
-      <div className="prose-content mt-10">
+    <article>
+      <header className="bg-mist px-5 pb-7 pt-5 lg:px-10 lg:pb-10 lg:pt-8">
+        <h1 className="display display-xl">{page.title}</h1>
+        <p className="mt-3">Last updated {formatDate(page.updatedAt)}</p>
+      </header>
+      <div className="prose-content max-w-3xl px-5 pt-8 lg:px-10 lg:pt-12">
         <RichText text={page.body} />
       </div>
     </article>

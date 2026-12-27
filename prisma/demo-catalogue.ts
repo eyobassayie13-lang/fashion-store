@@ -4,7 +4,7 @@
  * - Every product is flagged isSample, so it is only visible or purchasable while DEMO_MODE=true.
  * - Names follow one system: each piece is named after an Ethiopian landscape (lakes, mountains,
  *   rivers, forests). No real brand names are used and nothing implies designer or authentic goods.
- * - Photographs are free Unsplash License images used as illustration (see public/demo/asset-manifest.json).
+ * - Photographs are free Unsplash and Burst images used as illustration (see public/demo/asset-manifest.json).
  *   The garments pictured are not for sale; colours and copy describe what the photo shows.
  * - Prices are illustrative ETB amounts. Measurements are sample values for demonstrating the size guide.
  */
@@ -51,6 +51,12 @@ const C = {
   sage: { name: "Sage", hex: "#8fae9e" },
   white: { name: "White", hex: "#f7f6f2" },
   silver: { name: "Silver", hex: "#c4c6c8" },
+  heather: { name: "Heather grey", hex: "#cfd1d4" },
+  indigo: { name: "Indigo", hex: "#2f4468" },
+  washed: { name: "Washed blue", hex: "#a9c0d1" },
+  sky: { name: "Sky", hex: "#bcd3e6" },
+  brick: { name: "Brick", hex: "#a24450" },
+  oxblood: { name: "Oxblood", hex: "#5c2a24" },
 } as const;
 
 const DRY = "Dry clean only.";
@@ -59,10 +65,175 @@ const KNIT = "Hand wash cold with wool detergent. Dry flat in shade. Do not wrin
 const LINEN = "Machine wash cold, gentle cycle. Line dry in shade. Iron while slightly damp.";
 const SATIN = "Hand wash cold or dry clean. Cool iron on the reverse.";
 const LEATHER = "Wipe with a soft dry cloth. Condition twice a year. Store stuffed, in its dust bag, away from sunlight.";
+const COTTON = "Machine wash cold, inside out, with similar colours. Line dry. Do not iron prints or trims.";
+const DENIM = "Machine wash cold, inside out, and not too often. Line dry. The colour softens with wear.";
+const JEAN = ["28", "30", "32", "34", "36"];
 const W = ["XS", "S", "M", "L"];
 const M = ["S", "M", "L", "XL"];
 
 export const DEMO_PRODUCTS: DemoProduct[] = [
+  // ── Off duty: casual pieces, newest first ───────────────────────────────
+  {
+    slug: "legehar-heavyweight-hoodie", name: "Legehar Heavyweight Hoodie", gender: "MEN", category: "hoodies", price: 5200,
+    colours: [C.heather, C.black], sizes: M, material: "80% cotton, 20% polyester; 450 g brushed fleece", care: COTTON,
+    fit: "Boxy, with a dropped shoulder. Shown in heather grey.",
+    description: "A thick, brushed-back hoodie with a double-layer hood, a kangaroo pocket and firm ribbing that keeps its shape. No drawcord and no logo.",
+    source: "OWN_LABEL", cost: 2100, flags: { new: true, featured: true }, measure: { chestCm: 122, lengthCm: 69, sleeveCm: 60 },
+    collections: ["off-duty"], alt: ["Model in a heather grey heavyweight hoodie sitting on a stool", "Close view of the grey hoodie and its double-layer hood"],
+  },
+  {
+    slug: "semera-cropped-tee", name: "Semera Cropped Tee", gender: "WOMEN", category: "t-shirts", price: 1900,
+    colours: [C.white, C.black], sizes: W, material: "100% combed cotton, 220 g", care: COTTON,
+    fit: "Boxy and cropped at the waist. Shown in white.",
+    description: "A solid cotton tee with a neat neckband, wide sleeves and a cropped hem that meets a high waistband.",
+    source: "OWN_LABEL", cost: 700, flags: { new: true, featured: true }, measure: { chestCm: 100, shoulderCm: 46, lengthCm: 50 },
+    collections: ["off-duty"], alt: ["Model in a white cropped tee and light denim shorts", "Close view of the white tee and its neckband"],
+  },
+  {
+    slug: "sululta-heavyweight-hoodie", name: "Sululta Snap-Neck Hoodie", gender: "MEN", category: "hoodies", price: 5600,
+    colours: [C.taupe], sizes: M, material: "80% cotton, 20% polyester; 450 g brushed fleece", care: COTTON,
+    fit: "Relaxed, with a dropped shoulder. Shown in taupe.",
+    description: "The same dense fleece as our heavyweight hoodie, with a snap at the neck so the hood stands up or folds flat.",
+    source: "OWN_LABEL", cost: 2300, flags: { new: true, featured: true }, measure: { chestCm: 124, lengthCm: 70, sleeveCm: 60 },
+    collections: ["off-duty"], alt: ["Model in a taupe snap-neck hoodie looking at the camera", "Close view of the taupe hoodie and its snap neck"],
+  },
+  {
+    slug: "shala-denim-shorts", name: "Shala Denim Shorts", gender: "WOMEN", category: "shorts", price: 3200,
+    colours: [C.washed], sizes: W, material: "100% cotton denim", care: DENIM,
+    fit: "High rise with a turned hem. Shown in washed blue.",
+    description: "Rigid denim shorts with a high waist, five pockets and a loosely turned hem. They soften with every wear.",
+    source: "OWN_LABEL", cost: 1300, flags: { new: true }, measure: { waistCm: 66, hipCm: 96, lengthCm: 32 },
+    collections: ["off-duty"], alt: ["Model in washed blue denim shorts and a white tee", "Close view of the washed denim shorts and pockets"],
+  },
+  {
+    slug: "akaki-straight-jean", name: "Akaki Straight Jean", gender: "MEN", category: "jeans", price: 5600,
+    colours: [C.indigo], sizes: JEAN, material: "99% cotton, 1% elastane; 13 oz denim", care: DENIM,
+    fit: "Mid rise, straight leg. Shown in indigo.",
+    description: "A straight-leg jean in deep indigo with light fading through the thigh. Long enough to turn up at the hem.",
+    source: "OWN_LABEL", cost: 2300, flags: { new: true, featured: true }, measure: { waistCm: 76, hipCm: 98, inseamCm: 81, lengthCm: 106 },
+    collections: ["off-duty"], alt: ["Model in indigo straight jeans leaning on a wooden wall", "Close view of the faded indigo denim"],
+  },
+  {
+    slug: "kolfe-leather-jacket", name: "Kolfe Leather Jacket", gender: "WOMEN", category: "jackets", price: 21500,
+    colours: [C.black], sizes: W, material: "100% sheepskin leather; viscose lining", care: LEATHER,
+    fit: "Oversized, hip length. Shown in black.",
+    description: "A long, roomy leather jacket with a clean collar and wide sleeves. Wear it over a tee by day and a slip dress at night.",
+    source: "PARTNER", supplier: "leather", flags: { new: true, statement: true }, measure: { chestCm: 112, shoulderCm: 46, lengthCm: 78, sleeveCm: 60 },
+    collections: ["off-duty"], alt: ["Model in an oversized black leather jacket and cream trousers", "Close view of the black leather sleeve and collar"],
+  },
+  {
+    slug: "jemo-knit-runner", name: "Jemo Knit Runner", gender: "UNISEX", category: "shoes", price: 6800,
+    colours: [C.black], sizes: ["37", "38", "39", "40", "41", "42", "43", "44"], material: "Textured knit upper; foam and rubber sole", care: "Brush off dirt, then wipe with a damp cloth. Air dry away from direct sun.",
+    fit: "True to size. Shown in black.",
+    description: "A light, sock-like trainer in textured black knit on a white foam sole, with speckled laces.",
+    source: "PARTNER", supplier: "imports", flags: { new: true, featured: true },
+    collections: ["off-duty"], alt: ["Black knit running shoe with a white sole, side view", "Close view of the textured knit and speckled laces"],
+  },
+  {
+    slug: "arba-straight-jean", name: "Arba Straight Jean", gender: "WOMEN", category: "jeans", price: 5400,
+    colours: [C.washed, C.indigo], sizes: JEAN, material: "100% cotton denim", care: DENIM,
+    fit: "High rise, straight leg. Shown in washed blue.",
+    description: "A rigid, high-waisted jean in a pale vintage wash with a straight leg that falls clean over shoes.",
+    source: "OWN_LABEL", cost: 2200, flags: { new: true }, measure: { waistCm: 66, hipCm: 94, inseamCm: 78, lengthCm: 104 },
+    collections: ["off-duty"], alt: ["Back view of a model in washed blue straight jeans", "Close view of the back pockets on the washed jeans"],
+  },
+  {
+    slug: "mojo-leather-jacket", name: "Mojo Leather Jacket", gender: "MEN", category: "jackets", price: 22500,
+    colours: [C.oxblood], sizes: M, material: "100% lambskin leather; quilted lining", care: LEATHER,
+    fit: "Regular fit; ends at the waist. Shown in oxblood.",
+    description: "A waxed leather jacket with a stand collar, chest pockets and tab cuffs, in a brown that shows its age well.",
+    source: "PARTNER", supplier: "leather", flags: { new: true, statement: true }, measure: { chestCm: 110, shoulderCm: 47, lengthCm: 66, sleeveCm: 65 },
+    collections: ["off-duty"], alt: ["Model in an oxblood leather jacket over a white tee", "Close view of the leather chest pocket and collar"],
+  },
+  {
+    slug: "adaba-ribbed-midi-skirt", name: "Adaba Ribbed Midi Skirt", gender: "WOMEN", category: "skirts", price: 5400,
+    colours: [C.brick], sizes: W, material: "70% viscose, 30% cotton", care: KNIT,
+    fit: "High waist, A-line, mid-calf. Shown in brick.",
+    description: "A textured midi skirt with fine vertical ribs and a soft ruffle along the hem. It moves when you walk.",
+    source: "PARTNER", supplier: "knit", flags: { new: true, featured: true }, measure: { waistCm: 66, hipCm: 100, lengthCm: 82 },
+    collections: ["highland-edit"], alt: ["Model in a brick ribbed midi skirt and a white tee", "Close view of the ribbed texture and ruffled hem"],
+  },
+  {
+    slug: "guna-mock-neck-knit", name: "Guna Mock-Neck Knit", gender: "WOMEN", category: "knitwear", price: 6900,
+    colours: [C.ivory], sizes: W, material: "60% cotton, 40% wool", care: KNIT,
+    fit: "Slightly cropped with full sleeves. Shown in ivory.",
+    description: "A ribbed, boxy knit with a mock neck and full sleeves gathered into long cuffs.",
+    source: "PARTNER", supplier: "knit", flags: { new: true, featured: true }, measure: { chestCm: 108, lengthCm: 56, sleeveCm: 58 },
+    collections: ["highland-edit"], alt: ["Model in an ivory mock-neck knit", "Close view of the ivory ribbed knit"],
+  },
+  {
+    slug: "burayu-slim-jean", name: "Burayu Slim Jean", gender: "MEN", category: "jeans", price: 5900,
+    colours: [C.navy], sizes: JEAN, material: "98% cotton, 2% elastane; 11 oz denim", care: DENIM,
+    fit: "Mid rise, slim to the ankle. Shown in midnight.",
+    description: "A dark, clean jean with no fading, slim enough for a coat and trainers and comfortable enough for all day.",
+    source: "OWN_LABEL", cost: 2400, flags: { new: true }, measure: { waistCm: 76, hipCm: 96, inseamCm: 79, lengthCm: 103 },
+    collections: ["off-duty"], alt: ["Model in midnight slim jeans and a black roll-neck", "Close view of the slim midnight jeans"],
+  },
+  {
+    slug: "chamo-striped-wide-leg-trouser", name: "Chamo Striped Wide-Leg Trouser", gender: "WOMEN", category: "trousers", price: 6200,
+    colours: [C.navy], sizes: ["S", "M", "L", "XL", "2XL"], material: "100% viscose", care: LINEN,
+    fit: "High elasticated waist, very wide leg. Shown in midnight stripe.",
+    description: "Fluid striped trousers with an easy waistband and a leg wide enough to swing. Made for heat.",
+    source: "OWN_LABEL", cost: 2500, flags: { new: true }, measure: { waistCm: 74, hipCm: 108, inseamCm: 78, lengthCm: 108 },
+    collections: ["highland-edit"], alt: ["Model in striped wide-leg trousers and a blue satin top against a blue wall", "Close view of the striped wide-leg trousers"],
+  },
+  {
+    slug: "adama-dotted-polo", name: "Adama Dotted Polo", gender: "MEN", category: "t-shirts", price: 2800,
+    colours: [C.white], sizes: M, material: "100% cotton piqu\u00e9", care: COTTON,
+    fit: "Regular fit. Shown in white.",
+    description: "A white cotton polo scattered with tiny dots, with a chest pocket and a collar that stays flat.",
+    source: "OWN_LABEL", cost: 1100, flags: { new: true }, measure: { chestCm: 106, shoulderCm: 45, lengthCm: 72 },
+    collections: ["off-duty"], alt: ["Model in a white dotted polo and blue jeans", "Close view of the dotted polo and its collar"],
+  },
+  {
+    slug: "dembel-poplin-shirt", name: "Dembel Poplin Shirt", gender: "WOMEN", category: "shirts", price: 4200,
+    colours: [C.sky, C.white], sizes: W, material: "100% cotton poplin", care: COTTON,
+    fit: "Relaxed, cropped at the hip. Shown in sky.",
+    description: "A crisp poplin shirt in pale blue with a chest pocket and full sleeves, cut short to wear untucked.",
+    source: "OWN_LABEL", cost: 1700, flags: { new: true }, measure: { chestCm: 106, shoulderCm: 42, lengthCm: 62, sleeveCm: 60 },
+    collections: ["considered-tailoring"], alt: ["Pale blue poplin shirt worn with black jeans", "Close view of the poplin collar and chest pocket"],
+  },
+  {
+    slug: "hayk-cotton-short", name: "Hayk Cotton Short", gender: "MEN", category: "shorts", price: 2900,
+    colours: [C.black], sizes: JEAN, material: "98% cotton, 2% elastane twill", care: COTTON,
+    fit: "Mid rise; ends above the knee. Shown in black.",
+    description: "A plain black twill short with slant pockets and a clean hem. Goes with every shirt you own.",
+    source: "OWN_LABEL", cost: 1100, flags: { new: true }, measure: { waistCm: 76, hipCm: 102, lengthCm: 47 },
+    collections: ["off-duty"], alt: ["Model in black cotton shorts and a patterned shirt in a vineyard", "Close view of the black cotton shorts"],
+  },
+  {
+    slug: "gefersa-slingback-heel", name: "Gefersa Slingback Heel", gender: "WOMEN", category: "shoes", price: 7400,
+    colours: [C.black], sizes: ["36", "37", "38", "39", "40", "41"], material: "Calf leather upper; leather lining; rubber sole", care: LEATHER,
+    fit: "True to size. Heel 9 cm, platform 2 cm. Shown in black.",
+    description: "An open-toe slingback in smooth black leather on a sturdy block heel, with a buckle at the ankle.",
+    source: "PARTNER", supplier: "leather", flags: { new: true, featured: true },
+    collections: ["leather-goods"], alt: ["Pair of black leather slingback block heels", "Close view of the slingback strap and block heel"],
+  },
+  {
+    slug: "legedadi-shoulder-bag", name: "Legedadi Shoulder Bag", gender: "WOMEN", category: "bags", price: 9800,
+    colours: [C.cognac], sizes: ["One size"], material: "Grained cowhide leather; cotton lining", care: LEATHER,
+    fit: "Dimensions: 32 \u00d7 22 \u00d7 6 cm. Adjustable strap. Shown in cognac.",
+    description: "A soft, slim shoulder bag with a curved double flap and an adjustable strap to wear long or across the body.",
+    source: "PARTNER", supplier: "leather", flags: { new: true },
+    collections: ["leather-goods"], alt: ["Cognac leather shoulder bag with a curved flap", "Close view of the grained leather and curved flap"],
+  },
+  {
+    slug: "zengena-satin-cami", name: "Zengena Embroidered Cami", gender: "WOMEN", category: "tops", price: 3600,
+    colours: [C.navy], sizes: W, material: "100% polyester satin", care: SATIN,
+    fit: "Straight fit, adjustable straps. Shown in midnight.",
+    description: "A midnight satin camisole with flowers embroidered at the neckline. Tuck it into denim or layer it under a blazer.",
+    source: "PARTNER", supplier: "knit", flags: { new: true }, measure: { chestCm: 90, lengthCm: 62 },
+    collections: ["after-dark"], alt: ["Midnight satin cami with embroidered flowers", "Close view of the embroidered flowers at the neckline"],
+  },
+  {
+    slug: "yeka-leather-backpack", name: "Yeka Leather Backpack", gender: "UNISEX", category: "bags", price: 14900,
+    colours: [C.black], sizes: ["One size"], material: "Grained cowhide leather; cotton lining", care: LEATHER,
+    fit: "Dimensions: 30 \u00d7 40 \u00d7 14 cm; fits a 15-inch laptop. Shown in black.",
+    description: "An everyday backpack in soft grained leather with a front zip pocket and two side pockets.",
+    source: "PARTNER", supplier: "leather", flags: { new: true, featured: true },
+    collections: ["leather-goods"], alt: ["Black grained leather backpack, front view", "Close view of the backpack front pocket and zip"],
+  },
+
   // ── Women ────────────────────────────────────────────────────────────────
   {
     slug: "entoto-double-faced-wool-coat", name: "Entoto Double-Faced Wool Coat", gender: "WOMEN", category: "coats", price: 24800,
@@ -264,6 +435,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
 ];
 
 export const DEMO_COLLECTIONS = [
+  { slug: "off-duty", name: "Off Duty", description: "Heavy hoodies, easy denim and tees for the days in between.", imageUrl: "/demo/campaign/off-duty-portrait.webp" },
   { slug: "highland-edit", name: "The Highland Edit", description: "The new season: soft tailoring, fine knits and linen in the colours of the highlands at dusk.", imageUrl: "/demo/campaign/hero.webp" },
   { slug: "considered-tailoring", name: "Considered Tailoring", description: "Suits, coats and trousers cut with care, for the working week and beyond.", imageUrl: "/demo/products/bale-two-piece-suit-1.webp" },
   { slug: "after-dark", name: "After Dark", description: "Satin, sheen and a few statement pieces for evenings out.", imageUrl: "/demo/products/abijatta-satin-column-gown-1.webp" },
@@ -278,6 +450,10 @@ export const DEMO_SUPPLIERS = {
 
 /** "Styled by our team" outfits (demonstration). */
 export const DEMO_OUTFITS: [string, string[]][] = [
+  ["legehar-heavyweight-hoodie", ["akaki-straight-jean", "jemo-knit-runner"]],
+  ["guna-mock-neck-knit", ["adaba-ribbed-midi-skirt", "legedadi-shoulder-bag"]],
+  ["kolfe-leather-jacket", ["semera-cropped-tee", "arba-straight-jean", "gefersa-slingback-heel"]],
+  ["mojo-leather-jacket", ["adama-dotted-polo", "burayu-slim-jean", "koka-leather-sneaker"]],
   ["entoto-double-faced-wool-coat", ["simien-ribbed-roll-neck", "wenchi-flared-tailored-trouser", "tana-structured-shoulder-bag"]],
   ["bole-soft-tailored-blazer", ["tana-pleated-satin-blouse", "wenchi-flared-tailored-trouser"]],
   ["sof-omar-satin-slip-dress", ["bole-soft-tailored-blazer", "hora-flap-shoulder-bag"]],

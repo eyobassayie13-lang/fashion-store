@@ -89,7 +89,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
                   <Link href={`/admin/products/${p.id}`} className="font-medium hover:underline">
                     {p.name}
                   </Link>
-                  <span className="block text-xs text-muted">
+                  <span className="block text-xs text-muted-foreground">
                     {p.category.name} · {p.gender.toLowerCase()}
                   </span>
                 </td>
@@ -104,7 +104,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           })}
           {products.length === 0 && (
             <tr>
-              <td colSpan={6} className="py-10 text-center text-muted">
+              <td colSpan={6} className="py-10 text-center text-muted-foreground">
                 No products match.
               </td>
             </tr>

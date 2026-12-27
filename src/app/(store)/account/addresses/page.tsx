@@ -19,7 +19,7 @@ export default async function AddressesPage() {
       {addresses.length > 0 && (
         <ul className="grid gap-4 md:grid-cols-2">
           {addresses.map((a) => (
-            <li key={a.id} className="border border-line bg-surface p-5 text-sm">
+            <li key={a.id} className="rounded-3xl bg-stone p-5">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold">
                   {a.label ?? "Address"}
@@ -41,7 +41,7 @@ export default async function AddressesPage() {
                 />
                 <form action={deleteAddress}>
                   <input type="hidden" name="id" value={a.id} />
-                  <button type="submit" className="text-xs underline underline-offset-4 hover:text-danger">
+                  <button type="submit" className="text-[0.9375rem] underline underline-offset-4 hover:text-danger">
                     Delete
                   </button>
                 </form>
@@ -50,7 +50,7 @@ export default async function AddressesPage() {
           ))}
         </ul>
       )}
-      {addresses.length === 0 && <p className="text-sm text-muted">You have no saved addresses yet. Save one for faster checkout.</p>}
+      {addresses.length === 0 && <p className="text-muted-foreground">You have no saved addresses yet. Save one for faster checkout.</p>}
       <AddressEditor subcities={subcities} />
     </div>
   );

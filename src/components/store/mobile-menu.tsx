@@ -1,124 +1,66 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Sheet, SheetContent, SheetTitle } from "@/components/kit/sheet";
+import { MenuIcon } from "@/components/ui/icons";
+import { DEPARTMENTS } from "@/config/mixer";
 import type { Navigation } from "@/server/catalog";
-import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
-/** Mobile navigation drawer with Women / Men tabs. Uses the native <dialog> for focus trapping and Esc. */
-type Tab = "women" | "men" | "accessories";
-
+/** Phone menu: the three department strips, each with its categories one tap away, then everything else. */
 export function MobileMenu({ nav, signedIn, demo = false }: { nav: Navigation; signedIn: boolean; demo?: boolean }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const [tab, setTab] = useState<Tab>("women");
-  const pathname = usePathname();
-
-  useEffect(() => {
-    ref.current?.close();
-  }, [pathname]);
-
-  const tabs: Tab[] = nav.accessories.length ? ["women", "men", "accessories"] : ["women", "men"];
-  const categories = nav[tab];
-  const base = `/${tab}`;
-
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const more = [
+    ["New in", "/new"],
+    ...(nav.collections.length ? [["Collections", "/collections"]] : []),
+    ["Saved", "/wishlist"],
+    [signedIn ? "My account" : "Sign in", signedIn ? "/account" : "/login"],
+    ["My orders", "/account/orders"],
+    ["Delivery", "/pages/shipping"],
+    ...(demo ? [["About this demo", "/demo"]] : []),
+  ];
   return (
     <>
-      <button
-        type="button"
-        aria-label="Open menu"
-        onClick={() => ref.current?.showModal()}
-        className="grid size-10 place-items-center hover:text-accent lg:hidden"
-      >
-        <MenuIcon />
+      <button type="button" aria-label="Open menu" onClick={() => setOpen(true)} className="grid size-12 place-items-center rounded-xl hover:bg-stone lg:hidden">
+        <MenuIcon size={26} aria-hidden="true" />
       </button>
-      <dialog
-        ref={ref}
-        aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-[min(24rem,88vw)] max-w-none bg-paper p-0 text-ink"
-        onClick={(e) => {
-          if (e.target === ref.current) ref.current?.close();
-        }}
-      >
-        <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <div role="tablist" aria-label="Shop by" className="flex gap-1">
-              {tabs.map((t) => (
-                <button
-                  key={t}
-                  role="tab"
-                  type="button"
-                  aria-selected={tab === t}
-                  onClick={() => setTab(t)}
-                  className={`eyebrow px-2.5 py-2 ${tab === t ? "border-b border-ink" : "text-muted"}`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <button type="button" aria-label="Close menu" onClick={() => ref.current?.close()} className="grid size-10 place-items-center">
-              <CloseIcon />
-            </button>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent side="left">
+          <div className="flex h-15 shrink-0 items-center px-5">
+            <SheetTitle>Menu</SheetTitle>
           </div>
-          <nav className="flex-1 overflow-y-auto px-4 py-4" aria-label="Mobile">
-            <ul className="divide-y divide-line">
-              <li>
-                <Link href={`${base}?new=1`} className="flex py-3.5 text-[0.95rem]">
-                  New arrivals
+          <nav aria-label="Menu" className="flex-1 overflow-y-auto overscroll-contain">
+            {DEPARTMENTS.filter((d) => nav[d.key].length > 0).map((d) => (
+              <div key={d.key} className="relative overflow-hidden border-b-2 border-paper bg-mist">
+                <Image src={d.cutout} alt="" width={577} height={760} sizes="10rem" className="pointer-events-none absolute right-2 top-2 h-52 w-auto" />
+                <Link href={d.href} onClick={close} className="display relative block px-5 pb-10 pt-5 text-[2.625rem]">
+                  {d.label}
                 </Link>
-              </li>
-              <li>
-                <Link href={base} className="flex py-3.5 text-[0.95rem]">
-                  Shop all {tab}
-                </Link>
-              </li>
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`${base}/${c.slug}`} className="flex py-3.5 text-[0.95rem]">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 divide-y divide-line border-t border-line">
-              <li>
-                <Link href="/new" className="flex py-3.5 text-[0.95rem]">
-                  New in
-                </Link>
-              </li>
-              {demo && (
-                <li>
-                  <Link href="/demo" className="flex py-3.5 text-[0.95rem] text-accent">
-                    About this demo
-                  </Link>
-                </li>
-              )}
-            </ul>
-            {nav.collections.length > 0 && (
-              <>
-                <p className="eyebrow mb-2 mt-8 text-muted">Collections</p>
-                <ul className="divide-y divide-line">
-                  {nav.collections.map((c) => (
-                    <li key={c.slug}>
-                      <Link href={`/collections/${c.slug}`} className="flex py-3.5 text-[0.95rem]">
+                <ul className="rail relative flex scroll-px-5 gap-2 overflow-x-auto px-5 pb-4">
+                  {nav[d.key].map((c) => (
+                    <li key={c.slug} className="shrink-0">
+                      <Link href={`${d.href}/${c.slug}`} onClick={close} className="grid h-11 place-items-center rounded-xl bg-surface px-3.5 font-semibold">
                         {c.name}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </>
-            )}
+              </div>
+            ))}
+            <ul className="grid grid-cols-2 gap-x-4 px-5 py-4 text-lg font-semibold">
+              {more.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} onClick={close} className="block py-2.5">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
-          <div className="grid grid-cols-2 gap-px border-t border-line bg-line text-sm">
-            <Link href={signedIn ? "/account" : "/login"} className="bg-paper px-4 py-4">
-              {signedIn ? "My account" : "Sign in"}
-            </Link>
-            <Link href="/account/orders" className="bg-paper px-4 py-4">
-              My orders
-            </Link>
-          </div>
-        </div>
-      </dialog>
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

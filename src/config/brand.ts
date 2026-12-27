@@ -12,10 +12,13 @@ export const brand = {
     "Contemporary menswear and womenswear, thoughtfully selected from our own label and trusted partners, delivered across Addis Ababa.",
   // Path to a logo image in /public. When null, the wordmark (brand name in the display font) is used.
   logoUrl: null as string | null,
-  // Campaign imagery: free Unsplash License photographs, sources in public/demo/asset-manifest.json.
+  // Campaign imagery: free Unsplash and Burst photographs, sources in public/demo/asset-manifest.json.
   // Replace with the brand's own photography when available.
   campaign: {
     heroImage: "/demo/campaign/hero.webp",
+    heroPortrait: "/demo/campaign/hero-portrait.webp",
+    offDutyImage: "/demo/campaign/off-duty.webp",
+    offDutyPortrait: "/demo/campaign/off-duty-portrait.webp",
     menImage: "/demo/products/danakil-double-breasted-coat-1.webp",
     womenImage: "/demo/campaign/women.webp",
     accessoriesImage: "/demo/campaign/accessories.webp",

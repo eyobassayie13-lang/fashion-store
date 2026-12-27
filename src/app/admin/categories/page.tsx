@@ -21,7 +21,7 @@ export default async function CategoriesPage({ searchParams }: PageProps<"/admin
             <CategoryForm c={c} />
             <form action={deleteCategory} className="mt-3 text-right">
               <input type="hidden" name="id" value={c.id} />
-              <span className="mr-3 text-xs text-muted">{c._count.products} product(s)</span>
+              <span className="mr-3 text-xs text-muted-foreground">{c._count.products} product(s)</span>
               <button className="text-xs text-danger underline" disabled={c._count.products > 0}>
                 Delete
               </button>

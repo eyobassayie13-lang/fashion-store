@@ -10,21 +10,21 @@ export function ReviewForm({ productId, sizes }: { productId: string; sizes: str
   if (state.ok) return <FormMessage state={state} />;
   return (
     <form action={action} className="space-y-4 bg-surface p-5">
-      <p className="text-sm font-semibold">Write a review</p>
+      <p className="font-semibold">Write a review</p>
       <input type="hidden" name="productId" value={productId} />
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-ink-soft">Rating</legend>
+        <legend className="mb-2 font-semibold">Rating</legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer">
               <input type="radio" name="rating" value={n} required className="peer sr-only" />
-              <span className="grid size-10 place-items-center border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2">
+              <span className="grid size-12 place-items-center rounded-xl border-2 border-line font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2">
                 {n}
               </span>
             </label>
           ))}
         </div>
-        {state.errors?.rating && <p className="mt-1 text-xs text-danger">{state.errors.rating}</p>}
+        {state.errors?.rating && <p className="mt-1 text-[0.9375rem] text-danger">{state.errors.rating}</p>}
       </fieldset>
       <Field label="Title" htmlFor="review-title" optional>
         <Input id="review-title" name="title" maxLength={120} />
@@ -41,7 +41,7 @@ export function ReviewForm({ productId, sizes }: { productId: string; sizes: str
         </Select>
       </Field>
       <FormMessage state={state} />
-      <button type="submit" disabled={pending} className="h-11 w-full bg-ink text-sm font-medium text-paper disabled:opacity-50">
+      <button type="submit" disabled={pending} className="h-14 w-full rounded-2xl bg-ink text-lg font-semibold text-paper disabled:opacity-50">
         {pending ? "Sending…" : "Submit review"}
       </button>
     </form>

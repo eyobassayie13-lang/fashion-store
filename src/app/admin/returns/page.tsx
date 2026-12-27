@@ -43,7 +43,7 @@ export default async function ReturnsPage({ searchParams }: PageProps<"/admin/re
                 <Link href={`/admin/orders/${r.order.id}`} className="font-medium hover:underline">
                   {r.order.orderNumber}
                 </Link>
-                <span className="block text-xs text-muted">
+                <span className="block text-xs text-muted-foreground">
                   {r.order.customerName} · {formatDateTime(r.createdAt)}
                 </span>
               </td>
@@ -77,7 +77,7 @@ export default async function ReturnsPage({ searchParams }: PageProps<"/admin/re
           ))}
           {requests.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-8 text-center text-muted">
+              <td colSpan={5} className="py-8 text-center text-muted-foreground">
                 No return requests.
               </td>
             </tr>

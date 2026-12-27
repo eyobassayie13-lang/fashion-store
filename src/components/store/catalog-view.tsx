@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { facetsFor, listProducts, parseFilters, type CatalogFilters } from "@/server/catalog";
+import { facetsFor, getNavigation, listProducts, parseFilters, type CatalogFilters } from "@/server/catalog";
 import { wishlistIds } from "@/server/wishlist";
 import { FilterPanel } from "./filter-panel";
 import { ProductGrid } from "./product-card";
@@ -59,24 +59,49 @@ export async function CatalogView({
   for (const s of filters.sizes ?? []) chips.push({ label: `Size ${s}`, href: qs({ size: (filters.sizes ?? []).filter((x) => x !== s) }) });
   for (const c of filters.colors ?? []) chips.push({ label: c, href: qs({ color: (filters.colors ?? []).filter((x) => x !== c) }) });
   if (filters.minCents != null || filters.maxCents != null) {
-    const lo = filters.minCents != null ? `ETB ${filters.minCents / 100}` : "Any";
-    const hi = filters.maxCents != null ? `ETB ${filters.maxCents / 100}` : "any";
-    chips.push({ label: `${lo} – ${hi}`, href: qs({ min: null, max: null }) });
+    const lo = filters.minCents != null ? (filters.minCents / 100).toLocaleString("en-US") : "Any";
+    const hi = filters.maxCents != null ? (filters.maxCents / 100).toLocaleString("en-US") : "any";
+    chips.push({ label: `${lo} to ${hi} birr`, href: qs({ min: null, max: null }) });
   }
   if (filters.inStock) chips.push({ label: "In stock", href: qs({ availability: null }) });
 
   const panelKey = JSON.stringify(searchParams);
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+  // Category links keep the shopper inside the department; other filters are dropped on purpose.
+  const dept = fixed.gender === "WOMEN" ? "/women" : fixed.gender === "MEN" ? "/men" : fixed.categoryIn || basePath.startsWith("/accessories") ? "/accessories" : null;
+  const nav = dept ? await getNavigation() : null;
+  const pills = dept && nav ? nav[dept.slice(1) as "women" | "men" | "accessories"] : [];
+
   return (
-    <div className="mx-auto max-w-screen-2xl px-5 pb-8 pt-6 lg:px-10 lg:pt-8">
-      <Breadcrumbs items={crumbs} />
-      <header className="mb-6 mt-4 lg:mb-10">
-        <h1 className="display text-4xl lg:text-5xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-sm text-muted">{intro}</p>}
-        <p className="mt-2 text-sm text-muted lg:hidden">
-          {total} {total === 1 ? "item" : "items"}
-        </p>
+    <div>
+      <header className="bg-mist">
+        <div className="px-5 pb-6 pt-5 lg:px-10 lg:pb-9 lg:pt-8">
+          {!dept && <Breadcrumbs items={crumbs} />}
+          <h1 className="display display-xl">{title}</h1>
+          {intro && <p className="mt-4 max-w-xl lg:text-lg">{intro}</p>}
+        </div>
+        {pills.length > 0 && (
+          <nav aria-label="Categories">
+            <ul className="rail flex scroll-px-5 gap-2 overflow-x-auto lg:scroll-px-10 px-5 pb-5 lg:px-10 lg:pb-8">
+              {[{ name: "All", slug: "" }, ...pills].map((c) => {
+                const href = c.slug ? `${dept}/${c.slug}` : dept!;
+                const current = href === basePath;
+                return (
+                  <li key={href} className="shrink-0">
+                    <Link
+                      href={href}
+                      aria-current={current ? "page" : undefined}
+                      className={`grid h-11 place-items-center rounded-xl px-4 font-semibold ${current ? "bg-ink text-paper" : "bg-surface hover:text-brand"}`}
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
       </header>
 
       <FilterPanel
@@ -98,28 +123,31 @@ export async function CatalogView({
         }}
       >
         {chips.length > 0 && (
-          <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Active filters">
+          <ul className="flex flex-wrap items-center gap-2 px-5 pb-4 lg:px-10" aria-label="Active filters">
             {chips.map((c) => (
               <li key={c.label}>
                 <Link
                   href={c.href}
                   scroll={false}
-                  className="inline-flex h-8 items-center gap-1.5 bg-stone px-3 text-xs hover:bg-line"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-stone px-4 font-semibold hover:bg-line"
                   aria-label={`Remove filter ${c.label}`}
                 >
-                  {c.label} <CloseIcon width={12} height={12} />
+                  {c.label} <CloseIcon size={18} aria-hidden="true" />
                 </Link>
               </li>
             ))}
             <li>
-              <Link href={filters.q ? `${basePath}?q=${encodeURIComponent(filters.q)}` : basePath} scroll={false} className="ml-1 text-xs underline underline-offset-4">
+              <Link href={filters.q ? `${basePath}?q=${encodeURIComponent(filters.q)}` : basePath} scroll={false} className="link-quiet ml-1 inline-block py-2 font-semibold">
                 Clear all
               </Link>
             </li>
           </ul>
         )}
 
-        <div className="mt-6">
+        <section aria-labelledby="results-title">
+          <h2 id="results-title" className="sr-only">
+            Pieces
+          </h2>
           {products.length > 0 ? (
             <ProductGrid products={products} wishlist={wish} back={qs({})} />
           ) : (
@@ -145,7 +173,7 @@ export async function CatalogView({
             </EmptyState>
           )}
           <Pagination page={page} pageCount={pageCount} hrefFor={(p) => qs({ page: p > 1 ? String(p) : null })} />
-        </div>
+        </section>
       </FilterPanel>
     </div>
   );

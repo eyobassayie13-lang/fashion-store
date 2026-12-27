@@ -31,7 +31,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/re
         }
       />
       <Flash sp={sp} />
-      {reviews.length === 0 && <p className="text-sm text-muted">No reviews waiting for moderation.</p>}
+      {reviews.length === 0 && <p className="text-sm text-muted-foreground">No reviews waiting for moderation.</p>}
       <ul className="space-y-4">
         {reviews.map((r) => (
           <li key={r.id} className="border border-line bg-surface p-5">
@@ -43,13 +43,13 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/re
                 </Link>
                 <Pill tone={r.status === "APPROVED" ? "green" : r.status === "REJECTED" ? "red" : "amber"}>{r.status.toLowerCase()}</Pill>
               </div>
-              <p className="text-xs text-muted">
+              <p className="text-xs text-muted-foreground">
                 {r.user.name} · {r.user.phone} · {formatDateTime(r.createdAt)}
               </p>
             </div>
             {r.title && <p className="mt-3 font-semibold">{r.title}</p>}
             <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{r.body}</p>
-            {r.sizeWorn && <p className="mt-1 text-xs text-muted">Size: {r.sizeWorn}</p>}
+            {r.sizeWorn && <p className="mt-1 text-xs text-muted-foreground">Size: {r.sizeWorn}</p>}
             <form action={moderateReview} className="mt-4 flex gap-2">
               <input type="hidden" name="id" value={r.id} />
               {r.status !== "APPROVED" && (

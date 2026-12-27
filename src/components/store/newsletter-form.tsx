@@ -10,7 +10,7 @@ export function NewsletterForm() {
   const [done, setDone] = useState(false);
   return (
     <form
-      className="mx-auto mt-9 max-w-md"
+      className="max-w-md"
       onSubmit={(e) => {
         e.preventDefault();
         setDone(true);
@@ -26,13 +26,13 @@ export function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="Your email address"
-          className="h-12 flex-1 border-b border-ink/40 bg-transparent px-1 text-sm placeholder:text-muted focus:border-ink focus:outline-none"
+          className="h-14 shrink-0 rounded-2xl bg-surface px-4 text-lg sm:min-w-0 sm:flex-1 sm:shrink placeholder:text-muted-foreground"
         />
-        <button type="submit" className="h-12 font-medium bg-ink px-7 text-sm text-paper hover:bg-ink-soft">
+        <button type="submit" className="h-14 rounded-2xl bg-ink px-7 text-lg font-semibold text-paper hover:bg-ink-soft">
           Subscribe
         </button>
       </div>
-      <p role="status" className="mt-4 min-h-5 text-xs text-muted">
+      <p role="status" className="mt-3 min-h-6 text-muted-foreground">
         {done ? "Thank you. Newsletter sign-up opens at launch; your address was not saved." : ""}
       </p>
     </form>

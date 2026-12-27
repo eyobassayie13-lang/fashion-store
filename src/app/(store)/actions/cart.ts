@@ -43,6 +43,39 @@ export async function addToCart(_prev: CartActionState, formData: FormData): Pro
   return { ok: true, message: capped < desired ? `Added. Only ${capped} available in this size.` : "Added to your bag." };
 }
 
+/** Adds several pieces at once (an outfit). All or nothing, so a shopper never gets half a look by surprise. */
+export async function addPieces(variantIds: string[]): Promise<{ ok: boolean; message: string }> {
+  const parsed = z.array(z.string().min(1)).min(1).max(8).safeParse(variantIds);
+  if (!parsed.success) return { ok: false, message: "Please choose a size for each piece." };
+  const ids = [...new Set(parsed.data)];
+  const variants = await prisma.productVariant.findMany({
+    where: { id: { in: ids } },
+    select: { id: true, isActive: true, stockQuantity: true, reservedQuantity: true, product: { select: { name: true, ...SELLABLE_SELECT } } },
+  });
+  if (variants.length !== ids.length) return { ok: false, message: "One of these pieces is no longer available." };
+  const cart = await getOrCreateCart();
+  const inBag = new Map(
+    (await prisma.cartItem.findMany({ where: { cartId: cart.id, variantId: { in: ids } } })).map((i) => [i.variantId, i.quantity]),
+  );
+  for (const v of variants) {
+    const available = v.stockQuantity - v.reservedQuantity;
+    if (!v.isActive || !isSellable(v.product) || available <= 0) return { ok: false, message: `${v.product.name} is sold out in this size.` };
+    const have = inBag.get(v.id) ?? 0;
+    if (have >= Math.min(available, MAX_LINE_QTY)) return { ok: false, message: `You already have every ${v.product.name} we can offer in this size (${have}).` };
+  }
+  await prisma.$transaction(
+    ids.map((variantId) =>
+      prisma.cartItem.upsert({
+        where: { cartId_variantId: { cartId: cart.id, variantId } },
+        create: { cartId: cart.id, variantId, quantity: 1 },
+        update: { quantity: { increment: 1 } },
+      }),
+    ),
+  );
+  revalidatePath("/", "layout");
+  return { ok: true, message: ids.length === 1 ? "Added to your bag." : `${ids.length} pieces added to your bag.` };
+}
+
 async function ownedItem(itemId: string) {
   const cart = await findCart();
   if (!cart) return null;

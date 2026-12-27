@@ -30,34 +30,34 @@ export default async function MockPaymentPage({ params }: PageProps<"/payments/m
       <div className="border-2 border-dashed border-warning bg-surface p-8">
         <p className="eyebrow text-warning">Development only</p>
         <h1 className="display mt-3 text-3xl">Test payment</h1>
-        <p className="mt-3 text-sm text-ink-soft">
+        <p className="mt-3 text-ink-soft">
           This page simulates an external payment provider. No money moves and no card details are collected.
         </p>
-        <dl className="mt-6 space-y-1 text-sm">
+        <dl className="mt-6 space-y-1">
           <div className="flex justify-between">
-            <dt className="text-muted">Reference</dt>
+            <dt className="text-muted-foreground">Reference</dt>
             <dd className="font-mono">{session.reference}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-muted">Amount</dt>
+            <dt className="text-muted-foreground">Amount</dt>
             <dd className="font-semibold">{formatETB(session.amountCents)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-muted">Status</dt>
+            <dt className="text-muted-foreground">Status</dt>
             <dd>{session.status}</dd>
           </div>
         </dl>
         {session.status === "pending" ? (
           <form action={decide} className="mt-8 grid gap-2">
-            <button name="result" value="success" className="h-12 bg-ink text-sm font-medium text-paper">
+            <button name="result" value="success" className="h-14 rounded-2xl bg-ink text-lg font-semibold text-paper">
               Simulate successful payment
             </button>
-            <button name="result" value="failed" className="h-12 border border-ink text-sm font-medium">
+            <button name="result" value="failed" className="h-14 rounded-2xl border-2 border-ink text-lg font-semibold">
               Simulate failed payment
             </button>
           </form>
         ) : (
-          <a href={`/checkout/return?reference=${encodeURIComponent(reference)}`} className="mt-8 block text-sm underline">
+          <a href={`/checkout/return?reference=${encodeURIComponent(reference)}`} className="mt-8 block underline">
             Return to the shop
           </a>
         )}

@@ -72,7 +72,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
         <div className="space-y-6 xl:col-span-2">
           <Card title="Next step">
             {next.length === 0 ? (
-              <p className="text-sm text-muted">No further status changes are possible.</p>
+              <p className="text-sm text-muted-foreground">No further status changes are possible.</p>
             ) : (
               <div className="space-y-4">
                 {next.map((to) => (
@@ -94,7 +94,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                   </form>
                 ))}
                 {status === "PENDING_PAYMENT" && !isCod && (
-                  <p className="text-xs text-muted">Online orders move to “Payment received” automatically once the payment is verified with the provider.</p>
+                  <p className="text-xs text-muted-foreground">Online orders move to “Payment received” automatically once the payment is verified with the provider.</p>
                 )}
               </div>
             )}
@@ -123,11 +123,11 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                       ) : (
                         i.productName
                       )}
-                      <span className="block text-xs text-muted">
+                      <span className="block text-xs text-muted-foreground">
                         {i.color} · {i.size} · {i.sku} · {formatETB(i.unitPriceCents)} each
                       </span>
                       {i.returnRequests.map((r) => (
-                        <span key={r.id} className="mt-1 block text-xs text-accent">
+                        <span key={r.id} className="mt-1 block text-xs text-brand">
                           {r.type.toLowerCase()} ×{r.quantity}: {r.status.toLowerCase()}
                         </span>
                       ))}
@@ -140,7 +140,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                       ) : (
                         <>
                           {i.supplierId ? <Link href={`/admin/suppliers/${i.supplierId}`} className="hover:underline">{i.supplierName}</Link> : i.supplierName}
-                          <span className="block text-muted">
+                          <span className="block text-muted-foreground">
                             {i.agreementType?.toLowerCase()}
                             {i.commissionBps != null && ` · ${bpsToPercent(i.commissionBps)}`}
                             {i.unitCostCents != null && ` · cost ${formatETB(i.unitCostCents)}`}
@@ -164,7 +164,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
               <Dt label="Recorded cost of goods" v={formatETB(totals.cost)} />
               {refunded > 0 && <Dt label="Refunded" v={formatETB(refunded)} />}
             </dl>
-            <p className="mt-3 text-[0.7rem] text-muted">Terms are frozen at the time of sale. Discounts are absorbed by the business, not partners.</p>
+            <p className="mt-3 text-[0.7rem] text-muted-foreground">Terms are frozen at the time of sale. Discounts are absorbed by the business, not partners.</p>
           </Card>
 
           {o.items.some((i) => i.returnRequests.length > 0) && (
@@ -202,7 +202,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           )}
 
           <Card title="Payments & refunds">
-            {o.payments.length === 0 && <p className="text-sm text-muted">{isCod ? "Cash on delivery: payment is recorded when the order is marked delivered." : "No payment attempts yet."}</p>}
+            {o.payments.length === 0 && <p className="text-sm text-muted-foreground">{isCod ? "Cash on delivery: payment is recorded when the order is marked delivered." : "No payment attempts yet."}</p>}
             {o.payments.length > 0 && (
               <Table>
                 <thead>
@@ -259,7 +259,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                 </AField>
                 <div className="sm:col-span-4">
                   <button className={aBtnOutline}>Record refund</button>
-                  <p className="mt-1 text-[0.7rem] text-muted">Records a refund you have already paid. The system does not send money.</p>
+                  <p className="mt-1 text-[0.7rem] text-muted-foreground">Records a refund you have already paid. The system does not send money.</p>
                 </div>
               </form>
             )}
@@ -282,7 +282,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
               </p>
               {o.deliveryInstructions && <p className="text-ink-soft">Instructions: {o.deliveryInstructions}</p>}
               {o.customerNotes && <p className="text-ink-soft">Customer note: {o.customerNotes}</p>}
-              <p className="pt-2 text-xs text-muted">{o.user ? `Account: ${o.user.name}` : "Guest checkout"}</p>
+              <p className="pt-2 text-xs text-muted-foreground">{o.user ? `Account: ${o.user.name}` : "Guest checkout"}</p>
             </div>
           </Card>
 
@@ -323,7 +323,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                 <AInput name="notes" defaultValue={o.shipment?.notes ?? ""} />
               </AField>
               <button className={aBtnOutline}>Save delivery details</button>
-              <p className="text-[0.7rem] text-muted">Dispatch and delivery are recorded with the status buttons, which also update stock.</p>
+              <p className="text-[0.7rem] text-muted-foreground">Dispatch and delivery are recorded with the status buttons, which also update stock.</p>
             </form>
           </Card>
 
@@ -337,7 +337,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
               {o.notes.map((n) => (
                 <li key={n.id} className="border-l-2 border-line pl-3">
                   <p className="whitespace-pre-line">{n.body}</p>
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-muted-foreground">
                     {n.authorName ?? "Admin"} · {formatDateTime(n.createdAt)}
                   </p>
                 </li>
@@ -350,7 +350,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
               {o.statusHistory.map((h) => (
                 <li key={h.id}>
                   <span className="font-medium">{label(h.toStatus)}</span>
-                  <span className="block text-xs text-muted">
+                  <span className="block text-xs text-muted-foreground">
                     {formatDateTime(h.createdAt)} · {h.actorLabel ?? "System"}
                     {h.note && ` · ${h.note}`}
                   </span>
@@ -367,7 +367,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
 function Dt({ label, v, strong }: { label: string; v: string; strong?: boolean }) {
   return (
     <div>
-      <dt className="text-xs text-muted">{label}</dt>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className={`tabular-nums ${strong ? "font-semibold" : ""}`}>{v}</dd>
     </div>
   );

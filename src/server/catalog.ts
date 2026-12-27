@@ -2,6 +2,7 @@ import { onSale } from "@/server/visibility";
 import "server-only";
 import { prisma } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
+import { MIXER, type Cutout } from "@/config/mixer";
 import { compareSizes, MEASUREMENT_FIELDS } from "@/lib/sizes";
 
 /**
@@ -22,7 +23,9 @@ const cardSelect = {
   images: { select: { url: true, alt: true }, orderBy: { position: "asc" }, take: 2 },
   variants: {
     where: { isActive: true },
-    select: { color: true, colorHex: true, size: true, stockQuantity: true, reservedQuantity: true },
+    select: { id: true, color: true, colorHex: true, size: true, stockQuantity: true, reservedQuantity: true },
+    // The photographed colour comes first, so pickers start on what the picture shows.
+    orderBy: { sortOrder: "asc" },
   },
 } satisfies Prisma.ProductSelect;
 
@@ -39,7 +42,18 @@ export type ProductCard = {
   colors: { name: string; hex: string | null }[];
   sizes: string[];
   inStock: boolean;
+  /** For choosing a size without opening the product page. */
+  variants: PieceVariant[];
 };
+
+/** One size and colour a shopper can pick. Stock levels stay on the server; only yes or no is sent. */
+export type PieceVariant = { id: string; size: string; color: string; hex: string | null; available: boolean };
+
+function toPieceVariants(rows: CardRow["variants"]): PieceVariant[] {
+  return rows
+    .map((v) => ({ id: v.id, size: v.size, color: v.color, hex: v.colorHex, available: v.stockQuantity > v.reservedQuantity }))
+    .sort((a, b) => compareSizes(a.size, b.size));
+}
 
 function toCard(p: CardRow): ProductCard {
   const colors = new Map<string, string | null>();
@@ -64,6 +78,7 @@ function toCard(p: CardRow): ProductCard {
     colors: [...colors].map(([name, hex]) => ({ name, hex })),
     sizes: [...sizes].sort(compareSizes),
     inStock,
+    variants: toPieceVariants(p.variants),
   };
 }
 
@@ -377,43 +392,44 @@ export async function getNavigation() {
 }
 export type Navigation = Awaited<ReturnType<typeof getNavigation>>;
 
-/** Pieces configured by the team to be worn with a product, with per-size availability. */
-export async function getOutfit(productId: string) {
+/** Pieces the team chose to be worn with a product. */
+export async function getOutfit(productId: string): Promise<ProductCard[]> {
   const rels = await prisma.productRelation.findMany({
     where: { productId, kind: "OUTFIT", related: { ...onSale() } },
     orderBy: { position: "asc" },
+    select: { related: { select: cardSelect } },
+  });
+  return rels.map((r) => toCard(r.related));
+}
+
+/** Ready-made outfits: a main piece plus everything the team paired with it, in the order given. */
+export async function getLooks(slugs: string[]) {
+  const rows = await prisma.product.findMany({
+    where: { AND: [onSale(), { slug: { in: slugs } }] },
     select: {
-      related: {
-        select: {
-          id: true,
-          slug: true,
-          name: true,
-          priceCents: true,
-          images: { select: { url: true, alt: true }, orderBy: { position: "asc" }, take: 1 },
-          variants: {
-            where: { isActive: true },
-            select: { id: true, size: true, color: true, stockQuantity: true, reservedQuantity: true },
-          },
-        },
-      },
+      ...cardSelect,
+      relations: { where: { kind: "OUTFIT", related: { ...onSale() } }, orderBy: { position: "asc" }, select: { related: { select: cardSelect } } },
     },
   });
-  return rels.map(({ related: r }) => {
-    const multiColor = new Set(r.variants.map((v) => v.color)).size > 1;
-    return {
-      id: r.id,
-      slug: r.slug,
-      name: r.name,
-      priceCents: r.priceCents,
-      image: r.images[0] ?? null,
-      variants: r.variants
-        .slice()
-        .sort((a, b) => compareSizes(a.size, b.size))
-        .map((v) => ({
-          id: v.id,
-          label: multiColor ? `${v.size} · ${v.color}` : v.size,
-          available: Math.max(0, v.stockQuantity - v.reservedQuantity),
-        })),
-    };
-  });
+  return rows
+    .map((r) => ({ main: toCard(r), pieces: [toCard(r), ...r.relations.map((x) => toCard(x.related))] }))
+    .filter((l) => l.pieces.length > 1 && l.pieces.every((p) => p.inStock))
+    .sort((a, b) => slugs.indexOf(a.main.slug) - slugs.indexOf(b.main.slug));
 }
+
+/** The homepage mixer: only pieces that are on sale, in stock and have a cut-out picture. */
+export async function getMixer(): Promise<MixerRow[]> {
+  const slugs = MIXER.flatMap((r) => r.pieces.map((p) => p.slug));
+  const rows = await prisma.product.findMany({ where: { AND: [onSale(), { slug: { in: slugs } }] }, select: { ...cardSelect, gender: true } });
+  const bySlug = new Map(rows.map((r) => [r.slug, { ...toCard(r), gender: r.gender }]));
+  return MIXER.map(({ key, label, pieces }) => ({
+    key,
+    label,
+    pieces: pieces.flatMap((c) => {
+      const card = bySlug.get(c.slug);
+      return card?.inStock ? [{ ...card, cutout: c }] : [];
+    }),
+  }));
+}
+export type MixerRow = Omit<(typeof MIXER)[number], "pieces"> & { pieces: MixerPiece[] };
+export type MixerPiece = ProductCard & { gender: string; cutout: Cutout };

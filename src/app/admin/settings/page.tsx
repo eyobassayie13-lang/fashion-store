@@ -22,7 +22,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
           <div className="space-y-3">
             <ACheck name="cashOnDeliveryEnabled" label="Offer pay on delivery (cash or mobile money)" defaultChecked={s.cashOnDeliveryEnabled} />
             <ACheck name="onlinePaymentEnabled" label="Offer online payment" defaultChecked={s.onlinePaymentEnabled} />
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               Online providers configured on the server: {providers.length ? providers.map((p) => p.label).join(", ") : "none"}. Provider credentials are set as server environment variables, never here. See docs/PAYMENTS.md.
             </p>
             <AField label="Cancel unpaid online orders after (minutes)">
@@ -37,7 +37,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
             <AField label="Return window (days after delivery)">
               <AInput name="returnWindowDays" type="number" min={0} max={90} defaultValue={s.returnWindowDays} />
             </AField>
-            <p className="text-xs text-muted">Make sure the Returns page says the same thing.</p>
+            <p className="text-xs text-muted-foreground">Make sure the Returns page says the same thing.</p>
           </div>
         </Card>
         <Card title="Customer support">

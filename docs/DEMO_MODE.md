@@ -30,7 +30,7 @@ Business logic is unchanged in demo mode. Pricing, stock reservation, discounts,
 
 ## The catalogue
 
-`prisma/demo-catalogue.ts` defines 24 fictional products across women, men and accessories, 4 collections, 3 fictional partners (consignment 30%, commission 25%, wholesale) and 6 "complete the look" outfits. `pnpm db:seed` loads them, flagged `isSample`. It is idempotent: it creates missing products and never overwrites edited ones. It also archives the earlier development placeholder products instead of deleting them, so past orders still resolve.
+`prisma/demo-catalogue.ts` defines 44 fictional products across women, men and accessories, 4 collections, 3 fictional partners (consignment 30%, commission 25%, wholesale) and 6 "complete the look" outfits. `pnpm db:seed` loads them, flagged `isSample`. It is idempotent: it creates missing products and never overwrites edited ones. It also archives the earlier development placeholder products instead of deleting them, so past orders still resolve.
 
 Images and licences: [ASSETS.md](ASSETS.md).
 

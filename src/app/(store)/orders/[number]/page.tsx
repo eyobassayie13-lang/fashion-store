@@ -30,12 +30,11 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
   const canRetry = order.status === "PENDING_PAYMENT" && order.paymentMethod !== "CASH_ON_DELIVERY";
 
   return (
-    <div className="mx-auto max-w-screen-xl px-5 pt-8 lg:px-10">
+    <div>
       {(placed || paid) && (
-        <div className="mb-10 text-center">
-          <p className="eyebrow text-accent">Thank you</p>
-          <h1 className="display mt-3 text-4xl lg:text-5xl">Your order is in.</h1>
-          <p className="mx-auto mt-4 max-w-lg text-sm text-ink-soft">
+        <div className="bg-fog px-5 pb-8 pt-6 lg:px-10 lg:pb-14 lg:pt-12">
+          <h1 className="display display-xl">Your order is in.</h1>
+          <p className="mt-4 max-w-xl text-lg">
             Order <strong>{order.orderNumber}</strong>.{" "}
             {order.paymentMethod === "CASH_ON_DELIVERY"
               ? "We will call you to confirm before delivery. Please have the total ready in cash or mobile money."
@@ -43,8 +42,9 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
           </p>
         </div>
       )}
-      {!(placed || paid) && <h1 className="display mb-8 text-4xl">Order {order.orderNumber}</h1>}
+      {!(placed || paid) && <h1 className="display display-l bg-mist px-5 pb-7 pt-5 lg:px-10 lg:pb-10 lg:pt-8">Order {order.orderNumber}</h1>}
 
+      <div className="px-5 pt-8 lg:px-10 lg:pt-12">
       {failed && (
         <div className="mb-6">
           <Notice tone="danger">Your payment did not go through and you have not been charged. You can try again below.</Notice>
@@ -61,17 +61,17 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
         actions={
           <>
             {canRetry && (
-              <form action={retryPayment} className="bg-stone p-6">
+              <form action={retryPayment} className="rounded-3xl bg-stone p-6">
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
                 <input type="hidden" name="t" value={order.accessToken} />
-                <p className="text-sm">This order is awaiting payment. Unpaid orders are cancelled automatically after a while.</p>
-                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-sm font-medium text-paper">
+                <p>This order is awaiting payment. Unpaid orders are cancelled automatically after a while.</p>
+                <button type="submit" className="mt-4 h-14 rounded-2xl bg-ink px-6 text-lg font-semibold text-paper">
                   Pay now
                 </button>
               </form>
             )}
             {!user && (
-              <p className="text-sm text-muted">
+              <p className="text-muted-foreground">
                 Bookmark this page to check your order later, or{" "}
                 <Link href="/register" className="text-ink underline underline-offset-4">
                   create an account
@@ -82,6 +82,7 @@ export default async function GuestOrderPage({ params, searchParams }: PageProps
           </>
         }
       />
+      </div>
     </div>
   );
 }

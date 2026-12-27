@@ -88,7 +88,7 @@ export default async function InventoryPage({ searchParams }: PageProps<"/admin/
           })}
           {list.length === 0 && (
             <tr>
-              <td colSpan={7} className="py-8 text-center text-muted">
+              <td colSpan={7} className="py-8 text-center text-muted-foreground">
                 Nothing to show.
               </td>
             </tr>
@@ -113,12 +113,12 @@ export default async function InventoryPage({ searchParams }: PageProps<"/admin/
                 <tr key={m.id}>
                   <td className="whitespace-nowrap text-xs">{formatDateTime(m.createdAt)}</td>
                   <td className="text-xs">
-                    {m.variant.product.name} <span className="font-mono text-muted">{m.variant.sku}</span>
+                    {m.variant.product.name} <span className="font-mono text-muted-foreground">{m.variant.sku}</span>
                   </td>
                   <td className="text-xs">{m.reason.toLowerCase()}</td>
                   <td className="text-right tabular-nums">{m.stockDelta}</td>
                   <td className="text-right tabular-nums">{m.reservedDelta}</td>
-                  <td className="text-xs text-muted">{m.note}</td>
+                  <td className="text-xs text-muted-foreground">{m.note}</td>
                 </tr>
               ))}
             </tbody>

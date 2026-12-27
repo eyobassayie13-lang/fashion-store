@@ -50,7 +50,7 @@ export default async function AccountOrderPage({ params }: PageProps<"/account/o
 
   return (
     <div>
-      <Link href="/account/orders" className="text-sm text-muted hover:text-ink">
+      <Link href="/account/orders" className="text-muted-foreground hover:text-ink">
         ← All orders
       </Link>
       <h2 className="display mb-8 mt-3 text-3xl">Order {order.orderNumber}</h2>
@@ -59,10 +59,10 @@ export default async function AccountOrderPage({ params }: PageProps<"/account/o
         actions={
           <div className="space-y-6">
             {canRetry && (
-              <form action={retryPayment} className="bg-stone p-6">
+              <form action={retryPayment} className="rounded-3xl bg-stone p-6">
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
-                <p className="text-sm">This order is awaiting payment.</p>
-                <button type="submit" className="mt-4 h-11 bg-ink px-6 text-sm font-medium text-paper">
+                <p>This order is awaiting payment.</p>
+                <button type="submit" className="mt-4 h-14 rounded-2xl bg-ink px-6 text-lg font-semibold text-paper">
                   Pay now
                 </button>
               </form>
@@ -70,15 +70,15 @@ export default async function AccountOrderPage({ params }: PageProps<"/account/o
             {canCancel && (
               <form action={cancelMyOrder}>
                 <input type="hidden" name="orderNumber" value={order.orderNumber} />
-                <button type="submit" className="h-11 border border-danger px-6 text-sm font-medium text-danger hover:bg-danger-soft">
+                <button type="submit" className="h-14 rounded-2xl border-2 border-danger px-6 text-lg font-semibold text-danger hover:bg-danger-soft">
                   Cancel order
                 </button>
               </form>
             )}
             {returnsOpen && returnItems.length > 0 && deadline && (
-              <section className="border border-line p-6">
-                <h3 className="text-sm font-medium">Return or exchange</h3>
-                <p className="mb-5 mt-2 text-sm text-muted">
+              <section className="rounded-3xl bg-stone p-6">
+                <h3 className="display display-s">Return or exchange</h3>
+                <p className="mb-5 mt-2 text-muted-foreground">
                   Available until {formatDate(deadline)}. See our{" "}
                   <Link href="/pages/returns" className="underline underline-offset-4">
                     returns policy

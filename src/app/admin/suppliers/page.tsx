@@ -35,7 +35,7 @@ export default async function SuppliersPage({ searchParams }: PageProps<"/admin/
                 <Link href={`/admin/suppliers/${s.id}`} className="font-medium hover:underline">
                   {s.name}
                 </Link>
-                {s.contactName && <span className="block text-xs text-muted">{s.contactName}</span>}
+                {s.contactName && <span className="block text-xs text-muted-foreground">{s.contactName}</span>}
               </td>
               <td className="text-xs">{s.type.toLowerCase()}</td>
               <td className="text-xs">{s.agreements.map((a) => a.type.toLowerCase()).join(", ") || <span className="text-danger">none</span>}</td>
@@ -47,7 +47,7 @@ export default async function SuppliersPage({ searchParams }: PageProps<"/admin/
           ))}
           {suppliers.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-8 text-center text-muted">
+              <td colSpan={5} className="py-8 text-center text-muted-foreground">
                 No suppliers yet.
               </td>
             </tr>
